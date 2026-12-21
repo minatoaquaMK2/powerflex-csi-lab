@@ -1,0 +1,15 @@
+--- a/boltons/ioutils.py
++++ b/boltons/ioutils.py
+@@ -544,10 +544,10 @@
+                     callable(getattr(f, 'seek', None)) for f in fileobjs]):
+             raise TypeError('MultiFileReader expected file-like objects'
+                             ' with .read() and .seek()')
+-        if all([is_text_fileobj(f) for f in fileobjs]):
++        if all(is_text_fileobj(f) for f in fileobjs):
+             # codecs.open and io.TextIOBase
+             self._joiner = ''
+-        elif any([is_text_fileobj(f) for f in fileobjs]):
++        elif any(is_text_fileobj(f) for f in fileobjs):
+             raise ValueError('All arguments to MultiFileReader must handle'
+                              ' bytes OR text, not a mix')
+         else:

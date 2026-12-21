@@ -1,0 +1,129 @@
+{
+  "goal": "probes",
+  "tlc": true,
+  "case": "files",
+  "repo": "boltons",
+  "source": "boltons/ioutils.py",
+  "target": "MultiFileReader.__init__",
+  "revision": "c23dbdadb6fecdf505eb4231559561913b84c13f",
+  "python": "3.14.6",
+  "platform": "Darwin-arm64",
+  "worlds": 729,
+  "proof_nodes": 190,
+  "lower": {
+    "total": 1995,
+    "mass": 729,
+    "mean": 2.736626,
+    "worst": 6
+  },
+  "seed": 240122,
+  "proposer": "AST",
+  "trials": [
+    {
+      "round": 1,
+      "rule": "lazy-reductions",
+      "patch_sha256": "fbaa14267bcca53124446fcc29165cf80886322672de1fd2ba2bae5fa6bff23c",
+      "observed": {
+        "valid": false,
+        "counterexample": {
+          "index": 5,
+          "world": {
+            "answers": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              2
+            ],
+            "result": "io5",
+            "weight": 1,
+            "must": []
+          },
+          "observed": {
+            "result": "mixed",
+            "trace": [
+              0,
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "reason": "wrong result or effect"
+        }
+      },
+      "decision": "reject-contract"
+    },
+    {
+      "round": 2,
+      "rule": "share-reductions",
+      "patch_sha256": "5821ec4bc9173b17dca31bae8a21bd1517c849065f5e5f891ecbedf6b0fc3552",
+      "observed": {
+        "valid": true,
+        "total": 1995,
+        "mass": 729,
+        "mean": 2.736626,
+        "worst": 6,
+        "duplicate_examples": [],
+        "worlds": 729,
+        "prefixes": 190,
+        "profile": {
+          "repeated_probes": 0,
+          "after_decision": 0
+        },
+        "holdout": 1500,
+        "upstream": 82
+      },
+      "timing": {
+        "binary": {
+          "before_ns": 28824.5,
+          "after_ns": 18784.9,
+          "saving_pct": 34.88,
+          "ci95": [
+            34.5,
+            36.0
+          ]
+        },
+        "text": {
+          "before_ns": 18528.1,
+          "after_ns": 18680.9,
+          "saving_pct": -0.64,
+          "ci95": [
+            -1.6,
+            0.48
+          ]
+        }
+      },
+      "decision": "review"
+    }
+  ],
+  "source_sha256": "36727e503a7483d1f91efc7cd837e502dc4b560e1bff5f7f9e66cda09421b6bc",
+  "lines": [
+    542,
+    557
+  ],
+  "baseline": {
+    "valid": true,
+    "total": 2373,
+    "mass": 729,
+    "mean": 3.255144,
+    "worst": 12,
+    "duplicate_examples": [
+      0,
+      1,
+      3
+    ],
+    "worlds": 729,
+    "prefixes": 568,
+    "profile": {
+      "repeated_probes": 378,
+      "after_decision": 378
+    },
+    "holdout": 1500,
+    "upstream": 82
+  },
+  "decision": "review",
+  "best": "r2"
+}

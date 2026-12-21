@@ -3,3 +3,7 @@ powerflex-go/** -text
 powerflex-open/** -text
 projection/** -text
 docs/*.html -text
+eval/boundeval/** -text
+eval/cases/** -text
+eval/formal/** -text
+eval/results/** -text

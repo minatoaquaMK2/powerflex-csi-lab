@@ -1,0 +1,80 @@
+{
+  "goal": "probes",
+  "tlc": true,
+  "case": "volatile",
+  "repo": "boltons",
+  "source": "boltons/ioutils.py",
+  "target": "MultiFileReader.__init__",
+  "revision": "c23dbdadb6fecdf505eb4231559561913b84c13f",
+  "python": "3.14.6",
+  "platform": "Darwin-arm64",
+  "worlds": 729,
+  "proof_nodes": 169,
+  "lower": {
+    "total": 1938,
+    "mass": 729,
+    "mean": 2.658436,
+    "worst": 6
+  },
+  "seed": 240122,
+  "proposer": "diff",
+  "trials": [
+    {
+      "round": 1,
+      "rule": "diff",
+      "patch_sha256": "5821ec4bc9173b17dca31bae8a21bd1517c849065f5e5f891ecbedf6b0fc3552",
+      "observed": {
+        "valid": false,
+        "counterexample": {
+          "index": 1,
+          "world": {
+            "answers": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "result": "mixed",
+            "weight": 1,
+            "must": []
+          },
+          "observed": {
+            "result": "bytes",
+            "trace": [
+              0,
+              1,
+              2
+            ]
+          },
+          "reason": "wrong result or effect"
+        }
+      },
+      "decision": "reject-contract"
+    }
+  ],
+  "source_sha256": "36727e503a7483d1f91efc7cd837e502dc4b560e1bff5f7f9e66cda09421b6bc",
+  "lines": [
+    542,
+    557
+  ],
+  "baseline": {
+    "valid": true,
+    "total": 1938,
+    "mass": 729,
+    "mean": 2.658436,
+    "worst": 6,
+    "duplicate_examples": [],
+    "worlds": 729,
+    "prefixes": 169,
+    "profile": {
+      "repeated_probes": 0,
+      "after_decision": 0
+    },
+    "holdout": 1500,
+    "upstream": 82
+  },
+  "decision": "no-improvement",
+  "best": "original"
+}

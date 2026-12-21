@@ -1,0 +1,5 @@
+{
+  "networkx":{"url":"https://github.com/networkx/networkx","commit":"4fa222d2fb157e1b7f8c753c9f92e5907d1ddeb4","version":"3.5"},
+  "boltons":{"url":"https://github.com/mahmoud/boltons","commit":"c23dbdadb6fecdf505eb4231559561913b84c13f","version":"25.0.0"},
+  "more-itertools":{"url":"https://github.com/more-itertools/more-itertools","commit":"28ab73678adc39eacc2610bd67c1c4a37def6c28","version":"10.7.0"}
+}

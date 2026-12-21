@@ -1,0 +1,88 @@
+{
+  "goal": "probes",
+  "tlc": true,
+  "case": "graph",
+  "repo": "networkx",
+  "source": "networkx/algorithms/dominating.py",
+  "target": "is_dominating_set",
+  "revision": "4fa222d2fb157e1b7f8c753c9f92e5907d1ddeb4",
+  "python": "3.14.6",
+  "platform": "Darwin-arm64",
+  "worlds": 256,
+  "proof_nodes": 434,
+  "lower": {
+    "total": 620,
+    "mass": 256,
+    "mean": 2.421875,
+    "worst": 4
+  },
+  "seed": 240122,
+  "proposer": "AST",
+  "trials": [
+    {
+      "round": 1,
+      "rule": "stream-subtract",
+      "patch_sha256": "0715ef6ee8f3046272de7c7c4735c09876f8674432cbd2bdc614f3e0eb643142",
+      "observed": {
+        "valid": true,
+        "total": 620,
+        "mass": 256,
+        "mean": 2.421875,
+        "worst": 4,
+        "duplicate_examples": [],
+        "worlds": 256,
+        "prefixes": 105,
+        "profile": {
+          "repeated_probes": 0,
+          "after_decision": 0
+        },
+        "holdout": 1500,
+        "upstream": 20
+      },
+      "timing": {
+        "dense": {
+          "before_ns": 76273.4,
+          "after_ns": 7339.5,
+          "saving_pct": 90.41,
+          "ci95": [
+            90.34,
+            90.54
+          ]
+        },
+        "sparse": {
+          "before_ns": 23337.4,
+          "after_ns": 22590.5,
+          "saving_pct": 3.37,
+          "ci95": [
+            2.88,
+            4.02
+          ]
+        }
+      },
+      "decision": "review"
+    }
+  ],
+  "source_sha256": "ca8441e1609ed3032f26991b2ad368d9fa5dd234d5aba6f4f49b0261c69e47f6",
+  "lines": [
+    76,
+    106
+  ],
+  "baseline": {
+    "valid": true,
+    "total": 1024,
+    "mass": 256,
+    "mean": 4.0,
+    "worst": 4,
+    "duplicate_examples": [],
+    "worlds": 256,
+    "prefixes": 341,
+    "profile": {
+      "repeated_probes": 0,
+      "after_decision": 404
+    },
+    "holdout": 1500,
+    "upstream": 20
+  },
+  "decision": "review",
+  "best": "r1"
+}

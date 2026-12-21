@@ -17,3 +17,8 @@ The original profile SHA-256 was
 0d23a8fe328197d82f2bc9e3dcb41524052c4835f05d99fd2b7751a1ea166631.
 The cumulative top 60 profile report remained byte-identical. The frozen
 powerflex-go manifest and proposal/measurement locks are unchanged.
+
+BoundEval includes source and test snapshots of NetworkX 3.5, Boltons 25.0.0,
+and more-itertools 10.7.0, distributed under their own upstream terms.
+See eval/fixtures/commits.json, the licenses in each source archive, and
+eval/README.md. Experimental changes are separate unified diffs.

@@ -1,0 +1,10 @@
+{
+  "cost": [1, 3, 3],
+  "after": [[], [], []],
+  "worlds": [
+    {"answers": [0,0,0], "weight": 3, "result": "reject", "must": []},
+    {"answers": [0,1,1], "weight": 3, "result": "reject", "must": []},
+    {"answers": [1,0,2], "weight": 1, "result": "reject", "must": []},
+    {"answers": [1,1,3], "weight": 1, "result": "ship",   "must": []}
+  ]
+}

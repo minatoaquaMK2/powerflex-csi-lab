@@ -1,0 +1,16 @@
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -3012,6 +3012,13 @@
+     so avoid calling it on infinite iterables.
+ 
+     """
++    if type(n) is int and 0 < n < maxsize:
++        # Skip directly to the nth match, then check for one more.
++        matches = filter(predicate, iterable)
++        missing = object()
++        if next(islice(matches, n - 1, n), missing) is missing:
++            return False
++        return next(matches, missing) is missing
+     return ilen(islice(filter(predicate, iterable), n + 1)) == n
+ 
+ 

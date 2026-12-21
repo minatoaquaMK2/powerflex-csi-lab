@@ -1,0 +1,45 @@
+{
+  "goal": "probes",
+  "tlc": true,
+  "case": "stream",
+  "repo": "more-itertools",
+  "source": "more_itertools/more.py",
+  "target": "exactly_n",
+  "revision": "28ab73678adc39eacc2610bd67c1c4a37def6c28",
+  "python": "3.14.6",
+  "platform": "Darwin-arm64",
+  "worlds": 256,
+  "proof_nodes": 325,
+  "lower": {
+    "total": 1768,
+    "mass": 256,
+    "mean": 6.90625,
+    "worst": 8
+  },
+  "seed": 240122,
+  "proposer": "AST",
+  "trials": [],
+  "source_sha256": "162286435953bca58f7bc5dee49dd31503f5d9eab8ca3cd7838b141f979c1e89",
+  "lines": [
+    3000,
+    3015
+  ],
+  "baseline": {
+    "valid": true,
+    "total": 1768,
+    "mass": 256,
+    "mean": 6.90625,
+    "worst": 8,
+    "duplicate_examples": [],
+    "worlds": 256,
+    "prefixes": 325,
+    "profile": {
+      "repeated_probes": 0,
+      "after_decision": 0
+    },
+    "holdout": 1500,
+    "upstream": 535
+  },
+  "decision": "saturated",
+  "best": "original"
+}

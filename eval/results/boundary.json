@@ -1,0 +1,10 @@
+{
+  "original": {
+    "result": "ValueError",
+    "probes": 2
+  },
+  "candidate": {
+    "result": "bytes",
+    "probes": 1
+  }
+}

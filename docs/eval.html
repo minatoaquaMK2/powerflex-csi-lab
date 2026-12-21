@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="从可执行契约求查询复杂度上下界。对 NetworkX、Boltons 和 more-itertools 自动生成和评估候选补丁。">
+<title>BoundEval · 跨仓库 Coding Agent Eval</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.intro{padding:70px 0}.intro h1{font-size:clamp(42px,5.5vw,72px)}.intro strong{color:var(--green)}
+.mini{padding:52px 0}#pick{width:100%;margin-top:26px}#pick button{flex:1;white-space:nowrap}
+#card{margin-top:20px}#card h3{overflow-wrap:anywhere;font:600 clamp(18px,3vw,29px)/1.5 var(--mono)}
+#card .stats{margin:25px 0}#card .stats strong{font-size:clamp(21px,3.1vw,38px);letter-spacing:-.05em}
+#card .explain{margin:18px 0;border-left:4px solid #327650}#card .warn{background:#fff2e6;border-color:#be551e}
+#card td,#card th{border-color:var(--border);color:var(--fg);font-size:14px}
+#card td:first-child{font-size:14px;line-height:1.5}#card td:nth-child(4){font-weight:bold;color:var(--link)}
+#card .actions{margin-top:20px}.code{font:15px/2 var(--mono);padding:18px 24px;overflow:auto;background:#1d3932;color:#baf578;border-radius:8px}
+h3{margin:20px 0 8px}.dark a{color:var(--green)}code{font-family:var(--mono);overflow-wrap:anywhere}
+.case{letter-spacing:.06em;font:14px var(--mono);color:var(--link)}
+@media(max-width:600px){#card .stats{grid-template-columns:1fr 1fr;gap:12px}#card .stats>div{border:none;padding:0}#card .actions{gap:14px}.intro{padding:46px 0}#pick button{font-size:13px}}
+</style>
+<script defer src="eval-data.js"></script><script defer src="eval.js"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="index.html">← PowerFlex CSI Lab</a>
+<div class="links"><a href="#compare">实验台</a><a href="#proof">上下界</a><a href="#run">复现</a></div>
+<a class="repo" href="https://github.com/minatoaquaMK2/powerflex-csi-lab/tree/main/eval">GitHub ↗</a></nav></header>
+<main>
+<section class="hero"><div class="wrap intro"><div class="label"><i></i> BOUNDEVAL　/　CODING AGENT EVAL</div>
+<h1>同一套验证器，<br>换三个<span>代码库。</span></h1>
+<p>给出业务允许观察的信息，让程序求出至少要查几次，再跑真实源码看看多查了几次。<br>三个项目，四种有限契约，五组实验。一次优化在改变假设后被拒绝。</p>
+<div class="actions"><a class="primary" href="#compare">切换实验 ↓</a><a href="#proof">查看求解方法 ↘</a></div></div></section>
+<section class="tint" id="compare"><div class="wrap block mini">
+<div class="label">01　/　RESULTS</div><h2>同一份补丁，换个契约再判一次</h2>
+<p class="lead">先看图覆盖，再分别选“文件 · 稳定”和“文件 · 可变”。最后两项保持同一个迭代器契约，只改变优化目标。各项目计费单位不同，绝对数字不能跨项目排名。</p>
+<div class="seg" id="pick"><button data-id="graph">图覆盖</button><button data-id="files">文件 · 稳定</button><button data-id="volatile">文件 · 可变</button><button data-id="stream">迭代器 · 次数</button><button data-id="stream_time">迭代器 · 耗时</button></div>
+<div id="card" class="surface" aria-live="polite"></div>
+<p class="note">平均成本按枚举世界等权计算。耗时使用另一组真实 Python 函数负载，原版和候选各在独立进程运行。24 对交替顺序，取逐对降幅中位数，区间来自 5,000 次配对自举。负值代表变慢。结果限于这台机器和相应负载。</p>
+<noscript><a href="https://github.com/minatoaquaMK2/powerflex-csi-lab/tree/main/eval">查看静态结果</a></noscript>
+</div></section>
+<section id="proof" class="wrap block">
+<div class="label">02　/　THE MODEL</div><h2>从 API 下界到自适应决策树</h2>
+<p class="lead">PowerFlex 沿成功路径寻找能区分故障的最少读取。新框架进一步允许程序根据上一次的返回值，决定下一步查什么，或者安全停止。</p>
+<div class="methodGrid"><article><b>① 契约</b><p>人指定可能的世界、正确答案、可用查询、读取顺序和副作用。框架把每种输入展开成观察表。</p></article>
+<article><b>② 求下界</b><p>已知信息不足时，枚举所有合法的下一次读取，按答案分支。分别计算最低加权平均和最低最坏成本。</p></article>
+<article><b>③ 找上界</b><p>从源码运行记录恢复决策过程。同一观察历史必须采取同一行动。只有符合规范的实现才能提供上界。</p></article>
+<article><b>④ 再优化</b><p>依据重复查询或过晚停止提出改写。先查反例、留出输入与上游测试，再量耗时。验收通过仍需代码评审。</p></article></div>
+<div class="equation"><strong>L ≤ C* ≤ U</strong><div>下界和上界必须针对同一种成本。例如，只需判断是否发货，先查低价的库存，再按需查地址，平均可花 1.75，最坏要花 4。一次联合查询固定花 3。最省平均成本的方案，未必最省最坏成本。<br><a href="https://github.com/minatoaquaMK2/powerflex-csi-lab/blob/main/eval/examples/fulfillment.json">打开四个世界的业务规范 ↗</a></div></div>
+</section>
+<section class="dark" id="run"><div class="wrap block mini"><div class="label">03　/　REPRODUCE</div><h2>先在本地复算，再让 Agent 提案</h2>
+<p class="lead">在仓库根目录运行。离线审核只需要 Python 3.12+ 和 Git。实际重跑另需 pytest，TLC 检查另需 Java 和 TLA+ Tools。</p>
+<pre class="code">cd eval
+python3 check.py
+python3 -m boundeval solve examples/fulfillment.json --traces examples/fulfillment-traces.json</pre>
+<p class="note">内置 AST 提案器只支持特定源码结构。迭代器的计时补丁由 Codex 根据源码另行提出。TLC 检查决策图上的成本递推，Python 检查状态划分，二者都不构成对任意程序的完整证明。</p>
+<div class="actions"><a href="https://github.com/minatoaquaMK2/powerflex-csi-lab/tree/main/eval">接入说明与适用边界 ↗</a><a href="index.html#bounds">回到 PowerFlex 实验 ↗</a></div>
+</div></section></main></body></html>
