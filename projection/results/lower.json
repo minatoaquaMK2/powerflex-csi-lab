@@ -1,0 +1,452 @@
+{
+  "guarded_SDC": {
+    "lower": 7,
+    "necessary_reads": [
+      "A.guid",
+      "A.status",
+      "C.install",
+      "C.receipt",
+      "C.resolve"
+    ],
+    "writes": [
+      "C.create",
+      "A.map"
+    ],
+    "witnesses": [
+      {
+        "change": "pool",
+        "deadline": 0,
+        "sites": [
+          "C.resolve"
+        ]
+      },
+      {
+        "change": "install",
+        "deadline": 1,
+        "sites": [
+          "C.install"
+        ]
+      },
+      {
+        "change": "stamp",
+        "deadline": 1,
+        "sites": [
+          "C.receipt"
+        ]
+      },
+      {
+        "change": "host",
+        "deadline": 4,
+        "sites": [
+          "A.guid"
+        ]
+      },
+      {
+        "change": "mapped",
+        "deadline": 5,
+        "sites": [
+          "A.status"
+        ]
+      }
+    ]
+  },
+  "late_gate_SDC": {
+    "lower": 8,
+    "necessary_reads": [
+      "A.guid",
+      "A.status",
+      "C.install",
+      "C.receipt",
+      "C.resolve",
+      "C.tail"
+    ],
+    "writes": [
+      "C.create",
+      "A.map"
+    ],
+    "witnesses": [
+      {
+        "change": "pool",
+        "deadline": 0,
+        "sites": [
+          "C.resolve"
+        ]
+      },
+      {
+        "change": "install",
+        "deadline": 1,
+        "sites": [
+          "C.install"
+        ]
+      },
+      {
+        "change": "stamp",
+        "deadline": 1,
+        "sites": [
+          "C.receipt"
+        ]
+      },
+      {
+        "change": "readable",
+        "deadline": 3,
+        "sites": [
+          "C.tail"
+        ]
+      },
+      {
+        "change": "host",
+        "deadline": 4,
+        "sites": [
+          "A.guid"
+        ]
+      },
+      {
+        "change": "mapped",
+        "deadline": 5,
+        "sites": [
+          "A.status"
+        ]
+      }
+    ]
+  },
+  "churn_SDC": {
+    "lower": 10,
+    "necessary_reads": [
+      "A.guid",
+      "A.publisher",
+      "A.status",
+      "C.check",
+      "C.install",
+      "C.receipt",
+      "C.resolve",
+      "C.tail"
+    ],
+    "writes": [
+      "C.create",
+      "A.map"
+    ],
+    "witnesses": [
+      {
+        "change": "pool",
+        "deadline": 0,
+        "sites": [
+          "C.resolve"
+        ]
+      },
+      {
+        "change": "install",
+        "deadline": 1,
+        "sites": [
+          "C.install"
+        ]
+      },
+      {
+        "change": "stamp",
+        "deadline": 1,
+        "sites": [
+          "C.receipt"
+        ]
+      },
+      {
+        "change": "match",
+        "deadline": 2,
+        "sites": [
+          "C.check"
+        ]
+      },
+      {
+        "change": "readable",
+        "deadline": 3,
+        "sites": [
+          "C.tail"
+        ]
+      },
+      {
+        "change": "host",
+        "deadline": 4,
+        "sites": [
+          "A.guid"
+        ]
+      },
+      {
+        "change": "finalHost",
+        "deadline": 5,
+        "sites": [
+          "A.publisher"
+        ]
+      },
+      {
+        "change": "mapped",
+        "deadline": 5,
+        "sites": [
+          "A.status"
+        ]
+      }
+    ]
+  },
+  "guarded_NVMe": {
+    "lower": 10,
+    "necessary_reads": [
+      "A.guid",
+      "A.status",
+      "C.install",
+      "C.receipt",
+      "C.resolve",
+      "S.discovery",
+      "S.exists",
+      "S.registry"
+    ],
+    "writes": [
+      "C.create",
+      "A.map"
+    ],
+    "witnesses": [
+      {
+        "change": "pool",
+        "deadline": 0,
+        "sites": [
+          "C.resolve"
+        ]
+      },
+      {
+        "change": "install",
+        "deadline": 1,
+        "sites": [
+          "C.install"
+        ]
+      },
+      {
+        "change": "stamp",
+        "deadline": 1,
+        "sites": [
+          "C.receipt"
+        ]
+      },
+      {
+        "change": "host",
+        "deadline": 4,
+        "sites": [
+          "A.guid"
+        ]
+      },
+      {
+        "change": "mapped",
+        "deadline": 5,
+        "sites": [
+          "A.status"
+        ]
+      },
+      {
+        "change": "targets",
+        "deadline": 6,
+        "sites": [
+          "S.discovery"
+        ]
+      },
+      {
+        "change": "exists",
+        "deadline": 7,
+        "sites": [
+          "S.exists"
+        ]
+      },
+      {
+        "change": "registered",
+        "deadline": 7,
+        "sites": [
+          "S.registry"
+        ]
+      }
+    ]
+  },
+  "late_gate_NVMe": {
+    "lower": 11,
+    "necessary_reads": [
+      "A.guid",
+      "A.status",
+      "C.install",
+      "C.receipt",
+      "C.resolve",
+      "C.tail",
+      "S.discovery",
+      "S.exists",
+      "S.registry"
+    ],
+    "writes": [
+      "C.create",
+      "A.map"
+    ],
+    "witnesses": [
+      {
+        "change": "pool",
+        "deadline": 0,
+        "sites": [
+          "C.resolve"
+        ]
+      },
+      {
+        "change": "install",
+        "deadline": 1,
+        "sites": [
+          "C.install"
+        ]
+      },
+      {
+        "change": "stamp",
+        "deadline": 1,
+        "sites": [
+          "C.receipt"
+        ]
+      },
+      {
+        "change": "readable",
+        "deadline": 3,
+        "sites": [
+          "C.tail"
+        ]
+      },
+      {
+        "change": "host",
+        "deadline": 4,
+        "sites": [
+          "A.guid"
+        ]
+      },
+      {
+        "change": "mapped",
+        "deadline": 5,
+        "sites": [
+          "A.status"
+        ]
+      },
+      {
+        "change": "targets",
+        "deadline": 6,
+        "sites": [
+          "S.discovery"
+        ]
+      },
+      {
+        "change": "exists",
+        "deadline": 7,
+        "sites": [
+          "S.exists"
+        ]
+      },
+      {
+        "change": "registered",
+        "deadline": 7,
+        "sites": [
+          "S.registry"
+        ]
+      }
+    ]
+  },
+  "churn_NVMe": {
+    "lower": 14,
+    "necessary_reads": [
+      "A.guid",
+      "A.publisher",
+      "A.status",
+      "C.check",
+      "C.install",
+      "C.receipt",
+      "C.resolve",
+      "C.tail",
+      "S.connect",
+      "S.discovery",
+      "S.exists",
+      "S.registry"
+    ],
+    "writes": [
+      "C.create",
+      "A.map"
+    ],
+    "witnesses": [
+      {
+        "change": "pool",
+        "deadline": 0,
+        "sites": [
+          "C.resolve"
+        ]
+      },
+      {
+        "change": "install",
+        "deadline": 1,
+        "sites": [
+          "C.install"
+        ]
+      },
+      {
+        "change": "stamp",
+        "deadline": 1,
+        "sites": [
+          "C.receipt"
+        ]
+      },
+      {
+        "change": "match",
+        "deadline": 2,
+        "sites": [
+          "C.check"
+        ]
+      },
+      {
+        "change": "readable",
+        "deadline": 3,
+        "sites": [
+          "C.tail"
+        ]
+      },
+      {
+        "change": "host",
+        "deadline": 4,
+        "sites": [
+          "A.guid"
+        ]
+      },
+      {
+        "change": "finalHost",
+        "deadline": 5,
+        "sites": [
+          "A.publisher"
+        ]
+      },
+      {
+        "change": "mapped",
+        "deadline": 5,
+        "sites": [
+          "A.status"
+        ]
+      },
+      {
+        "change": "targets",
+        "deadline": 6,
+        "sites": [
+          "S.discovery"
+        ]
+      },
+      {
+        "change": "exists",
+        "deadline": 7,
+        "sites": [
+          "S.exists"
+        ]
+      },
+      {
+        "change": "finalTargets",
+        "deadline": 7,
+        "sites": [
+          "S.connect"
+        ]
+      },
+      {
+        "change": "registered",
+        "deadline": 7,
+        "sites": [
+          "S.registry"
+        ]
+      }
+    ]
+  }
+}

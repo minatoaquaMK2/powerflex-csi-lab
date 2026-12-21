@@ -1,0 +1,18 @@
+[
+    {
+        "username": "username",
+        "password": "password",
+        "systemID": "system_name",
+        "endpoint": "https://127.0.0.1",
+        "insecure": true,
+        "isDefault": true
+    },
+    {
+        "username": "username",
+        "password": "password",
+        "systemID": "system_name",
+        "endpoint": "https://127.0.0.1",
+        "insecure": true
+    }
+]
+

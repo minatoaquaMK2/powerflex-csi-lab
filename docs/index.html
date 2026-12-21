@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="在 Dell PowerFlex CSI 的真实 Go 源码中，用可区分状态估计 API 调用下界，再让 Coding Agent 在固定的正确性条件下搜索优化。">
+<title>PowerFlex CSI Lab · 一次查询，值多少？</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="m2 9 14-7 14 7-14 7zM2 16l14 7 14-7M2 23l14 7 14-7" stroke="currentColor" fill="none" stroke-width="2.4"/></svg>PowerFlex CSI Lab</a>
+<div class="links"><a href="#method">方法</a><a href="#bounds">调用下界</a><a href="#agent">补丁</a><a href="#results">实测</a></div>
+<a class="repo" href="https://github.com/minatoaquaMK2/powerflex-csi-lab">GitHub ↗</a></nav></header>
+<main id="top">
+<section class="hero"><div class="wrap heroGrid">
+<div><div class="label"><i></i> 系统性能研究　/　POWERFLEX CSI</div>
+<h1>一次查询，<br>值多少<span>？</span></h1>
+<p>让一个卷从创建走到挂载，需要多少次网关调用？<br>如果每一次都必须保留，程序还能快多少？</p>
+<div class="actions"><a class="primary" href="#bounds">试算调用下界 ↓</a><a href="#results">看吞吐复测 ↘</a></div></div>
+<figure class="plate"><figcaption><span>01　/　信息的有效期</span><b>NVMe/TCP</b></figcaption>
+<svg viewBox="0 0 470 295" role="img" aria-label="在请求内稳定的条件下，主机的三次列表读取可共享一次。跨 RPC 的卷状态可能变化，需要重新观察。">
+<defs><pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#39504f"/></pattern></defs>
+<rect width="470" height="295" fill="url(#dots)"/>
+<g fill="#c3d3cf" font-size="14" text-anchor="middle"><text x="235" y="28">ControllerPublishVolume</text>
+<text x="84" y="90">按 GUID 匹配</text><text x="235" y="90">按名称匹配</text><text x="386" y="90">映射前确认</text></g>
+<g stroke="#baf578" fill="none" stroke-width="2"><path d="M84 114v13c0 32 151 2 151 54M386 114v13c0 32-151 2-151 54M235 114v67"/></g>
+<g fill="#baf578"><circle cx="84" cy="114" r="5"/><circle cx="235" cy="114" r="5"/><circle cx="386" cy="114" r="5"/><rect x="156" y="177" rx="4" width="158" height="37"/></g>
+<text x="235" y="201" text-anchor="middle" fill="#162721" font-size="15" font-weight="bold">一次主机列表读取</text>
+<path d="M14 49h442M14 239h442" stroke="#92b3b1" stroke-dasharray="5 5"/>
+<text x="235" y="271" text-anchor="middle" fill="#c3d3cf" font-size="14">进入下一次 RPC，重新判断信息是否有效</text></svg>
+<div class="cap">前提是本次 RPC 内列表完整、顺序固定且状态稳定。</div></figure>
+</div></section>
+<section id="method" class="wrap block"><div class="label">01　/　METHOD</div><h2>先说清什么必须相同</h2>
+<p class="lead">假设建卷时读到“未映射”。到发布时，另一台主机可能已经抢先映射。若沿用旧值，程序就无法区分“可以映射”和“必须拒绝”。相同的 GET，在不同时间有不同的价值。</p>
+<div class="methodGrid">
+<article><b>01 &nbsp; 写契约</b><p>固定业务规范 S、环境与故障 E、可用接口 A。约定客户端能看到哪些结果，以及每项事实最晚何时知道。</p></article>
+<article><b>02 &nbsp; 证下界</b><p>找出必须给出不同答案的两段历史。至少一次读取要在决策前分辨它们。用最小命中集计算必要读取数。</p></article>
+<article><b>03 &nbsp; 找上界</b><p>写出实际可执行的方案，核对每一步的读写、回执和绑定。在同一模型和成本口径下，上下界重合才称得上最优。</p></article>
+<article><b>04 &nbsp; 测收益</b><p>把合约和验证器固定，让 Agent 看性能数据、改源码、跑反例。通过后再看配对吞吐和对照场景。</p></article>
+</div>
+<div class="equation"><strong>L ≤ C* ≤ U</strong><div>算术张量几何启发我们问“信息共享要付多少代价”。这里用时间、状态对和查询构造 0/1 表。真正给出下界的是不可区分性论证。<br><a data-file="METHODOLOGY.md">推导、例子与可复用流程 ↗</a></div></div>
+</section>
+<section class="tint" id="bounds"><div class="wrap block">
+<div class="label">02　/　CONDITIONAL BOUNDS</div><h2>改变一条约束，重算上下界</h2>
+<p class="lead">选一条协议和一组故障假设。每格代表一次网关请求，虚线格是候选省下的调用。选择任一格，查看它承载的信息。</p>
+<div class="controls"><div id="protocol" class="seg"><button data-id="nvme" aria-pressed="true">NVMe/TCP</button><button data-id="sdc" aria-pressed="false">SDC</button></div>
+<label>契约强度 <select id="contract"><option>1　RPC 内稳定</option><option>2　保留建卷尾读</option><option>3　允许指定时点变化</option><option>4　保留池名反查故障</option><option>5　逐次读取故障等价</option></select></label></div>
+<div class="surface"><div class="stats" id="stats" aria-live="polite"></div><p id="assumption"></p>
+<div id="matrix"></div>
+<div class="legend"><span>保留读取</span><span>必要写入</span><span>可省读取</span></div>
+<div class="explain" id="detail" aria-live="polite"></div></div>
+<p class="note">首次成功，8 GiB 裸块卷，单写者，已完成 Probe，平台信息已缓存，池名缓存冷启动。P 的零次仅指网关请求。五档逐步加强，生产约束需要单独确认。</p>
+<a class="more" href="go.html">打开完整 Go 实验，逐条查看故障轨迹 ↗</a>　<a class="more" href="projection.html">查看早期投影实验 ↗</a>
+</div></section>
+<section class="wrap block" id="agent"><div class="label">03　/　HARNESS-FIRST</div>
+<h2>当 API 已经省无可省</h2>
+<p class="lead">严格条件下，SDC 仍需 11 次，NVMe/TCP 仍需 16 次。把目光移到零网关请求的发布阶段，CPU 采样显示，查找一个设备占了 86.18% 的样本。SDK 枚举目录、解析所有匹配链接，再把整张表交给只要一行的驱动。</p>
+<div class="rounds">
+<div><span>R1</span><article><b>过滤匹配项</b><p>仍要枚举目录并编译正则。256 设备时耗时下降 96.85%，单设备反而慢了 10.17%。</p></article><a data-file="powerflex-open/patches/r1.patch">淘汰 ↗</a></div>
+<div><span>R2</span><article><b>直接解析目标链接</b><p>只为规范 ID 构造路径，每次重新解析。遇到缺失、断链、权限异常或非标准 ID 时，回退原 SDK。</p></article><a data-file="powerflex-open/patches/r2.patch">保留 ↗</a></div>
+<div><span>R3</span><article><b>复用请求级日志对象</b><p>避免为每个字段重复创建 logger。在 256 设备、Info 档，和 R2 直接对比，分配量再降 35.55%，耗时改善仍不确定。</p></article><a data-file="powerflex-open/patches/r3.patch">评审 ↗</a></div>
+</div><p class="note">R1 数值来自 Fatal 档。提出方案的是当前实验中的 Codex，搜索范围从十处预设改写扩大到已有的服务生产 Go 文件。上游测试、故障等价条件和 API 下界独立于提案。</p>
+</section>
+<section id="results" class="dark"><div class="wrap block"><div class="label">04　/　MEASUREMENTS</div>
+<h2>局部快了，整条链路呢？</h2><p class="lead">Linux 虚拟机中的真实 Go 驱动、CSI gRPC 和 Dell Mock。每批顺序处理 64 个卷，用相反顺序交替运行原版与 R3。切换场景看哪些收益可以重复观察。</p>
+<div class="seg" id="scenario"><button data-id="sdc256" aria-pressed="true">SDC · 256 设备</button><button data-id="delay">每请求 +2 ms</button><button data-id="sdc1">SDC · 1 设备</button><button data-id="nvme1">NVMe/TCP · 1 设备</button></div>
+<div class="plot" aria-live="polite"><div id="bars"></div><div id="gain"></div></div>
+<p class="note" id="analysis"></p>
+<p class="note">吞吐均按卷/秒计。增益取各对速率之比减一后的中位数，不能直接用图中两臂的中位数相除。区间来自 5,000 次配对自举。整链路采用 Fatal 日志级别，挂载与块设备行为由模拟器提供。</p>
+<div class="timing"><h3>单独计时 NodePublishVolume</h3><div class="seg" id="level"><button data-id="info" aria-pressed="true">Info</button><button data-id="fatal">Fatal</button></div></div>
+<div class="scroll"><table><thead><tr><th>设备数</th><th>原版 μs</th><th>R3 μs</th><th>耗时降幅</th><th>分配降幅</th></tr></thead><tbody id="times"></tbody></table></div>
+<p class="note">单方法实验预先完成前三阶段，不包含 gRPC 传输。Info 日志写入虚拟机共享文件，输出介质会影响绝对耗时。</p>
+</div></section>
+<section class="wrap block end"><div class="label">05　/　EVIDENCE</div><h2>把每个数字追到原始记录</h2>
+<div class="proofs"><a data-file="powerflex-open/results/replication/gate.json"><b>11,425</b>DST 轨迹无失败 ↗</a><a data-file="powerflex-open/results/replication/summary.json"><b>842</b>上游场景通过 ↗</a><a data-file="powerflex-open/results/model/fresh.txt"><b>3,840</b>设备模型不同状态 ↗</a><a data-file="powerflex-open/results/replication/stream/summary.json"><b>16</b>无额外时延时每场景配对数 ↗</a></div>
+<details open><summary>什么还没有被证明？</summary><p>模型检查只覆盖给定的有限状态和观测字段。设备路径假定 Linux 目录区分大小写，查询期间可正常枚举。真实阵列、并发设备替换、网络抖动与生产日志配置需要另测。+53.71% 仅属于无额外等待的 256 设备场景。</p></details>
+<details><summary>验证器自己也会犯错吗？</summary><p>首次附加评分把两臂的吞吐比写反，误报 −33.85%。我们保存原判、修正公式、从批耗时独立复算得 +51.17%，重新锁定并全量复测得 +53.71%。<a data-file="powerflex-open/history/scoring.diff">查看一行修复 ↗</a></p></details>
+<details><summary>如何迁移到另一个系统？</summary><p>给定一次任务，列出成功结果、失败行为、可用读取、写入与最晚决策时点。先举出两个必须区分的世界，再写最小查询集与可执行见证。保留失败样例，独立测吞吐。<a data-file="METHODOLOGY.md">实验模板 ↗</a></p></details>
+<div class="actions"><a class="primary" data-file="README.md">复现实验 ↗</a><a data-file="driver/service/node.go">读优化源码 ↗</a><a data-file="powerflex-open/REPLAY.md">接入 Agent ↗</a></div>
+</section></main>
+<footer><div class="wrap">PowerFlex CSI Lab　·　独立研究实验 <a href="#top">返回顶部 ↑</a></div></footer>
+<noscript>交互图需要 JavaScript。<a href="https://github.com/minatoaquaMK2/powerflex-csi-lab">阅读静态报告</a></noscript>
+</body></html>

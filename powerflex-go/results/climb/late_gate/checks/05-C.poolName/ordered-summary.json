@@ -1,0 +1,570 @@
+{
+  "nvme": {
+    "A.byName": {
+      "base": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": [
+        "steps.A.code",
+        "NotFound",
+        "OK"
+      ],
+      "injected": 0
+    },
+    "A.guid": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "A.publisher": {
+      "base": [
+        "A",
+        "Internal",
+        0,
+        0
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": [
+        "steps.A.code",
+        "Internal",
+        "OK"
+      ],
+      "injected": 0
+    },
+    "A.status": {
+      "base": [
+        "A",
+        "Internal",
+        0,
+        0
+      ],
+      "candidate": [
+        "A",
+        "Internal",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.check": {
+      "base": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": [
+        "steps.A",
+        null,
+        {
+          "code": "OK",
+          "mapped": [
+            "15d2cc7400010000"
+          ],
+          "response": {},
+          "stage": "A",
+          "writes": [
+            [
+              "/api/instances/Volume::70662d6c61623031/action/addMappedHost",
+              {
+                "allowMultipleMappings": "false",
+                "hostId": "15d2cc7400010000"
+              }
+            ]
+          ]
+        }
+      ],
+      "injected": 0
+    },
+    "C.install": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.poolName": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "first": [
+        "steps.A",
+        {
+          "code": "OK",
+          "mapped": [
+            "15d2cc7400010000"
+          ],
+          "response": {},
+          "stage": "A",
+          "writes": [
+            [
+              "/api/instances/Volume::70662d6c61623031/action/addMappedHost",
+              {
+                "allowMultipleMappings": "false",
+                "hostId": "15d2cc7400010000"
+              }
+            ]
+          ]
+        },
+        null
+      ],
+      "injected": 1
+    },
+    "C.receipt": {
+      "base": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "candidate": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.resolve": {
+      "base": [
+        "C",
+        "Internal",
+        0,
+        0
+      ],
+      "candidate": [
+        "C",
+        "Internal",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.tail": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "S.connect": {
+      "base": [
+        "S",
+        "Internal",
+        1,
+        0
+      ],
+      "candidate": [
+        "S",
+        "Internal",
+        1,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "S.discovery": {
+      "base": [
+        "S",
+        "Internal",
+        1,
+        0
+      ],
+      "candidate": [
+        "S",
+        "Internal",
+        1,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "S.exists": {
+      "base": [
+        "S",
+        "NotFound",
+        1,
+        0
+      ],
+      "candidate": [
+        "S",
+        "NotFound",
+        1,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "S.registry": {
+      "base": [
+        "S",
+        "NotFound",
+        1,
+        0
+      ],
+      "candidate": [
+        "S",
+        "NotFound",
+        1,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "empty2": {
+      "base": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": [
+        "steps.A.code",
+        "NotFound",
+        "OK"
+      ],
+      "injected": 0
+    },
+    "normal": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 0
+    },
+    "tail101": {
+      "base": [
+        "C",
+        "Unknown",
+        0,
+        0
+      ],
+      "candidate": [
+        "C",
+        "Unknown",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 101
+    },
+    "withdraw2": {
+      "base": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": [
+        "steps.A.code",
+        "NotFound",
+        "OK"
+      ],
+      "injected": 0
+    }
+  },
+  "sdc": {
+    "A.guid": {
+      "base": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "candidate": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "A.publisher": {
+      "base": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": [
+        "steps.A.code",
+        "NotFound",
+        "OK"
+      ],
+      "injected": 0
+    },
+    "A.status": {
+      "base": [
+        "A",
+        "Internal",
+        0,
+        0
+      ],
+      "candidate": [
+        "A",
+        "Internal",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.check": {
+      "base": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": [
+        "steps.A",
+        null,
+        {
+          "code": "OK",
+          "mapped": [
+            "d0f055a700000000"
+          ],
+          "response": {},
+          "stage": "A",
+          "writes": [
+            [
+              "/api/instances/Volume::70662d6c61623031/action/addMappedSdc",
+              {
+                "allowMultipleMappings": "false",
+                "sdcId": "d0f055a700000000"
+              }
+            ]
+          ]
+        }
+      ],
+      "injected": 0
+    },
+    "C.install": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.poolName": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "first": [
+        "steps.A",
+        {
+          "code": "OK",
+          "mapped": [
+            "d0f055a700000000"
+          ],
+          "response": {},
+          "stage": "A",
+          "writes": [
+            [
+              "/api/instances/Volume::70662d6c61623031/action/addMappedSdc",
+              {
+                "allowMultipleMappings": "false",
+                "sdcId": "d0f055a700000000"
+              }
+            ]
+          ]
+        },
+        null
+      ],
+      "injected": 1
+    },
+    "C.receipt": {
+      "base": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "candidate": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.resolve": {
+      "base": [
+        "C",
+        "Internal",
+        0,
+        0
+      ],
+      "candidate": [
+        "C",
+        "Internal",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.tail": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "normal": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 0
+    },
+    "tail101": {
+      "base": [
+        "C",
+        "Unknown",
+        0,
+        0
+      ],
+      "candidate": [
+        "C",
+        "Unknown",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 101
+    }
+  }
+}

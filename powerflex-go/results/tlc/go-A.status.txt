@@ -1,0 +1,65 @@
+TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
+Running breadth-first search Model-Checking with fp 0 and seed 42 with 1 worker on 3 cores with 1024MB heap and 64MB offheap memory [pid: 26989] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <model>/GoSnapshots.tla
+Parsing file <builtin>/Naturals.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <builtin>/Sequences.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <builtin>/Json.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/Json.tla)
+Parsing file <builtin>/_TLCTrace.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file <builtin>/FiniteSets.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <builtin>/TLC.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file <builtin>/TLCExt.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <builtin>/Integers.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Json
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module GoSnapshots
+Linting of module Json
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module GoSnapshots
+Starting... (2026-12-21 18:17:22)
+Computing initial states...
+Error: Invariant Mapping is violated by the initial state:
+z = [ flags |-> <<"other">>,
+  code |-> "Internal",
+  rpc |-> "A",
+  proto |-> "nvme",
+  creates |-> 1,
+  maps |-> 0,
+  tries |-> 1,
+  binds |-> 0,
+  priorCreates |-> 1,
+  priorMaps |-> 0,
+  priorBinds |-> 0,
+  previous |-> "C",
+  retry |-> FALSE,
+  acknowledged |-> TRUE,
+  ambiguous |-> FALSE,
+  replied |-> FALSE,
+  last |-> TRUE,
+  again |-> FALSE,
+  install |-> "",
+  actualInstall |-> "",
+  poolName |-> "",
+  actualName |-> "",
+  hasID |-> FALSE,
+  capacityKiB |-> 0,
+  gate |-> FALSE,
+  tail |-> 0,
+  busy |-> 0,
+  tailLast |-> TRUE,
+  owner |-> "d0f055a70000000c",
+  target |-> "15d2cc7400010000",
+  priorTries |-> 0,
+  readStatus |-> FALSE,
+  readExists |-> FALSE,
+  readRegistry |-> FALSE,
+  connections |-> 0,
+  calls |-> 0 ]
+
+Finished in 00s at (2026-12-21 18:17:22)

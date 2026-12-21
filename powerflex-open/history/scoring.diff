@@ -1,0 +1,11 @@
+--- history/bench.py.v1	2026-12-21 19:46:58
++++ bench.py	2026-12-21 19:46:58
+@@ -220,7 +220,7 @@
+             if pair:
+                 b = [r[metric] for r in rows["new"]]
+                 gains = [
+-                    100 * (x / y - 1 if metric == "vol_s" else 1 - y / x)
++                    100 * (y / x - 1 if metric == "vol_s" else 1 - y / x)
+                     for x, y in zip(a, b, strict=True)
+                 ]
+                 rand = random.Random(405)

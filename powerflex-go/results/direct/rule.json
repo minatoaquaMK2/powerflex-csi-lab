@@ -1,0 +1,7 @@
+{
+  "bootstrap_low_gt": 0.0,
+  "minimum_paired_pct": 5.0,
+  "preserve_all_requests": true,
+  "size": 1024,
+  "stock_bootstrap_high_gte": 0.0
+}

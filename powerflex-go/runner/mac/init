@@ -1,0 +1,36 @@
+#!/bin/sh
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+/bin/busybox --install -s /bin
+finish() { sync; poweroff -f; }
+trap finish EXIT
+set -e
+mkdir -p /dev /proc /sys /tmp /etc /root /run /in /out /var/tmp /var/lib/kubelet/pods
+mount -t devtmpfs none /dev
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mkdir -p /dev/shm
+ip link set lo up
+insmod /lib/modules/*/kernel/net/core/failover.ko
+insmod /lib/modules/*/kernel/drivers/net/net_failover.ko
+insmod /lib/modules/*/kernel/drivers/net/virtio_net.ko
+ip link set eth0 up
+ip addr add 192.0.2.1/32 dev eth0
+ip -4 address show dev eth0
+echo '127.0.0.1 localhost' >/etc/hosts
+echo 'root:x:0:0:root:/root:/bin/sh' >/etc/passwd
+hostname pf-verifier
+insmod /lib/modules/*/kernel/fs/fuse/fuse.ko
+insmod /lib/modules/*/kernel/fs/fuse/virtiofs.ko
+mount -t virtiofs -o ro cases /in
+mount -t virtiofs results /out
+export HOME=/root GOMAXPROCS=4 TZ=UTC
+uname -a
+mkdir /src
+cp -R /in/service /src/
+cd /src/service
+set +e
+/bin/sh /in/run.sh
+code=$?
+echo "$code" >/out/exit.txt
+echo "Guest status $code"
+exit "$code"

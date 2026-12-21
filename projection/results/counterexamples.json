@@ -1,0 +1,8664 @@
+{
+  "SDC/outage": {
+    "rejected": {
+      "facts": {
+        "status": "OK",
+        "replies": "CASP",
+        "context": {
+          "volume": {
+            "id": "0123456789abcdef-fe0123456789abcd",
+            "pool": "p",
+            "poolName": "Gold",
+            "size": 8,
+            "stamp": 10,
+            "install": "i",
+            "name": "testvol1"
+          },
+          "publish": {}
+        },
+        "creates": 1,
+        "map_attempts": 1,
+        "maps": 1,
+        "binds": 1,
+        "local": [
+          [
+            "lookup",
+            "ready"
+          ],
+          [
+            "bind",
+            "0123456789abcdef-fe0123456789abcd"
+          ]
+        ],
+        "unsafe": []
+      },
+      "calls": 7,
+      "sites": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.install",
+        "A.guid",
+        "A.status",
+        "A.map"
+      ],
+      "timeline": [
+        [
+          0,
+          "start",
+          "C",
+          0
+        ],
+        [
+          10,
+          "http",
+          "C.resolve",
+          200,
+          null,
+          [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        ],
+        [
+          10,
+          "http",
+          "C.commit",
+          200,
+          {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          {
+            "id": "fe0123456789abcd"
+          }
+        ],
+        [
+          20,
+          "http",
+          "C.receipt",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          30,
+          "http",
+          "C.install",
+          200,
+          null,
+          [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        ],
+        [
+          400,
+          "reply",
+          "C",
+          {
+            "volume": {
+              "id": "0123456789abcdef-fe0123456789abcd",
+              "pool": "p",
+              "poolName": "Gold",
+              "size": 8,
+              "stamp": 10,
+              "install": "i",
+              "name": "testvol1"
+            }
+          }
+        ],
+        [
+          901,
+          "env",
+          "mapping",
+          "free"
+        ],
+        [
+          1000,
+          "start",
+          "A",
+          0
+        ],
+        [
+          1010,
+          "http",
+          "A.guid",
+          200,
+          null,
+          [
+            {
+              "id": "h",
+              "guid": "NODE",
+              "name": "unused"
+            }
+          ]
+        ],
+        [
+          1020,
+          "http",
+          "A.status",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          1030,
+          "http",
+          "A.map",
+          200,
+          {
+            "host": "h"
+          },
+          {}
+        ],
+        [
+          1400,
+          "reply",
+          "A",
+          {
+            "publish": {}
+          }
+        ],
+        [
+          2000,
+          "start",
+          "S",
+          0
+        ],
+        [
+          2400,
+          "reply",
+          "S",
+          {}
+        ],
+        [
+          2911,
+          "env",
+          "device",
+          "ready"
+        ],
+        [
+          3000,
+          "start",
+          "P",
+          0
+        ],
+        [
+          3000,
+          "local",
+          "lookup",
+          "ready"
+        ],
+        [
+          3000,
+          "local",
+          "bind",
+          "0123456789abcdef-fe0123456789abcd"
+        ],
+        [
+          3400,
+          "reply",
+          "P",
+          {}
+        ]
+      ],
+      "requests": [
+        {
+          "rpc": "C",
+          "operation": "pool",
+          "verb": "GET",
+          "path": "/api/types/StoragePool/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "create",
+          "verb": "POST",
+          "path": "/api/types/Volume/instances",
+          "status": 200,
+          "body": {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          "response": {
+            "id": "fe0123456789abcd"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "system",
+          "verb": "GET",
+          "path": "/api/types/System/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        },
+        {
+          "rpc": "A",
+          "operation": "hosts",
+          "verb": "GET",
+          "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "h",
+              "guid": "NODE",
+              "name": "unused"
+            }
+          ]
+        },
+        {
+          "rpc": "A",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "A",
+          "operation": "mapSdc",
+          "verb": "POST",
+          "path": "/api/instances/Volume::fe0123456789abcd/action/addMappedSdc",
+          "status": 200,
+          "body": {
+            "host": "h"
+          },
+          "response": {}
+        }
+      ],
+      "scenario": {
+        "w": {},
+        "busy": 101
+      },
+      "by_rpc": [
+        4,
+        3,
+        0,
+        0
+      ]
+    },
+    "accepted": {
+      "facts": {
+        "status": "ReadFailure",
+        "replies": "",
+        "context": {},
+        "creates": 1,
+        "map_attempts": 0,
+        "maps": 0,
+        "binds": 0,
+        "local": [],
+        "unsafe": []
+      },
+      "calls": 105,
+      "sites": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.install",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail"
+      ],
+      "timeline": [
+        [
+          0,
+          "start",
+          "C",
+          0
+        ],
+        [
+          10,
+          "http",
+          "C.resolve",
+          200,
+          null,
+          [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        ],
+        [
+          10,
+          "http",
+          "C.commit",
+          200,
+          {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          {
+            "id": "fe0123456789abcd"
+          }
+        ],
+        [
+          20,
+          "http",
+          "C.receipt",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          30,
+          "http",
+          "C.install",
+          200,
+          null,
+          [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        ],
+        [
+          50,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          53,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          56,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          59,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          62,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          65,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          68,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          71,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          74,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          77,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          80,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          83,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          86,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          89,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          92,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          95,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          98,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          101,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          104,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          107,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          110,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          113,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          116,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          119,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          122,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          125,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          128,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          131,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          134,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          137,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          140,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          143,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          146,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          149,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          152,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          155,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          158,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          161,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          164,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          167,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          170,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          173,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          176,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          179,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          182,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          185,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          188,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          191,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          194,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          197,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          200,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          203,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          206,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          209,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          212,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          215,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          218,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          221,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          224,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          227,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          230,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          233,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          236,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          239,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          242,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          245,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          248,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          251,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          254,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          257,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          260,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          263,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          266,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          269,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          272,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          275,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          278,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          281,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          284,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          287,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          290,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          293,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          296,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          299,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          302,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          305,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          308,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          311,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          314,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          317,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          320,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          323,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          326,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          329,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          332,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          335,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          338,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          341,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          344,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          347,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          350,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          350,
+          "error",
+          "C",
+          "ReadFailure"
+        ]
+      ],
+      "requests": [
+        {
+          "rpc": "C",
+          "operation": "pool",
+          "verb": "GET",
+          "path": "/api/types/StoragePool/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "create",
+          "verb": "POST",
+          "path": "/api/types/Volume/instances",
+          "status": 200,
+          "body": {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          "response": {
+            "id": "fe0123456789abcd"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "system",
+          "verb": "GET",
+          "path": "/api/types/System/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        }
+      ],
+      "scenario": {
+        "w": {},
+        "busy": 101
+      },
+      "by_rpc": [
+        105,
+        0,
+        0,
+        0
+      ]
+    },
+    "old": "guarded",
+    "new": "late_gate"
+  },
+  "SDC/pool": {
+    "rejected": {
+      "facts": {
+        "status": "OK",
+        "replies": "CASP",
+        "context": {
+          "volume": {
+            "id": "0123456789abcdef-fe0123456789abcd",
+            "pool": "p",
+            "poolName": "Gold",
+            "size": 8,
+            "stamp": 10,
+            "install": "i",
+            "name": "testvol1"
+          },
+          "publish": {}
+        },
+        "creates": 1,
+        "map_attempts": 1,
+        "maps": 1,
+        "binds": 1,
+        "local": [
+          [
+            "lookup",
+            "ready"
+          ],
+          [
+            "bind",
+            "0123456789abcdef-fe0123456789abcd"
+          ]
+        ],
+        "unsafe": []
+      },
+      "calls": 8,
+      "sites": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.install",
+        "C.tail",
+        "A.guid",
+        "A.status",
+        "A.map"
+      ],
+      "timeline": [
+        [
+          0,
+          "start",
+          "C",
+          0
+        ],
+        [
+          10,
+          "http",
+          "C.resolve",
+          200,
+          null,
+          [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        ],
+        [
+          10,
+          "http",
+          "C.commit",
+          200,
+          {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          {
+            "id": "fe0123456789abcd"
+          }
+        ],
+        [
+          20,
+          "http",
+          "C.receipt",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          30,
+          "http",
+          "C.install",
+          200,
+          null,
+          [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        ],
+        [
+          31,
+          "env",
+          "pool",
+          "replacement"
+        ],
+        [
+          50,
+          "http",
+          "C.tail",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          400,
+          "reply",
+          "C",
+          {
+            "volume": {
+              "id": "0123456789abcdef-fe0123456789abcd",
+              "pool": "p",
+              "poolName": "Gold",
+              "size": 8,
+              "stamp": 10,
+              "install": "i",
+              "name": "testvol1"
+            }
+          }
+        ],
+        [
+          901,
+          "env",
+          "mapping",
+          "free"
+        ],
+        [
+          1000,
+          "start",
+          "A",
+          0
+        ],
+        [
+          1010,
+          "http",
+          "A.guid",
+          200,
+          null,
+          [
+            {
+              "id": "h",
+              "guid": "NODE",
+              "name": "unused"
+            }
+          ]
+        ],
+        [
+          1020,
+          "http",
+          "A.status",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          1030,
+          "http",
+          "A.map",
+          200,
+          {
+            "host": "h"
+          },
+          {}
+        ],
+        [
+          1400,
+          "reply",
+          "A",
+          {
+            "publish": {}
+          }
+        ],
+        [
+          2000,
+          "start",
+          "S",
+          0
+        ],
+        [
+          2400,
+          "reply",
+          "S",
+          {}
+        ],
+        [
+          2911,
+          "env",
+          "device",
+          "ready"
+        ],
+        [
+          3000,
+          "start",
+          "P",
+          0
+        ],
+        [
+          3000,
+          "local",
+          "lookup",
+          "ready"
+        ],
+        [
+          3000,
+          "local",
+          "bind",
+          "0123456789abcdef-fe0123456789abcd"
+        ],
+        [
+          3400,
+          "reply",
+          "P",
+          {}
+        ]
+      ],
+      "requests": [
+        {
+          "rpc": "C",
+          "operation": "pool",
+          "verb": "GET",
+          "path": "/api/types/StoragePool/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "create",
+          "verb": "POST",
+          "path": "/api/types/Volume/instances",
+          "status": 200,
+          "body": {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          "response": {
+            "id": "fe0123456789abcd"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "system",
+          "verb": "GET",
+          "path": "/api/types/System/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "A",
+          "operation": "hosts",
+          "verb": "GET",
+          "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "h",
+              "guid": "NODE",
+              "name": "unused"
+            }
+          ]
+        },
+        {
+          "rpc": "A",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "A",
+          "operation": "mapSdc",
+          "verb": "POST",
+          "path": "/api/instances/Volume::fe0123456789abcd/action/addMappedSdc",
+          "status": 200,
+          "body": {
+            "host": "h"
+          },
+          "response": {}
+        }
+      ],
+      "scenario": {
+        "w": {},
+        "pool_change": true
+      },
+      "by_rpc": [
+        5,
+        3,
+        0,
+        0
+      ]
+    },
+    "accepted": {
+      "facts": {
+        "status": "AlreadyExists",
+        "replies": "",
+        "context": {},
+        "creates": 1,
+        "map_attempts": 0,
+        "maps": 0,
+        "binds": 0,
+        "local": [],
+        "unsafe": []
+      },
+      "calls": 5,
+      "sites": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.install",
+        "C.check"
+      ],
+      "timeline": [
+        [
+          0,
+          "start",
+          "C",
+          0
+        ],
+        [
+          10,
+          "http",
+          "C.resolve",
+          200,
+          null,
+          [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        ],
+        [
+          10,
+          "http",
+          "C.commit",
+          200,
+          {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          {
+            "id": "fe0123456789abcd"
+          }
+        ],
+        [
+          20,
+          "http",
+          "C.receipt",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          30,
+          "http",
+          "C.install",
+          200,
+          null,
+          [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        ],
+        [
+          31,
+          "env",
+          "pool",
+          "replacement"
+        ],
+        [
+          40,
+          "http",
+          "C.check",
+          200,
+          null,
+          [
+            {
+              "id": "replacement",
+              "name": "Gold"
+            }
+          ]
+        ],
+        [
+          40,
+          "error",
+          "C",
+          "AlreadyExists"
+        ]
+      ],
+      "requests": [
+        {
+          "rpc": "C",
+          "operation": "pool",
+          "verb": "GET",
+          "path": "/api/types/StoragePool/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "create",
+          "verb": "POST",
+          "path": "/api/types/Volume/instances",
+          "status": 200,
+          "body": {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          "response": {
+            "id": "fe0123456789abcd"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "system",
+          "verb": "GET",
+          "path": "/api/types/System/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "pool",
+          "verb": "GET",
+          "path": "/api/types/StoragePool/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "replacement",
+              "name": "Gold"
+            }
+          ]
+        }
+      ],
+      "scenario": {
+        "w": {},
+        "pool_change": true
+      },
+      "by_rpc": [
+        5,
+        0,
+        0,
+        0
+      ]
+    },
+    "old": "late_gate",
+    "new": "churn"
+  },
+  "SDC/host": {
+    "rejected": {
+      "facts": {
+        "status": "Internal",
+        "replies": "C",
+        "context": {
+          "volume": {
+            "id": "0123456789abcdef-fe0123456789abcd",
+            "pool": "p",
+            "poolName": "Gold",
+            "size": 8,
+            "stamp": 10,
+            "install": "i",
+            "name": "testvol1"
+          }
+        },
+        "creates": 1,
+        "map_attempts": 1,
+        "maps": 0,
+        "binds": 0,
+        "local": [],
+        "unsafe": [
+          "stale-host"
+        ]
+      },
+      "calls": 8,
+      "sites": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.install",
+        "C.tail",
+        "A.guid",
+        "A.status",
+        "A.map"
+      ],
+      "timeline": [
+        [
+          0,
+          "start",
+          "C",
+          0
+        ],
+        [
+          10,
+          "http",
+          "C.resolve",
+          200,
+          null,
+          [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        ],
+        [
+          10,
+          "http",
+          "C.commit",
+          200,
+          {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          {
+            "id": "fe0123456789abcd"
+          }
+        ],
+        [
+          20,
+          "http",
+          "C.receipt",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          30,
+          "http",
+          "C.install",
+          200,
+          null,
+          [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        ],
+        [
+          50,
+          "http",
+          "C.tail",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          400,
+          "reply",
+          "C",
+          {
+            "volume": {
+              "id": "0123456789abcdef-fe0123456789abcd",
+              "pool": "p",
+              "poolName": "Gold",
+              "size": 8,
+              "stamp": 10,
+              "install": "i",
+              "name": "testvol1"
+            }
+          }
+        ],
+        [
+          901,
+          "env",
+          "mapping",
+          "free"
+        ],
+        [
+          1000,
+          "start",
+          "A",
+          0
+        ],
+        [
+          1010,
+          "http",
+          "A.guid",
+          200,
+          null,
+          [
+            {
+              "id": "h",
+              "guid": "NODE",
+              "name": "unused"
+            }
+          ]
+        ],
+        [
+          1020,
+          "http",
+          "A.status",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          1021,
+          "env",
+          "host",
+          "new-host"
+        ],
+        [
+          1030,
+          "http",
+          "A.map",
+          404,
+          {
+            "host": "h"
+          },
+          {}
+        ],
+        [
+          1030,
+          "error",
+          "A",
+          "Internal"
+        ]
+      ],
+      "requests": [
+        {
+          "rpc": "C",
+          "operation": "pool",
+          "verb": "GET",
+          "path": "/api/types/StoragePool/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "create",
+          "verb": "POST",
+          "path": "/api/types/Volume/instances",
+          "status": 200,
+          "body": {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          "response": {
+            "id": "fe0123456789abcd"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "system",
+          "verb": "GET",
+          "path": "/api/types/System/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "A",
+          "operation": "hosts",
+          "verb": "GET",
+          "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "h",
+              "guid": "NODE",
+              "name": "unused"
+            }
+          ]
+        },
+        {
+          "rpc": "A",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "A",
+          "operation": "mapSdc",
+          "verb": "POST",
+          "path": "/api/instances/Volume::fe0123456789abcd/action/addMappedSdc",
+          "status": 404,
+          "body": {
+            "host": "h"
+          },
+          "response": {}
+        }
+      ],
+      "scenario": {
+        "w": {},
+        "host_change": true
+      },
+      "by_rpc": [
+        5,
+        3,
+        0,
+        0
+      ]
+    },
+    "accepted": {
+      "facts": {
+        "status": "OK",
+        "replies": "CASP",
+        "context": {
+          "volume": {
+            "id": "0123456789abcdef-fe0123456789abcd",
+            "pool": "p",
+            "poolName": "Gold",
+            "size": 8,
+            "stamp": 10,
+            "install": "i",
+            "name": "testvol1"
+          },
+          "publish": {}
+        },
+        "creates": 1,
+        "map_attempts": 1,
+        "maps": 1,
+        "binds": 1,
+        "local": [
+          [
+            "lookup",
+            "ready"
+          ],
+          [
+            "bind",
+            "0123456789abcdef-fe0123456789abcd"
+          ]
+        ],
+        "unsafe": []
+      },
+      "calls": 10,
+      "sites": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.install",
+        "C.check",
+        "C.tail",
+        "A.guid",
+        "A.status",
+        "A.publisher",
+        "A.map"
+      ],
+      "timeline": [
+        [
+          0,
+          "start",
+          "C",
+          0
+        ],
+        [
+          10,
+          "http",
+          "C.resolve",
+          200,
+          null,
+          [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        ],
+        [
+          10,
+          "http",
+          "C.commit",
+          200,
+          {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          {
+            "id": "fe0123456789abcd"
+          }
+        ],
+        [
+          20,
+          "http",
+          "C.receipt",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          30,
+          "http",
+          "C.install",
+          200,
+          null,
+          [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        ],
+        [
+          40,
+          "http",
+          "C.check",
+          200,
+          null,
+          [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        ],
+        [
+          50,
+          "http",
+          "C.tail",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          400,
+          "reply",
+          "C",
+          {
+            "volume": {
+              "id": "0123456789abcdef-fe0123456789abcd",
+              "pool": "p",
+              "poolName": "Gold",
+              "size": 8,
+              "stamp": 10,
+              "install": "i",
+              "name": "testvol1"
+            }
+          }
+        ],
+        [
+          901,
+          "env",
+          "mapping",
+          "free"
+        ],
+        [
+          1000,
+          "start",
+          "A",
+          0
+        ],
+        [
+          1010,
+          "http",
+          "A.guid",
+          200,
+          null,
+          [
+            {
+              "id": "h",
+              "guid": "NODE",
+              "name": "unused"
+            }
+          ]
+        ],
+        [
+          1020,
+          "http",
+          "A.status",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          1021,
+          "env",
+          "host",
+          "new-host"
+        ],
+        [
+          1030,
+          "http",
+          "A.publisher",
+          200,
+          null,
+          [
+            {
+              "id": "new-host",
+              "guid": "NODE",
+              "name": "unused"
+            }
+          ]
+        ],
+        [
+          1030,
+          "http",
+          "A.map",
+          200,
+          {
+            "host": "new-host"
+          },
+          {}
+        ],
+        [
+          1400,
+          "reply",
+          "A",
+          {
+            "publish": {}
+          }
+        ],
+        [
+          2000,
+          "start",
+          "S",
+          0
+        ],
+        [
+          2400,
+          "reply",
+          "S",
+          {}
+        ],
+        [
+          2911,
+          "env",
+          "device",
+          "ready"
+        ],
+        [
+          3000,
+          "start",
+          "P",
+          0
+        ],
+        [
+          3000,
+          "local",
+          "lookup",
+          "ready"
+        ],
+        [
+          3000,
+          "local",
+          "bind",
+          "0123456789abcdef-fe0123456789abcd"
+        ],
+        [
+          3400,
+          "reply",
+          "P",
+          {}
+        ]
+      ],
+      "requests": [
+        {
+          "rpc": "C",
+          "operation": "pool",
+          "verb": "GET",
+          "path": "/api/types/StoragePool/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "create",
+          "verb": "POST",
+          "path": "/api/types/Volume/instances",
+          "status": 200,
+          "body": {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          "response": {
+            "id": "fe0123456789abcd"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "system",
+          "verb": "GET",
+          "path": "/api/types/System/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "pool",
+          "verb": "GET",
+          "path": "/api/types/StoragePool/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "A",
+          "operation": "hosts",
+          "verb": "GET",
+          "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "h",
+              "guid": "NODE",
+              "name": "unused"
+            }
+          ]
+        },
+        {
+          "rpc": "A",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "A",
+          "operation": "hosts",
+          "verb": "GET",
+          "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "new-host",
+              "guid": "NODE",
+              "name": "unused"
+            }
+          ]
+        },
+        {
+          "rpc": "A",
+          "operation": "mapSdc",
+          "verb": "POST",
+          "path": "/api/instances/Volume::fe0123456789abcd/action/addMappedSdc",
+          "status": 200,
+          "body": {
+            "host": "new-host"
+          },
+          "response": {}
+        }
+      ],
+      "scenario": {
+        "w": {},
+        "host_change": true
+      },
+      "by_rpc": [
+        6,
+        4,
+        0,
+        0
+      ]
+    },
+    "old": "late_gate",
+    "new": "churn"
+  },
+  "NVMe/outage": {
+    "rejected": {
+      "facts": {
+        "status": "OK",
+        "replies": "CASP",
+        "context": {
+          "volume": {
+            "id": "0123456789abcdef-fe0123456789abcd",
+            "pool": "p",
+            "poolName": "Gold",
+            "size": 8,
+            "stamp": 10,
+            "install": "i",
+            "name": "testvol1"
+          },
+          "publish": {}
+        },
+        "creates": 1,
+        "map_attempts": 1,
+        "maps": 1,
+        "binds": 1,
+        "local": [
+          [
+            "discover",
+            "a"
+          ],
+          [
+            "connect",
+            "a"
+          ],
+          [
+            "lookup",
+            "ready"
+          ],
+          [
+            "bind",
+            "0123456789abcdef-fe0123456789abcd"
+          ]
+        ],
+        "unsafe": []
+      },
+      "calls": 10,
+      "sites": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.install",
+        "A.guid",
+        "A.status",
+        "A.map",
+        "S.discovery",
+        "S.exists",
+        "S.registry"
+      ],
+      "timeline": [
+        [
+          0,
+          "start",
+          "C",
+          0
+        ],
+        [
+          10,
+          "http",
+          "C.resolve",
+          200,
+          null,
+          [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        ],
+        [
+          10,
+          "http",
+          "C.commit",
+          200,
+          {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          {
+            "id": "fe0123456789abcd"
+          }
+        ],
+        [
+          20,
+          "http",
+          "C.receipt",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          30,
+          "http",
+          "C.install",
+          200,
+          null,
+          [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        ],
+        [
+          400,
+          "reply",
+          "C",
+          {
+            "volume": {
+              "id": "0123456789abcdef-fe0123456789abcd",
+              "pool": "p",
+              "poolName": "Gold",
+              "size": 8,
+              "stamp": 10,
+              "install": "i",
+              "name": "testvol1"
+            }
+          }
+        ],
+        [
+          901,
+          "env",
+          "mapping",
+          "free"
+        ],
+        [
+          1000,
+          "start",
+          "A",
+          0
+        ],
+        [
+          1010,
+          "http",
+          "A.guid",
+          200,
+          null,
+          [
+            {
+              "id": "h",
+              "guid": "UNUSED",
+              "name": "node"
+            }
+          ]
+        ],
+        [
+          1020,
+          "http",
+          "A.status",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          1030,
+          "http",
+          "A.map",
+          200,
+          {
+            "host": "h"
+          },
+          {}
+        ],
+        [
+          1400,
+          "reply",
+          "A",
+          {
+            "publish": {}
+          }
+        ],
+        [
+          2000,
+          "start",
+          "S",
+          0
+        ],
+        [
+          2010,
+          "http",
+          "S.discovery",
+          200,
+          null,
+          [
+            "a"
+          ]
+        ],
+        [
+          2010,
+          "local",
+          "discover",
+          "a"
+        ],
+        [
+          2020,
+          "http",
+          "S.exists",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "self"
+          }
+        ],
+        [
+          2020,
+          "http",
+          "S.registry",
+          200,
+          null,
+          [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        ],
+        [
+          2030,
+          "local",
+          "connect",
+          "a"
+        ],
+        [
+          2400,
+          "reply",
+          "S",
+          {}
+        ],
+        [
+          2911,
+          "env",
+          "device",
+          "ready"
+        ],
+        [
+          3000,
+          "start",
+          "P",
+          0
+        ],
+        [
+          3000,
+          "local",
+          "lookup",
+          "ready"
+        ],
+        [
+          3000,
+          "local",
+          "bind",
+          "0123456789abcdef-fe0123456789abcd"
+        ],
+        [
+          3400,
+          "reply",
+          "P",
+          {}
+        ]
+      ],
+      "requests": [
+        {
+          "rpc": "C",
+          "operation": "pool",
+          "verb": "GET",
+          "path": "/api/types/StoragePool/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "create",
+          "verb": "POST",
+          "path": "/api/types/Volume/instances",
+          "status": 200,
+          "body": {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          "response": {
+            "id": "fe0123456789abcd"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "system",
+          "verb": "GET",
+          "path": "/api/types/System/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        },
+        {
+          "rpc": "A",
+          "operation": "hosts",
+          "verb": "GET",
+          "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "h",
+              "guid": "UNUSED",
+              "name": "node"
+            }
+          ]
+        },
+        {
+          "rpc": "A",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "A",
+          "operation": "mapHost",
+          "verb": "POST",
+          "path": "/api/instances/Volume::fe0123456789abcd/action/addMappedHost",
+          "status": 200,
+          "body": {
+            "host": "h"
+          },
+          "response": {}
+        },
+        {
+          "rpc": "S",
+          "operation": "targets",
+          "verb": "GET",
+          "path": "/api/types/Sdt/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            "a"
+          ]
+        },
+        {
+          "rpc": "S",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "self"
+          }
+        },
+        {
+          "rpc": "S",
+          "operation": "system",
+          "verb": "GET",
+          "path": "/api/types/System/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        }
+      ],
+      "scenario": {
+        "w": {},
+        "busy": 101
+      },
+      "by_rpc": [
+        4,
+        3,
+        3,
+        0
+      ]
+    },
+    "accepted": {
+      "facts": {
+        "status": "ReadFailure",
+        "replies": "",
+        "context": {},
+        "creates": 1,
+        "map_attempts": 0,
+        "maps": 0,
+        "binds": 0,
+        "local": [],
+        "unsafe": []
+      },
+      "calls": 105,
+      "sites": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.install",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail",
+        "C.tail"
+      ],
+      "timeline": [
+        [
+          0,
+          "start",
+          "C",
+          0
+        ],
+        [
+          10,
+          "http",
+          "C.resolve",
+          200,
+          null,
+          [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        ],
+        [
+          10,
+          "http",
+          "C.commit",
+          200,
+          {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          {
+            "id": "fe0123456789abcd"
+          }
+        ],
+        [
+          20,
+          "http",
+          "C.receipt",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          30,
+          "http",
+          "C.install",
+          200,
+          null,
+          [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        ],
+        [
+          50,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          53,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          56,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          59,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          62,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          65,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          68,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          71,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          74,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          77,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          80,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          83,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          86,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          89,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          92,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          95,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          98,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          101,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          104,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          107,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          110,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          113,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          116,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          119,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          122,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          125,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          128,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          131,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          134,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          137,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          140,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          143,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          146,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          149,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          152,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          155,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          158,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          161,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          164,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          167,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          170,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          173,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          176,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          179,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          182,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          185,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          188,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          191,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          194,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          197,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          200,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          203,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          206,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          209,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          212,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          215,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          218,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          221,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          224,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          227,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          230,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          233,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          236,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          239,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          242,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          245,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          248,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          251,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          254,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          257,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          260,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          263,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          266,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          269,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          272,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          275,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          278,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          281,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          284,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          287,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          290,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          293,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          296,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          299,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          302,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          305,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          308,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          311,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          314,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          317,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          320,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          323,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          326,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          329,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          332,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          335,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          338,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          341,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          344,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          347,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          350,
+          "http",
+          "C.tail",
+          503,
+          null,
+          {}
+        ],
+        [
+          350,
+          "error",
+          "C",
+          "ReadFailure"
+        ]
+      ],
+      "requests": [
+        {
+          "rpc": "C",
+          "operation": "pool",
+          "verb": "GET",
+          "path": "/api/types/StoragePool/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "create",
+          "verb": "POST",
+          "path": "/api/types/Volume/instances",
+          "status": 200,
+          "body": {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          "response": {
+            "id": "fe0123456789abcd"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "system",
+          "verb": "GET",
+          "path": "/api/types/System/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 503,
+          "body": null,
+          "response": {}
+        }
+      ],
+      "scenario": {
+        "w": {},
+        "busy": 101
+      },
+      "by_rpc": [
+        105,
+        0,
+        0,
+        0
+      ]
+    },
+    "old": "guarded",
+    "new": "late_gate"
+  },
+  "NVMe/pool": {
+    "rejected": {
+      "facts": {
+        "status": "OK",
+        "replies": "CASP",
+        "context": {
+          "volume": {
+            "id": "0123456789abcdef-fe0123456789abcd",
+            "pool": "p",
+            "poolName": "Gold",
+            "size": 8,
+            "stamp": 10,
+            "install": "i",
+            "name": "testvol1"
+          },
+          "publish": {}
+        },
+        "creates": 1,
+        "map_attempts": 1,
+        "maps": 1,
+        "binds": 1,
+        "local": [
+          [
+            "discover",
+            "a"
+          ],
+          [
+            "connect",
+            "a"
+          ],
+          [
+            "lookup",
+            "ready"
+          ],
+          [
+            "bind",
+            "0123456789abcdef-fe0123456789abcd"
+          ]
+        ],
+        "unsafe": []
+      },
+      "calls": 11,
+      "sites": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.install",
+        "C.tail",
+        "A.guid",
+        "A.status",
+        "A.map",
+        "S.discovery",
+        "S.exists",
+        "S.registry"
+      ],
+      "timeline": [
+        [
+          0,
+          "start",
+          "C",
+          0
+        ],
+        [
+          10,
+          "http",
+          "C.resolve",
+          200,
+          null,
+          [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        ],
+        [
+          10,
+          "http",
+          "C.commit",
+          200,
+          {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          {
+            "id": "fe0123456789abcd"
+          }
+        ],
+        [
+          20,
+          "http",
+          "C.receipt",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          30,
+          "http",
+          "C.install",
+          200,
+          null,
+          [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        ],
+        [
+          31,
+          "env",
+          "pool",
+          "replacement"
+        ],
+        [
+          50,
+          "http",
+          "C.tail",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          400,
+          "reply",
+          "C",
+          {
+            "volume": {
+              "id": "0123456789abcdef-fe0123456789abcd",
+              "pool": "p",
+              "poolName": "Gold",
+              "size": 8,
+              "stamp": 10,
+              "install": "i",
+              "name": "testvol1"
+            }
+          }
+        ],
+        [
+          901,
+          "env",
+          "mapping",
+          "free"
+        ],
+        [
+          1000,
+          "start",
+          "A",
+          0
+        ],
+        [
+          1010,
+          "http",
+          "A.guid",
+          200,
+          null,
+          [
+            {
+              "id": "h",
+              "guid": "UNUSED",
+              "name": "node"
+            }
+          ]
+        ],
+        [
+          1020,
+          "http",
+          "A.status",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          1030,
+          "http",
+          "A.map",
+          200,
+          {
+            "host": "h"
+          },
+          {}
+        ],
+        [
+          1400,
+          "reply",
+          "A",
+          {
+            "publish": {}
+          }
+        ],
+        [
+          2000,
+          "start",
+          "S",
+          0
+        ],
+        [
+          2010,
+          "http",
+          "S.discovery",
+          200,
+          null,
+          [
+            "a"
+          ]
+        ],
+        [
+          2010,
+          "local",
+          "discover",
+          "a"
+        ],
+        [
+          2020,
+          "http",
+          "S.exists",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "self"
+          }
+        ],
+        [
+          2020,
+          "http",
+          "S.registry",
+          200,
+          null,
+          [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        ],
+        [
+          2030,
+          "local",
+          "connect",
+          "a"
+        ],
+        [
+          2400,
+          "reply",
+          "S",
+          {}
+        ],
+        [
+          2911,
+          "env",
+          "device",
+          "ready"
+        ],
+        [
+          3000,
+          "start",
+          "P",
+          0
+        ],
+        [
+          3000,
+          "local",
+          "lookup",
+          "ready"
+        ],
+        [
+          3000,
+          "local",
+          "bind",
+          "0123456789abcdef-fe0123456789abcd"
+        ],
+        [
+          3400,
+          "reply",
+          "P",
+          {}
+        ]
+      ],
+      "requests": [
+        {
+          "rpc": "C",
+          "operation": "pool",
+          "verb": "GET",
+          "path": "/api/types/StoragePool/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "create",
+          "verb": "POST",
+          "path": "/api/types/Volume/instances",
+          "status": 200,
+          "body": {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          "response": {
+            "id": "fe0123456789abcd"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "system",
+          "verb": "GET",
+          "path": "/api/types/System/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "A",
+          "operation": "hosts",
+          "verb": "GET",
+          "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "h",
+              "guid": "UNUSED",
+              "name": "node"
+            }
+          ]
+        },
+        {
+          "rpc": "A",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "A",
+          "operation": "mapHost",
+          "verb": "POST",
+          "path": "/api/instances/Volume::fe0123456789abcd/action/addMappedHost",
+          "status": 200,
+          "body": {
+            "host": "h"
+          },
+          "response": {}
+        },
+        {
+          "rpc": "S",
+          "operation": "targets",
+          "verb": "GET",
+          "path": "/api/types/Sdt/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            "a"
+          ]
+        },
+        {
+          "rpc": "S",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "self"
+          }
+        },
+        {
+          "rpc": "S",
+          "operation": "system",
+          "verb": "GET",
+          "path": "/api/types/System/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        }
+      ],
+      "scenario": {
+        "w": {},
+        "pool_change": true
+      },
+      "by_rpc": [
+        5,
+        3,
+        3,
+        0
+      ]
+    },
+    "accepted": {
+      "facts": {
+        "status": "AlreadyExists",
+        "replies": "",
+        "context": {},
+        "creates": 1,
+        "map_attempts": 0,
+        "maps": 0,
+        "binds": 0,
+        "local": [],
+        "unsafe": []
+      },
+      "calls": 5,
+      "sites": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.install",
+        "C.check"
+      ],
+      "timeline": [
+        [
+          0,
+          "start",
+          "C",
+          0
+        ],
+        [
+          10,
+          "http",
+          "C.resolve",
+          200,
+          null,
+          [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        ],
+        [
+          10,
+          "http",
+          "C.commit",
+          200,
+          {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          {
+            "id": "fe0123456789abcd"
+          }
+        ],
+        [
+          20,
+          "http",
+          "C.receipt",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          30,
+          "http",
+          "C.install",
+          200,
+          null,
+          [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        ],
+        [
+          31,
+          "env",
+          "pool",
+          "replacement"
+        ],
+        [
+          40,
+          "http",
+          "C.check",
+          200,
+          null,
+          [
+            {
+              "id": "replacement",
+              "name": "Gold"
+            }
+          ]
+        ],
+        [
+          40,
+          "error",
+          "C",
+          "AlreadyExists"
+        ]
+      ],
+      "requests": [
+        {
+          "rpc": "C",
+          "operation": "pool",
+          "verb": "GET",
+          "path": "/api/types/StoragePool/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "create",
+          "verb": "POST",
+          "path": "/api/types/Volume/instances",
+          "status": 200,
+          "body": {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          "response": {
+            "id": "fe0123456789abcd"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "system",
+          "verb": "GET",
+          "path": "/api/types/System/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "pool",
+          "verb": "GET",
+          "path": "/api/types/StoragePool/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "replacement",
+              "name": "Gold"
+            }
+          ]
+        }
+      ],
+      "scenario": {
+        "w": {},
+        "pool_change": true
+      },
+      "by_rpc": [
+        5,
+        0,
+        0,
+        0
+      ]
+    },
+    "old": "late_gate",
+    "new": "churn"
+  },
+  "NVMe/host": {
+    "rejected": {
+      "facts": {
+        "status": "Internal",
+        "replies": "C",
+        "context": {
+          "volume": {
+            "id": "0123456789abcdef-fe0123456789abcd",
+            "pool": "p",
+            "poolName": "Gold",
+            "size": 8,
+            "stamp": 10,
+            "install": "i",
+            "name": "testvol1"
+          }
+        },
+        "creates": 1,
+        "map_attempts": 1,
+        "maps": 0,
+        "binds": 0,
+        "local": [],
+        "unsafe": [
+          "stale-host"
+        ]
+      },
+      "calls": 8,
+      "sites": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.install",
+        "C.tail",
+        "A.guid",
+        "A.status",
+        "A.map"
+      ],
+      "timeline": [
+        [
+          0,
+          "start",
+          "C",
+          0
+        ],
+        [
+          10,
+          "http",
+          "C.resolve",
+          200,
+          null,
+          [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        ],
+        [
+          10,
+          "http",
+          "C.commit",
+          200,
+          {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          {
+            "id": "fe0123456789abcd"
+          }
+        ],
+        [
+          20,
+          "http",
+          "C.receipt",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          30,
+          "http",
+          "C.install",
+          200,
+          null,
+          [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        ],
+        [
+          50,
+          "http",
+          "C.tail",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          400,
+          "reply",
+          "C",
+          {
+            "volume": {
+              "id": "0123456789abcdef-fe0123456789abcd",
+              "pool": "p",
+              "poolName": "Gold",
+              "size": 8,
+              "stamp": 10,
+              "install": "i",
+              "name": "testvol1"
+            }
+          }
+        ],
+        [
+          901,
+          "env",
+          "mapping",
+          "free"
+        ],
+        [
+          1000,
+          "start",
+          "A",
+          0
+        ],
+        [
+          1010,
+          "http",
+          "A.guid",
+          200,
+          null,
+          [
+            {
+              "id": "h",
+              "guid": "UNUSED",
+              "name": "node"
+            }
+          ]
+        ],
+        [
+          1020,
+          "http",
+          "A.status",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          1021,
+          "env",
+          "host",
+          "new-host"
+        ],
+        [
+          1030,
+          "http",
+          "A.map",
+          404,
+          {
+            "host": "h"
+          },
+          {}
+        ],
+        [
+          1030,
+          "error",
+          "A",
+          "Internal"
+        ]
+      ],
+      "requests": [
+        {
+          "rpc": "C",
+          "operation": "pool",
+          "verb": "GET",
+          "path": "/api/types/StoragePool/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "create",
+          "verb": "POST",
+          "path": "/api/types/Volume/instances",
+          "status": 200,
+          "body": {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          "response": {
+            "id": "fe0123456789abcd"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "system",
+          "verb": "GET",
+          "path": "/api/types/System/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "A",
+          "operation": "hosts",
+          "verb": "GET",
+          "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "h",
+              "guid": "UNUSED",
+              "name": "node"
+            }
+          ]
+        },
+        {
+          "rpc": "A",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "A",
+          "operation": "mapHost",
+          "verb": "POST",
+          "path": "/api/instances/Volume::fe0123456789abcd/action/addMappedHost",
+          "status": 404,
+          "body": {
+            "host": "h"
+          },
+          "response": {}
+        }
+      ],
+      "scenario": {
+        "w": {},
+        "host_change": true
+      },
+      "by_rpc": [
+        5,
+        3,
+        0,
+        0
+      ]
+    },
+    "accepted": {
+      "facts": {
+        "status": "OK",
+        "replies": "CASP",
+        "context": {
+          "volume": {
+            "id": "0123456789abcdef-fe0123456789abcd",
+            "pool": "p",
+            "poolName": "Gold",
+            "size": 8,
+            "stamp": 10,
+            "install": "i",
+            "name": "testvol1"
+          },
+          "publish": {}
+        },
+        "creates": 1,
+        "map_attempts": 1,
+        "maps": 1,
+        "binds": 1,
+        "local": [
+          [
+            "discover",
+            "a"
+          ],
+          [
+            "connect",
+            "a"
+          ],
+          [
+            "lookup",
+            "ready"
+          ],
+          [
+            "bind",
+            "0123456789abcdef-fe0123456789abcd"
+          ]
+        ],
+        "unsafe": []
+      },
+      "calls": 14,
+      "sites": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.install",
+        "C.check",
+        "C.tail",
+        "A.guid",
+        "A.status",
+        "A.publisher",
+        "A.map",
+        "S.discovery",
+        "S.exists",
+        "S.registry",
+        "S.connect"
+      ],
+      "timeline": [
+        [
+          0,
+          "start",
+          "C",
+          0
+        ],
+        [
+          10,
+          "http",
+          "C.resolve",
+          200,
+          null,
+          [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        ],
+        [
+          10,
+          "http",
+          "C.commit",
+          200,
+          {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          {
+            "id": "fe0123456789abcd"
+          }
+        ],
+        [
+          20,
+          "http",
+          "C.receipt",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          30,
+          "http",
+          "C.install",
+          200,
+          null,
+          [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        ],
+        [
+          40,
+          "http",
+          "C.check",
+          200,
+          null,
+          [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        ],
+        [
+          50,
+          "http",
+          "C.tail",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          400,
+          "reply",
+          "C",
+          {
+            "volume": {
+              "id": "0123456789abcdef-fe0123456789abcd",
+              "pool": "p",
+              "poolName": "Gold",
+              "size": 8,
+              "stamp": 10,
+              "install": "i",
+              "name": "testvol1"
+            }
+          }
+        ],
+        [
+          901,
+          "env",
+          "mapping",
+          "free"
+        ],
+        [
+          1000,
+          "start",
+          "A",
+          0
+        ],
+        [
+          1010,
+          "http",
+          "A.guid",
+          200,
+          null,
+          [
+            {
+              "id": "h",
+              "guid": "UNUSED",
+              "name": "node"
+            }
+          ]
+        ],
+        [
+          1020,
+          "http",
+          "A.status",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          1021,
+          "env",
+          "host",
+          "new-host"
+        ],
+        [
+          1030,
+          "http",
+          "A.publisher",
+          200,
+          null,
+          [
+            {
+              "id": "new-host",
+              "guid": "UNUSED",
+              "name": "node"
+            }
+          ]
+        ],
+        [
+          1030,
+          "http",
+          "A.map",
+          200,
+          {
+            "host": "new-host"
+          },
+          {}
+        ],
+        [
+          1400,
+          "reply",
+          "A",
+          {
+            "publish": {}
+          }
+        ],
+        [
+          2000,
+          "start",
+          "S",
+          0
+        ],
+        [
+          2010,
+          "http",
+          "S.discovery",
+          200,
+          null,
+          [
+            "a"
+          ]
+        ],
+        [
+          2010,
+          "local",
+          "discover",
+          "a"
+        ],
+        [
+          2020,
+          "http",
+          "S.exists",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "self"
+          }
+        ],
+        [
+          2020,
+          "http",
+          "S.registry",
+          200,
+          null,
+          [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        ],
+        [
+          2030,
+          "http",
+          "S.connect",
+          200,
+          null,
+          [
+            "a"
+          ]
+        ],
+        [
+          2030,
+          "local",
+          "connect",
+          "a"
+        ],
+        [
+          2400,
+          "reply",
+          "S",
+          {}
+        ],
+        [
+          2911,
+          "env",
+          "device",
+          "ready"
+        ],
+        [
+          3000,
+          "start",
+          "P",
+          0
+        ],
+        [
+          3000,
+          "local",
+          "lookup",
+          "ready"
+        ],
+        [
+          3000,
+          "local",
+          "bind",
+          "0123456789abcdef-fe0123456789abcd"
+        ],
+        [
+          3400,
+          "reply",
+          "P",
+          {}
+        ]
+      ],
+      "requests": [
+        {
+          "rpc": "C",
+          "operation": "pool",
+          "verb": "GET",
+          "path": "/api/types/StoragePool/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "create",
+          "verb": "POST",
+          "path": "/api/types/Volume/instances",
+          "status": 200,
+          "body": {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          "response": {
+            "id": "fe0123456789abcd"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "system",
+          "verb": "GET",
+          "path": "/api/types/System/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "pool",
+          "verb": "GET",
+          "path": "/api/types/StoragePool/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "A",
+          "operation": "hosts",
+          "verb": "GET",
+          "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "h",
+              "guid": "UNUSED",
+              "name": "node"
+            }
+          ]
+        },
+        {
+          "rpc": "A",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "A",
+          "operation": "hosts",
+          "verb": "GET",
+          "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "new-host",
+              "guid": "UNUSED",
+              "name": "node"
+            }
+          ]
+        },
+        {
+          "rpc": "A",
+          "operation": "mapHost",
+          "verb": "POST",
+          "path": "/api/instances/Volume::fe0123456789abcd/action/addMappedHost",
+          "status": 200,
+          "body": {
+            "host": "new-host"
+          },
+          "response": {}
+        },
+        {
+          "rpc": "S",
+          "operation": "targets",
+          "verb": "GET",
+          "path": "/api/types/Sdt/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            "a"
+          ]
+        },
+        {
+          "rpc": "S",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "self"
+          }
+        },
+        {
+          "rpc": "S",
+          "operation": "system",
+          "verb": "GET",
+          "path": "/api/types/System/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        },
+        {
+          "rpc": "S",
+          "operation": "targets",
+          "verb": "GET",
+          "path": "/api/types/Sdt/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            "a"
+          ]
+        }
+      ],
+      "scenario": {
+        "w": {},
+        "host_change": true
+      },
+      "by_rpc": [
+        6,
+        4,
+        4,
+        0
+      ]
+    },
+    "old": "late_gate",
+    "new": "churn"
+  },
+  "NVMe/target": {
+    "rejected": {
+      "facts": {
+        "status": "OK",
+        "replies": "CASP",
+        "context": {
+          "volume": {
+            "id": "0123456789abcdef-fe0123456789abcd",
+            "pool": "p",
+            "poolName": "Gold",
+            "size": 8,
+            "stamp": 10,
+            "install": "i",
+            "name": "testvol1"
+          },
+          "publish": {}
+        },
+        "creates": 1,
+        "map_attempts": 1,
+        "maps": 1,
+        "binds": 1,
+        "local": [
+          [
+            "discover",
+            "a"
+          ],
+          [
+            "connect",
+            "a"
+          ],
+          [
+            "lookup",
+            "ready"
+          ],
+          [
+            "bind",
+            "0123456789abcdef-fe0123456789abcd"
+          ]
+        ],
+        "unsafe": [
+          "stale-portal"
+        ]
+      },
+      "calls": 11,
+      "sites": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.install",
+        "C.tail",
+        "A.guid",
+        "A.status",
+        "A.map",
+        "S.discovery",
+        "S.exists",
+        "S.registry"
+      ],
+      "timeline": [
+        [
+          0,
+          "start",
+          "C",
+          0
+        ],
+        [
+          10,
+          "http",
+          "C.resolve",
+          200,
+          null,
+          [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        ],
+        [
+          10,
+          "http",
+          "C.commit",
+          200,
+          {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          {
+            "id": "fe0123456789abcd"
+          }
+        ],
+        [
+          20,
+          "http",
+          "C.receipt",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          30,
+          "http",
+          "C.install",
+          200,
+          null,
+          [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        ],
+        [
+          50,
+          "http",
+          "C.tail",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          400,
+          "reply",
+          "C",
+          {
+            "volume": {
+              "id": "0123456789abcdef-fe0123456789abcd",
+              "pool": "p",
+              "poolName": "Gold",
+              "size": 8,
+              "stamp": 10,
+              "install": "i",
+              "name": "testvol1"
+            }
+          }
+        ],
+        [
+          901,
+          "env",
+          "mapping",
+          "free"
+        ],
+        [
+          1000,
+          "start",
+          "A",
+          0
+        ],
+        [
+          1010,
+          "http",
+          "A.guid",
+          200,
+          null,
+          [
+            {
+              "id": "h",
+              "guid": "UNUSED",
+              "name": "node"
+            }
+          ]
+        ],
+        [
+          1020,
+          "http",
+          "A.status",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          1030,
+          "http",
+          "A.map",
+          200,
+          {
+            "host": "h"
+          },
+          {}
+        ],
+        [
+          1400,
+          "reply",
+          "A",
+          {
+            "publish": {}
+          }
+        ],
+        [
+          2000,
+          "start",
+          "S",
+          0
+        ],
+        [
+          2010,
+          "http",
+          "S.discovery",
+          200,
+          null,
+          [
+            "a"
+          ]
+        ],
+        [
+          2010,
+          "local",
+          "discover",
+          "a"
+        ],
+        [
+          2020,
+          "http",
+          "S.exists",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "self"
+          }
+        ],
+        [
+          2020,
+          "http",
+          "S.registry",
+          200,
+          null,
+          [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        ],
+        [
+          2021,
+          "env",
+          "portal",
+          "new-portal"
+        ],
+        [
+          2030,
+          "local",
+          "connect",
+          "a"
+        ],
+        [
+          2400,
+          "reply",
+          "S",
+          {}
+        ],
+        [
+          2911,
+          "env",
+          "device",
+          "ready"
+        ],
+        [
+          3000,
+          "start",
+          "P",
+          0
+        ],
+        [
+          3000,
+          "local",
+          "lookup",
+          "ready"
+        ],
+        [
+          3000,
+          "local",
+          "bind",
+          "0123456789abcdef-fe0123456789abcd"
+        ],
+        [
+          3400,
+          "reply",
+          "P",
+          {}
+        ]
+      ],
+      "requests": [
+        {
+          "rpc": "C",
+          "operation": "pool",
+          "verb": "GET",
+          "path": "/api/types/StoragePool/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "create",
+          "verb": "POST",
+          "path": "/api/types/Volume/instances",
+          "status": 200,
+          "body": {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          "response": {
+            "id": "fe0123456789abcd"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "system",
+          "verb": "GET",
+          "path": "/api/types/System/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "A",
+          "operation": "hosts",
+          "verb": "GET",
+          "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "h",
+              "guid": "UNUSED",
+              "name": "node"
+            }
+          ]
+        },
+        {
+          "rpc": "A",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "A",
+          "operation": "mapHost",
+          "verb": "POST",
+          "path": "/api/instances/Volume::fe0123456789abcd/action/addMappedHost",
+          "status": 200,
+          "body": {
+            "host": "h"
+          },
+          "response": {}
+        },
+        {
+          "rpc": "S",
+          "operation": "targets",
+          "verb": "GET",
+          "path": "/api/types/Sdt/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            "a"
+          ]
+        },
+        {
+          "rpc": "S",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "self"
+          }
+        },
+        {
+          "rpc": "S",
+          "operation": "system",
+          "verb": "GET",
+          "path": "/api/types/System/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        }
+      ],
+      "scenario": {
+        "w": {},
+        "portal_change": true
+      },
+      "by_rpc": [
+        5,
+        3,
+        3,
+        0
+      ]
+    },
+    "accepted": {
+      "facts": {
+        "status": "OK",
+        "replies": "CASP",
+        "context": {
+          "volume": {
+            "id": "0123456789abcdef-fe0123456789abcd",
+            "pool": "p",
+            "poolName": "Gold",
+            "size": 8,
+            "stamp": 10,
+            "install": "i",
+            "name": "testvol1"
+          },
+          "publish": {}
+        },
+        "creates": 1,
+        "map_attempts": 1,
+        "maps": 1,
+        "binds": 1,
+        "local": [
+          [
+            "discover",
+            "a"
+          ],
+          [
+            "connect",
+            "new-portal"
+          ],
+          [
+            "lookup",
+            "ready"
+          ],
+          [
+            "bind",
+            "0123456789abcdef-fe0123456789abcd"
+          ]
+        ],
+        "unsafe": []
+      },
+      "calls": 14,
+      "sites": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.install",
+        "C.check",
+        "C.tail",
+        "A.guid",
+        "A.status",
+        "A.publisher",
+        "A.map",
+        "S.discovery",
+        "S.exists",
+        "S.registry",
+        "S.connect"
+      ],
+      "timeline": [
+        [
+          0,
+          "start",
+          "C",
+          0
+        ],
+        [
+          10,
+          "http",
+          "C.resolve",
+          200,
+          null,
+          [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        ],
+        [
+          10,
+          "http",
+          "C.commit",
+          200,
+          {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          {
+            "id": "fe0123456789abcd"
+          }
+        ],
+        [
+          20,
+          "http",
+          "C.receipt",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          30,
+          "http",
+          "C.install",
+          200,
+          null,
+          [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        ],
+        [
+          40,
+          "http",
+          "C.check",
+          200,
+          null,
+          [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        ],
+        [
+          50,
+          "http",
+          "C.tail",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          400,
+          "reply",
+          "C",
+          {
+            "volume": {
+              "id": "0123456789abcdef-fe0123456789abcd",
+              "pool": "p",
+              "poolName": "Gold",
+              "size": 8,
+              "stamp": 10,
+              "install": "i",
+              "name": "testvol1"
+            }
+          }
+        ],
+        [
+          901,
+          "env",
+          "mapping",
+          "free"
+        ],
+        [
+          1000,
+          "start",
+          "A",
+          0
+        ],
+        [
+          1010,
+          "http",
+          "A.guid",
+          200,
+          null,
+          [
+            {
+              "id": "h",
+              "guid": "UNUSED",
+              "name": "node"
+            }
+          ]
+        ],
+        [
+          1020,
+          "http",
+          "A.status",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        ],
+        [
+          1030,
+          "http",
+          "A.publisher",
+          200,
+          null,
+          [
+            {
+              "id": "h",
+              "guid": "UNUSED",
+              "name": "node"
+            }
+          ]
+        ],
+        [
+          1030,
+          "http",
+          "A.map",
+          200,
+          {
+            "host": "h"
+          },
+          {}
+        ],
+        [
+          1400,
+          "reply",
+          "A",
+          {
+            "publish": {}
+          }
+        ],
+        [
+          2000,
+          "start",
+          "S",
+          0
+        ],
+        [
+          2010,
+          "http",
+          "S.discovery",
+          200,
+          null,
+          [
+            "a"
+          ]
+        ],
+        [
+          2010,
+          "local",
+          "discover",
+          "a"
+        ],
+        [
+          2020,
+          "http",
+          "S.exists",
+          200,
+          null,
+          {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "self"
+          }
+        ],
+        [
+          2020,
+          "http",
+          "S.registry",
+          200,
+          null,
+          [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        ],
+        [
+          2021,
+          "env",
+          "portal",
+          "new-portal"
+        ],
+        [
+          2030,
+          "http",
+          "S.connect",
+          200,
+          null,
+          [
+            "new-portal"
+          ]
+        ],
+        [
+          2030,
+          "local",
+          "connect",
+          "new-portal"
+        ],
+        [
+          2400,
+          "reply",
+          "S",
+          {}
+        ],
+        [
+          2911,
+          "env",
+          "device",
+          "ready"
+        ],
+        [
+          3000,
+          "start",
+          "P",
+          0
+        ],
+        [
+          3000,
+          "local",
+          "lookup",
+          "ready"
+        ],
+        [
+          3000,
+          "local",
+          "bind",
+          "0123456789abcdef-fe0123456789abcd"
+        ],
+        [
+          3400,
+          "reply",
+          "P",
+          {}
+        ]
+      ],
+      "requests": [
+        {
+          "rpc": "C",
+          "operation": "pool",
+          "verb": "GET",
+          "path": "/api/types/StoragePool/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "create",
+          "verb": "POST",
+          "path": "/api/types/Volume/instances",
+          "status": 200,
+          "body": {
+            "name": "testvol1",
+            "sizeGiB": 8,
+            "pool": "p"
+          },
+          "response": {
+            "id": "fe0123456789abcd"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "C",
+          "operation": "system",
+          "verb": "GET",
+          "path": "/api/types/System/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "pool",
+          "verb": "GET",
+          "path": "/api/types/StoragePool/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "p",
+              "name": "Gold"
+            }
+          ]
+        },
+        {
+          "rpc": "C",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "A",
+          "operation": "hosts",
+          "verb": "GET",
+          "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "h",
+              "guid": "UNUSED",
+              "name": "node"
+            }
+          ]
+        },
+        {
+          "rpc": "A",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "free"
+          }
+        },
+        {
+          "rpc": "A",
+          "operation": "hosts",
+          "verb": "GET",
+          "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "h",
+              "guid": "UNUSED",
+              "name": "node"
+            }
+          ]
+        },
+        {
+          "rpc": "A",
+          "operation": "mapHost",
+          "verb": "POST",
+          "path": "/api/instances/Volume::fe0123456789abcd/action/addMappedHost",
+          "status": 200,
+          "body": {
+            "host": "h"
+          },
+          "response": {}
+        },
+        {
+          "rpc": "S",
+          "operation": "targets",
+          "verb": "GET",
+          "path": "/api/types/Sdt/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            "a"
+          ]
+        },
+        {
+          "rpc": "S",
+          "operation": "detail",
+          "verb": "GET",
+          "path": "/api/instances/Volume::fe0123456789abcd",
+          "status": 200,
+          "body": null,
+          "response": {
+            "id": "fe0123456789abcd",
+            "name": "testvol1",
+            "pool": "p",
+            "sizeGiB": 8,
+            "stamp": 10,
+            "mapped": "self"
+          }
+        },
+        {
+          "rpc": "S",
+          "operation": "system",
+          "verb": "GET",
+          "path": "/api/types/System/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            {
+              "id": "0123456789abcdef",
+              "install": "i"
+            }
+          ]
+        },
+        {
+          "rpc": "S",
+          "operation": "targets",
+          "verb": "GET",
+          "path": "/api/types/Sdt/instances",
+          "status": 200,
+          "body": null,
+          "response": [
+            "new-portal"
+          ]
+        }
+      ],
+      "scenario": {
+        "w": {},
+        "portal_change": true
+      },
+      "by_rpc": [
+        6,
+        4,
+        4,
+        0
+      ]
+    },
+    "old": "late_gate",
+    "new": "churn"
+  }
+}

@@ -1,0 +1,185 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 42 with 1 worker on 3 cores with 1024MB heap and 64MB offheap memory [pid: 36934] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file <model>/Protocol.tla
+Parsing file <builtin>/Naturals.tla
+Parsing file <model>/Policies.tla
+Semantic processing of module Naturals
+Semantic processing of module Policies
+Semantic processing of module Protocol
+Starting... (2026-12-21 18:36:10)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 18:36:10.
+Error: Invariant Sound is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ binds = 0
+/\ replay = FALSE
+/\ dev = "ready"
+/\ owner = "free"
+/\ allow = FALSE
+/\ p = [ proto |-> "NVMe",
+  label |-> "churn",
+  kept |->
+      { "S.connect",
+        "A.guid",
+        "A.map",
+        "A.status",
+        "C.commit",
+        "C.install",
+        "C.receipt",
+        "C.resolve",
+        "S.discovery",
+        "S.exists",
+        "S.registry",
+        "C.tail",
+        "A.publisher",
+        "C.check" } ]
+/\ defect = "ok"
+/\ pc = "C"
+/\ created = 0
+/\ maps = 0
+
+State 2: <Create line 18, col 2 to line 29, col 53 of module Protocol>
+/\ binds = 0
+/\ replay = FALSE
+/\ dev = "ready"
+/\ owner = "free"
+/\ allow = FALSE
+/\ p = [ proto |-> "NVMe",
+  label |-> "churn",
+  kept |->
+      { "S.connect",
+        "A.guid",
+        "A.map",
+        "A.status",
+        "C.commit",
+        "C.install",
+        "C.receipt",
+        "C.resolve",
+        "S.discovery",
+        "S.exists",
+        "S.registry",
+        "C.tail",
+        "A.publisher",
+        "C.check" } ]
+/\ defect = "ok"
+/\ pc = "ackC"
+/\ created = 1
+/\ maps = 0
+
+State 3: <AckC line 31, col 2 to line 34, col 55 of module Protocol>
+/\ binds = 0
+/\ replay = FALSE
+/\ dev = "ready"
+/\ owner = "free"
+/\ allow = FALSE
+/\ p = [ proto |-> "NVMe",
+  label |-> "churn",
+  kept |->
+      { "S.connect",
+        "A.guid",
+        "A.map",
+        "A.status",
+        "C.commit",
+        "C.install",
+        "C.receipt",
+        "C.resolve",
+        "S.discovery",
+        "S.exists",
+        "S.registry",
+        "C.tail",
+        "A.publisher",
+        "C.check" } ]
+/\ defect = "ok"
+/\ pc = "A"
+/\ created = 1
+/\ maps = 0
+
+State 4: <Attach line 36, col 2 to line 46, col 50 of module Protocol>
+/\ binds = 0
+/\ replay = FALSE
+/\ dev = "ready"
+/\ owner = "self"
+/\ allow = FALSE
+/\ p = [ proto |-> "NVMe",
+  label |-> "churn",
+  kept |->
+      { "S.connect",
+        "A.guid",
+        "A.map",
+        "A.status",
+        "C.commit",
+        "C.install",
+        "C.receipt",
+        "C.resolve",
+        "S.discovery",
+        "S.exists",
+        "S.registry",
+        "C.tail",
+        "A.publisher",
+        "C.check" } ]
+/\ defect = "ok"
+/\ pc = "ackA"
+/\ created = 1
+/\ maps = 1
+
+State 5: <AckA line 48, col 2 to line 51, col 61 of module Protocol>
+/\ binds = 0
+/\ replay = FALSE
+/\ dev = "ready"
+/\ owner = "self"
+/\ allow = FALSE
+/\ p = [ proto |-> "NVMe",
+  label |-> "churn",
+  kept |->
+      { "S.connect",
+        "A.guid",
+        "A.map",
+        "A.status",
+        "C.commit",
+        "C.install",
+        "C.receipt",
+        "C.resolve",
+        "S.discovery",
+        "S.exists",
+        "S.registry",
+        "C.tail",
+        "A.publisher",
+        "C.check" } ]
+/\ defect = "ok"
+/\ pc = "S"
+/\ created = 1
+/\ maps = 1
+
+State 6: <Stage line 53, col 2 to line 61, col 61 of module Protocol>
+/\ binds = 0
+/\ replay = FALSE
+/\ dev = "ready"
+/\ owner = "self"
+/\ allow = FALSE
+/\ p = [ proto |-> "NVMe",
+  label |-> "churn",
+  kept |->
+      { "S.connect",
+        "A.guid",
+        "A.map",
+        "A.status",
+        "C.commit",
+        "C.install",
+        "C.receipt",
+        "C.resolve",
+        "S.discovery",
+        "S.exists",
+        "S.registry",
+        "C.tail",
+        "A.publisher",
+        "C.check" } ]
+/\ defect = "portal"
+/\ pc = "ackS"
+/\ created = 1
+/\ maps = 1
+
+38 states generated, 21 distinct states found, 5 states left on queue.
+The depth of the complete state graph search is 6.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 5 and the 95th percentile is 5).
+Finished in 00s at (2026-12-21 18:36:10)

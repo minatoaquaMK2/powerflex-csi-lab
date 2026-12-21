@@ -1,0 +1,163 @@
+{
+  "batches": 162,
+  "churn_vs_pool_fault": {
+    "nvme": {
+      "0": {
+        "interval": [
+          -1.809883680707025,
+          0.276759236269819
+        ],
+        "paired_rate_gain_pct": -0.35146483525488326,
+        "wins": 12
+      },
+      "5000": {
+        "interval": [
+          -1.5862512079164504,
+          0.7489250927829372
+        ],
+        "paired_rate_gain_pct": -0.4807058299087563,
+        "wins": 1
+      }
+    },
+    "sdc": {
+      "0": {
+        "interval": [
+          -4.269081974536415,
+          0.9324000579921166
+        ],
+        "paired_rate_gain_pct": -2.3596122006095896,
+        "wins": 7
+      }
+    }
+  },
+  "measurements": {
+    "nvme": {
+      "0": {
+        "churn": {
+          "blocks": 24,
+          "interval": [
+            2.652993762832745,
+            10.640597318852008
+          ],
+          "median_batch_s": 0.338549167,
+          "median_vol_per_s": 189.04648748766544,
+          "p50_ms": 5.163895999999999,
+          "p95_ms": 5.9205,
+          "paired_rate_gain_pct": 6.694333474615332,
+          "volumes": 1536
+        },
+        "original": {
+          "blocks": 24,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "median_batch_s": 0.3567142085,
+          "median_vol_per_s": 179.42458666241646,
+          "p50_ms": 5.5300205,
+          "p95_ms": 6.333625,
+          "paired_rate_gain_pct": 0.0,
+          "volumes": 1536
+        },
+        "pool_fault": {
+          "blocks": 24,
+          "interval": [
+            1.9651060365366346,
+            10.79763243241969
+          ],
+          "median_batch_s": 0.335936063,
+          "median_vol_per_s": 190.5314727555583,
+          "p50_ms": 5.1520835,
+          "p95_ms": 5.876084,
+          "paired_rate_gain_pct": 9.245857467580377,
+          "volumes": 1536
+        }
+      },
+      "5000": {
+        "churn": {
+          "blocks": 6,
+          "interval": [
+            5.832806038722726,
+            7.74673588361231
+          ],
+          "median_batch_s": 6.4985695025000005,
+          "median_vol_per_s": 9.848488860174738,
+          "p50_ms": 102.489813,
+          "p95_ms": 106.794959,
+          "paired_rate_gain_pct": 7.236043838840766,
+          "volumes": 384
+        },
+        "original": {
+          "blocks": 6,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "median_batch_s": 6.960339191,
+          "median_vol_per_s": 9.19496457304857,
+          "p50_ms": 109.5975005,
+          "p95_ms": 114.253083,
+          "paired_rate_gain_pct": 0.0,
+          "volumes": 384
+        },
+        "pool_fault": {
+          "blocks": 6,
+          "interval": [
+            5.89393765954741,
+            8.6244452783523
+          ],
+          "median_batch_s": 6.5168409405,
+          "median_vol_per_s": 9.82070964505417,
+          "p50_ms": 102.341729,
+          "p95_ms": 105.836583,
+          "paired_rate_gain_pct": 7.742596811162361,
+          "volumes": 384
+        }
+      }
+    },
+    "sdc": {
+      "0": {
+        "churn": {
+          "blocks": 24,
+          "interval": [
+            -3.9414266993539337,
+            1.4817300038403536
+          ],
+          "median_batch_s": 0.2511746455,
+          "median_vol_per_s": 254.80279228241076,
+          "p50_ms": 3.8719580000000002,
+          "p95_ms": 4.468792,
+          "paired_rate_gain_pct": 0.01325310943102731,
+          "volumes": 1536
+        },
+        "original": {
+          "blocks": 24,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "median_batch_s": 0.248541625,
+          "median_vol_per_s": 257.50250849383815,
+          "p50_ms": 3.831604,
+          "p95_ms": 4.401542,
+          "paired_rate_gain_pct": 0.0,
+          "volumes": 1536
+        },
+        "pool_fault": {
+          "blocks": 24,
+          "interval": [
+            -1.9064747084735822,
+            3.129806423089576
+          ],
+          "median_batch_s": 0.2479965415,
+          "median_vol_per_s": 258.07068160785155,
+          "p50_ms": 3.8316245,
+          "p95_ms": 4.422542,
+          "paired_rate_gain_pct": -0.5757440905199585,
+          "volumes": 1536
+        }
+      }
+    }
+  },
+  "volumes": 10368
+}

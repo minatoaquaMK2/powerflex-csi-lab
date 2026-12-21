@@ -1,0 +1,93 @@
+[
+  {
+    "test": "none",
+    "expected": "pass",
+    "observed": "pass",
+    "generated": 606,
+    "distinct": 406
+  },
+  {
+    "test": "C.install",
+    "expected": "receipt",
+    "observed": "receipt",
+    "generated": 6,
+    "distinct": 4
+  },
+  {
+    "test": "C.check",
+    "expected": "pool",
+    "observed": "pool",
+    "generated": 3,
+    "distinct": 3
+  },
+  {
+    "test": "C.tail",
+    "expected": "readability",
+    "observed": "readability",
+    "generated": 4,
+    "distinct": 4
+  },
+  {
+    "test": "A.status",
+    "expected": "blind-map",
+    "observed": "blind-map",
+    "generated": 20,
+    "distinct": 11
+  },
+  {
+    "test": "A.publisher",
+    "expected": "stale-host",
+    "observed": "stale-host",
+    "generated": 19,
+    "distinct": 11
+  },
+  {
+    "test": "S.exists",
+    "expected": "stage",
+    "observed": "stage",
+    "generated": 35,
+    "distinct": 20
+  },
+  {
+    "test": "S.registry",
+    "expected": "stage",
+    "observed": "stage",
+    "generated": 36,
+    "distinct": 21
+  },
+  {
+    "test": "S.connect",
+    "expected": "portal",
+    "observed": "portal",
+    "generated": 38,
+    "distinct": 21
+  },
+  {
+    "test": "device",
+    "expected": "device",
+    "observed": "device",
+    "generated": 84,
+    "distinct": 47
+  },
+  {
+    "test": "before",
+    "expected": "owner",
+    "observed": "owner",
+    "generated": 108,
+    "distinct": 61
+  },
+  {
+    "test": "checked",
+    "expected": "pass",
+    "observed": "pass",
+    "generated": 139,
+    "distinct": 80
+  },
+  {
+    "test": "after",
+    "expected": "owner",
+    "observed": "owner",
+    "generated": 88,
+    "distinct": 49
+  }
+]

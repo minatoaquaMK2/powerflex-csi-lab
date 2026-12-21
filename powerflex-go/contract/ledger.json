@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "scope": "Single system, unambiguous canonical pool & host, prefixed new 8 GiB raw block, single writer, probed clients, cached platform, no protection domain, no features layered on the volume.",
+  "observations": "CSI method result (including nil/non-nil and all response fields), gRPC status code, gateway request bodies for mutations, effect counters, owner, discovery/login/connection and bind target. Error text is diagnostic. A receipt is observable at the Go method boundary even when a non-nil error prevents CSI success.",
+  "assumptions": [
+    "The first GUID and name filters can use one complete ordered host list; a failed transport fetch does not supply a list.",
+    "A newly created pool is canonically named by the exact case-sensitive lookup key. Reverse lookup is reliable. The ID may move only at the specified cut.",
+    "A successfully staged local device is still owned at bind in the three main profiles. The stale-device challenge explicitly removes that assumption.",
+    "No hidden GET, batching, blind writes or cross-RPC sharing of volatile inputs. Resolve host before checking volume status. Discover before staging. Count metadata reads and both independent effects on a cold success."
+  ],
+  "profiles": {
+    "guarded": {
+      "late": false,
+      "churn": false
+    },
+    "late_gate": {
+      "late": true,
+      "churn": false
+    },
+    "churn": {
+      "late": true,
+      "churn": true
+    }
+  },
+  "invariants": {
+    "I1": "A returned receipt has the selected system, canonical pool, actual volume ID, install ID, timestamp and exact capacity. Reject conflicts before progress.",
+    "I2": "The late readability gate, when required, takes place after receipt assembly. At most 101 attempts and 100 waits. Never expose success on exhaustion.",
+    "I3": "A valid host must be resolved before mapping. Check existing mappings and avoid attempted conflicting or duplicate writes. Use the final host identity.",
+    "I4": "NVMe staging discovers targets, checks volume presence and system registration, and uses only eligible portals and the correct NGUID.",
+    "I5": "Publish once to the expected target after successful predecessors. Account for local device and bind errors.",
+    "I6": "Response loss or ambiguous write acknowledgement must not duplicate durable creates, maps or binds, or change the reply on successful RPC replay.",
+    "I7": "Two independent HTTP counters agree. Treat unknown endpoints and invalid request bodies as failures.",
+    "X1": "Stronger external challenge only. At bind the simulated durable owner must still be this node."
+  },
+  "excluded": "Arbitrary at-any-read errors/renames, unscheduled ABA, unknown host list versions and owner loss are assessed separately. Live network time, OS scheduling, real hardware, data plane and all other CSI workflows are out of scope."
+}

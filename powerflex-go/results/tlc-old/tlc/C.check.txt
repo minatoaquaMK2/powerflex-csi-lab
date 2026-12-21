@@ -1,0 +1,72 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 42 with 1 worker on 3 cores with 1024MB heap and 64MB offheap memory [pid: 36928] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file <model>/Protocol.tla
+Parsing file <builtin>/Naturals.tla
+Parsing file <model>/Policies.tla
+Semantic processing of module Naturals
+Semantic processing of module Policies
+Semantic processing of module Protocol
+Starting... (2026-12-21 18:36:05)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-21 18:36:06.
+Error: Invariant Sound is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ binds = 0
+/\ replay = FALSE
+/\ dev = "ready"
+/\ owner = "free"
+/\ allow = FALSE
+/\ p = [ proto |-> "NVMe",
+  label |-> "churn",
+  kept |->
+      { "C.check",
+        "A.guid",
+        "A.map",
+        "A.status",
+        "C.commit",
+        "C.install",
+        "C.receipt",
+        "C.resolve",
+        "S.discovery",
+        "S.exists",
+        "S.registry",
+        "C.tail",
+        "A.publisher",
+        "S.connect" } ]
+/\ defect = "ok"
+/\ pc = "C"
+/\ created = 0
+/\ maps = 0
+
+State 2: <Create line 18, col 2 to line 29, col 53 of module Protocol>
+/\ binds = 0
+/\ replay = FALSE
+/\ dev = "ready"
+/\ owner = "free"
+/\ allow = FALSE
+/\ p = [ proto |-> "NVMe",
+  label |-> "churn",
+  kept |->
+      { "C.check",
+        "A.guid",
+        "A.map",
+        "A.status",
+        "C.commit",
+        "C.install",
+        "C.receipt",
+        "C.resolve",
+        "S.discovery",
+        "S.exists",
+        "S.registry",
+        "C.tail",
+        "A.publisher",
+        "S.connect" } ]
+/\ defect = "pool"
+/\ pc = "ackC"
+/\ created = 1
+/\ maps = 0
+
+3 states generated, 3 distinct states found, 1 states left on queue.
+The depth of the complete state graph search is 2.
+Finished in 00s at (2026-12-21 18:36:06)

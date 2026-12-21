@@ -1,0 +1,125 @@
+{
+  "runs": {
+    "A.publisher": {
+      "defect": "stale-host",
+      "detected": "Sound",
+      "distinct": 11,
+      "expected": "Sound",
+      "generated": 19,
+      "module": "Protocol"
+    },
+    "A.status": {
+      "defect": "blind-map",
+      "detected": "Sound",
+      "distinct": 11,
+      "expected": "Sound",
+      "generated": 20,
+      "module": "Protocol"
+    },
+    "C.check": {
+      "defect": "pool",
+      "detected": "Sound",
+      "distinct": 3,
+      "expected": "Sound",
+      "generated": 3,
+      "module": "Protocol"
+    },
+    "C.install": {
+      "defect": "receipt",
+      "detected": "Sound",
+      "distinct": 4,
+      "expected": "Sound",
+      "generated": 6,
+      "module": "Protocol"
+    },
+    "C.tail": {
+      "defect": "readability",
+      "detected": "Sound",
+      "distinct": 4,
+      "expected": "Sound",
+      "generated": 4,
+      "module": "Protocol"
+    },
+    "S.connect": {
+      "defect": "portal",
+      "detected": "Sound",
+      "distinct": 21,
+      "expected": "Sound",
+      "generated": 38,
+      "module": "Protocol"
+    },
+    "S.exists": {
+      "defect": "stage",
+      "detected": "Sound",
+      "distinct": 20,
+      "expected": "Sound",
+      "generated": 35,
+      "module": "Protocol"
+    },
+    "S.registry": {
+      "defect": "stage",
+      "detected": "Sound",
+      "distinct": 21,
+      "expected": "Sound",
+      "generated": 36,
+      "module": "Protocol"
+    },
+    "after": {
+      "defect": "owner",
+      "detected": "Sound",
+      "distinct": 49,
+      "expected": "Sound",
+      "generated": 88,
+      "module": "Protocol"
+    },
+    "before": {
+      "defect": "owner",
+      "detected": "Sound",
+      "distinct": 61,
+      "expected": "Sound",
+      "generated": 108,
+      "module": "Protocol"
+    },
+    "budget": {
+      "defect": "",
+      "detected": "pass",
+      "distinct": 50688,
+      "expected": "pass",
+      "generated": 101376,
+      "module": "ReadBound"
+    },
+    "checked": {
+      "defect": "",
+      "detected": "pass",
+      "distinct": 80,
+      "expected": "pass",
+      "generated": 139,
+      "module": "Protocol"
+    },
+    "device": {
+      "defect": "device",
+      "detected": "Sound",
+      "distinct": 47,
+      "expected": "Sound",
+      "generated": 84,
+      "module": "Protocol"
+    },
+    "epochs": {
+      "defect": "",
+      "detected": "pass",
+      "distinct": 48,
+      "expected": "pass",
+      "generated": 96,
+      "module": "Epochs"
+    },
+    "none": {
+      "defect": "",
+      "detected": "pass",
+      "distinct": 406,
+      "expected": "pass",
+      "generated": 606,
+      "module": "Protocol"
+    }
+  },
+  "tlc_jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
+}

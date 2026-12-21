@@ -1,0 +1,20 @@
+CSI_LOG_FORMAT is retrieved from applied CSM file, defaulted to 'json'
+CSI_LOG_LEVEL is retrieved from applied CSM file, defaulted to 'info'
+=== RUN   TestPFActors
+--- PASS: TestPFActors (0.22s)
+=== RUN   TestPFDST
+    dst_test.go:509: rows=62
+--- PASS: TestPFDST (0.15s)
+=== RUN   TestPFWire
+=== RUN   TestPFWire/sdc
+Host Endpoint 127.0.0.1:42033
+SdcID: d0f055a700000000
+SdcID: d0f055a700000000
+=== RUN   TestPFWire/nvme
+Host Endpoint 127.0.0.1:45509
+HostID: 15d2cc7400010000
+--- PASS: TestPFWire (0.08s)
+    --- PASS: TestPFWire/sdc (0.03s)
+    --- PASS: TestPFWire/nvme (0.05s)
+PASS
+status 0

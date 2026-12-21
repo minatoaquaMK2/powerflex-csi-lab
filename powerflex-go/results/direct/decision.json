@@ -1,0 +1,11 @@
+{
+  "keep": false,
+  "patch_sha256": "affc6bdf63b00fcaddc31205dd6e0ba7d918a906cae7577b01d15e1b288db612",
+  "rule": {
+    "bootstrap_low_gt": 0.0,
+    "minimum_paired_pct": 5.0,
+    "preserve_all_requests": true,
+    "size": 1024,
+    "stock_bootstrap_high_gte": 0.0
+  }
+}

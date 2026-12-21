@@ -1,0 +1,92 @@
+--- a/service/controller.go
++++ b/service/controller.go
+@@ -810,6 +810,16 @@
+ 		if err != nil {
+ 			return nil, status.Errorf(codes.Unavailable,
+ 				"error retrieving volume details: %s", err.Error())
++		}
++		// CreateVolume records the exact pool ID it resolved in volumeParam.
++		// Keep the original path for duplicate creates and unconfirmed IDs.
++		freshBlock := createResp != nil && pdID == "" && !zoneTopology &&
++			accTypeIsBlock(req.GetVolumeCapabilities()) && volumeParam.StoragePoolID != "" &&
++			volumeParam.StoragePoolID == vol.StoragePoolID
++
++		// Assumes a canonical, unique pool name through receipt assembly.
++		if freshBlock && s.storagePoolIDToName[vol.StoragePoolID] == "" {
++			s.storagePoolIDToName[vol.StoragePoolID] = storagePool
+ 		}
+ 		vi := s.getCSIVolume(vol, systemID)
+ 		vi.AccessibleTopology = volumeTopology
+@@ -1788,7 +1798,12 @@
+ 
+ 	// Check for NVMe type
+ 	isNVME := false
+-	_, hostType, err := s.getHostIDAndType(systemID, nodeID)
++	blockPublish := req.GetVolumeCapability().GetBlock() != nil && volumeContext[KeyFsType] != "nfs"
++	resolve := s.getHostIDAndType
++	if blockPublish {
++		resolve = s.resolveBlockHost
++	}
++	_, hostType, err := resolve(systemID, nodeID)
+ 	if err != nil {
+ 		return nil, status.Errorf(codes.NotFound,
+ 			"error getting host ID and type for nodeID %s: %s", nodeID, err.Error())
+--- a/service/service.go
++++ b/service/service.go
+@@ -3398,6 +3398,38 @@
+ 	return platformInfo.ArrayVersion, nil
+ }
+ 
++// resolveBlockHost applies the SDK's ordered, case-sensitive filters
++// to one host list. GUID matches have priority even if a name appears first.
++// On a failed first read or a miss, keep the original name lookup and error.
++func (s *service) resolveBlockHost(systemID, nodeID string) (string, string, error) {
++	system := s.systems[systemID]
++	hosts, err := system.GetSdc()
++	if err == nil {
++		guid := strings.ToUpper(nodeID)
++		for _, host := range hosts {
++			if host.SdcGUID == guid {
++				if host.ID != "" {
++					return host.ID, SDC, nil
++				}
++				break
++			}
++		}
++		for _, host := range hosts {
++			if host.Name == nodeID {
++				if host.ID != "" {
++					return host.ID, NVMeTCP, nil
++				}
++				break
++			}
++		}
++	}
++	nvme, err := system.FindSdc("Name", nodeID)
++	if err != nil {
++		return "", "", err
++	}
++	return nvme.Sdc.ID, NVMeTCP, nil
++}
++
+ func (s *service) getHostIDAndType(systemID, nodeID string) (string, string, error) {
+ 	hostID := ""
+ 	hostType := ""
+--- a/service/stager.go
++++ b/service/stager.go
+@@ -107,9 +107,12 @@
+ 	}
+ 
+ 	// Validate volume existence
+-	_, err = n.adminClient.GetVolume("", strings.TrimSpace(volID), "", "", false)
+-	if err != nil {
+-		return nil, status.Errorf(codes.NotFound, "volume %s not found: %s", volID, err.Error())
++	if !(true) {
++		_, err = n.adminClient.GetVolume("", strings.TrimSpace(volID), "", "", false)
++		if err != nil {
++			return nil, status.Errorf(codes.NotFound, "volume %s not found: %s", volID, err.Error())
++		}
++
+ 	}
+ 
+ 	// Build NGUID

@@ -1,0 +1,14 @@
+{
+  "dell_records": 24,
+  "generated_descriptor_source_sha256": "bba444580ba43e54fe8ba70c143b10714914e376e178281719634aaed8c07792",
+  "go": "go version go1.27.5 darwin/arm64",
+  "manifest_files": 19,
+  "original": {
+    "common.pb.go": "4083ec4c2d0e77935b1bcc780c0248462d928f8cec1033879c36566028364c82",
+    "go.mod": "7df89f1445cc9bce04762a1cf4f2c6a05f569cb5c8d699172baea2bd4a91a712",
+    "go.sum": "43be448d614d9cc1c4399f183e74e565f7b89662d78c4620862e7d6d9ad55e8a"
+  },
+  "pin": "ce06b85937171dc7e6a99e7ac58d9e5bb1865ef6",
+  "tree": "7d3878ae0cec7a98a1fdb53902bd7bd26b0cc6db",
+  "versions_changed": 0
+}

@@ -1,0 +1,32 @@
+{
+  "churn": {
+    "actors": 96,
+    "dst": 62,
+    "race_reports": 0,
+    "wire": 2
+  },
+  "guarded": {
+    "actors": 96,
+    "dst": 62,
+    "race_reports": 0,
+    "wire": 2
+  },
+  "late_gate": {
+    "actors": 96,
+    "dst": 62,
+    "race_reports": 0,
+    "wire": 2
+  },
+  "original": {
+    "actors": 96,
+    "dst": 62,
+    "race_reports": 0,
+    "wire": 2
+  },
+  "pool_fault": {
+    "actors": 96,
+    "dst": 62,
+    "race_reports": 0,
+    "wire": 2
+  }
+}

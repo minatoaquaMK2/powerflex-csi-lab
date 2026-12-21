@@ -1,0 +1,2598 @@
+{
+  "guarded": {
+    "SDC": {
+      "protocol": "SDC",
+      "assumptions": {
+        "gate": false,
+        "registry_epoch": false,
+        "trusted_system": false,
+        "exclusive": false,
+        "no_delete": false
+      },
+      "worlds": 192,
+      "view_entries": 202,
+      "candidates": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "A.detail"
+      ],
+      "subsets_checked": 32,
+      "cheaper_rejected": 31,
+      "certificates": [
+        {
+          "change": {
+            "mapped": "self"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "already"
+          ],
+          "distinguish": [
+            "A.detail"
+          ]
+        },
+        {
+          "change": {
+            "host": "k"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "map",
+            "k"
+          ],
+          "distinguish": [
+            "A.hosts"
+          ]
+        },
+        {
+          "change": {
+            "install": "j"
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "j"
+          ],
+          "distinguish": [
+            "C.system"
+          ]
+        },
+        {
+          "change": {
+            "stamp": 11
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            11,
+            "i"
+          ],
+          "distinguish": [
+            "C.detail"
+          ]
+        },
+        {
+          "change": {
+            "pool": "q"
+          },
+          "deadline": 0,
+          "normal": [
+            "create",
+            "p"
+          ],
+          "alternative": [
+            "create",
+            "q"
+          ],
+          "distinguish": [
+            "C.pool"
+          ]
+        }
+      ],
+      "optima": [
+        [
+          "C.pool",
+          "C.detail",
+          "C.system",
+          "A.hosts",
+          "A.detail"
+        ]
+      ],
+      "reads": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "A.detail"
+      ],
+      "writes": [
+        "C.create",
+        "A.map"
+      ],
+      "by_rpc": [
+        4,
+        3,
+        0,
+        0
+      ],
+      "total": 7
+    },
+    "NVMe": {
+      "protocol": "NVMe",
+      "assumptions": {
+        "gate": false,
+        "registry_epoch": false,
+        "trusted_system": false,
+        "exclusive": false,
+        "no_delete": false
+      },
+      "worlds": 1536,
+      "view_entries": 522,
+      "candidates": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "A.detail",
+        "S.targets",
+        "S.detail",
+        "S.system"
+      ],
+      "subsets_checked": 256,
+      "cheaper_rejected": 255,
+      "certificates": [
+        {
+          "change": {
+            "portal": "b"
+          },
+          "deadline": 4,
+          "normal": [
+            "stage",
+            "a"
+          ],
+          "alternative": [
+            "stage",
+            "b"
+          ],
+          "distinguish": [
+            "S.targets"
+          ]
+        },
+        {
+          "change": {
+            "registered": false
+          },
+          "deadline": 4,
+          "normal": [
+            "stage",
+            "a"
+          ],
+          "alternative": [
+            "NotFound"
+          ],
+          "distinguish": [
+            "S.system"
+          ]
+        },
+        {
+          "change": {
+            "exists": false
+          },
+          "deadline": 4,
+          "normal": [
+            "stage",
+            "a"
+          ],
+          "alternative": [
+            "NotFound"
+          ],
+          "distinguish": [
+            "S.detail"
+          ]
+        },
+        {
+          "change": {
+            "mapped": "self"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "already"
+          ],
+          "distinguish": [
+            "A.detail"
+          ]
+        },
+        {
+          "change": {
+            "host": "k"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "map",
+            "k"
+          ],
+          "distinguish": [
+            "A.hosts"
+          ]
+        },
+        {
+          "change": {
+            "install": "j"
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "j"
+          ],
+          "distinguish": [
+            "C.system"
+          ]
+        },
+        {
+          "change": {
+            "stamp": 11
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            11,
+            "i"
+          ],
+          "distinguish": [
+            "C.detail"
+          ]
+        },
+        {
+          "change": {
+            "pool": "q"
+          },
+          "deadline": 0,
+          "normal": [
+            "create",
+            "p"
+          ],
+          "alternative": [
+            "create",
+            "q"
+          ],
+          "distinguish": [
+            "C.pool"
+          ]
+        }
+      ],
+      "optima": [
+        [
+          "C.pool",
+          "C.detail",
+          "C.system",
+          "A.hosts",
+          "A.detail",
+          "S.targets",
+          "S.detail",
+          "S.system"
+        ]
+      ],
+      "reads": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "A.detail",
+        "S.targets",
+        "S.detail",
+        "S.system"
+      ],
+      "writes": [
+        "C.create",
+        "A.map"
+      ],
+      "by_rpc": [
+        4,
+        3,
+        3,
+        0
+      ],
+      "total": 10
+    }
+  },
+  "late_gate": {
+    "SDC": {
+      "protocol": "SDC",
+      "assumptions": {
+        "gate": true,
+        "registry_epoch": false,
+        "trusted_system": false,
+        "exclusive": false,
+        "no_delete": false
+      },
+      "worlds": 384,
+      "view_entries": 218,
+      "candidates": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "C.tail",
+        "A.hosts",
+        "A.detail"
+      ],
+      "subsets_checked": 64,
+      "cheaper_rejected": 63,
+      "certificates": [
+        {
+          "change": {
+            "mapped": "self"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "already"
+          ],
+          "distinguish": [
+            "A.detail"
+          ]
+        },
+        {
+          "change": {
+            "host": "k"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "map",
+            "k"
+          ],
+          "distinguish": [
+            "A.hosts"
+          ]
+        },
+        {
+          "change": {
+            "late": false
+          },
+          "deadline": 2,
+          "normal": [
+            "readable",
+            true
+          ],
+          "alternative": [
+            "readable",
+            false
+          ],
+          "distinguish": [
+            "C.tail"
+          ]
+        },
+        {
+          "change": {
+            "install": "j"
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "j"
+          ],
+          "distinguish": [
+            "C.system"
+          ]
+        },
+        {
+          "change": {
+            "stamp": 11
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            11,
+            "i"
+          ],
+          "distinguish": [
+            "C.detail"
+          ]
+        },
+        {
+          "change": {
+            "pool": "q"
+          },
+          "deadline": 0,
+          "normal": [
+            "create",
+            "p"
+          ],
+          "alternative": [
+            "create",
+            "q"
+          ],
+          "distinguish": [
+            "C.pool"
+          ]
+        }
+      ],
+      "optima": [
+        [
+          "C.pool",
+          "C.detail",
+          "C.system",
+          "C.tail",
+          "A.hosts",
+          "A.detail"
+        ]
+      ],
+      "reads": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "C.tail",
+        "A.hosts",
+        "A.detail"
+      ],
+      "writes": [
+        "C.create",
+        "A.map"
+      ],
+      "by_rpc": [
+        5,
+        3,
+        0,
+        0
+      ],
+      "total": 8
+    },
+    "NVMe": {
+      "protocol": "NVMe",
+      "assumptions": {
+        "gate": true,
+        "registry_epoch": false,
+        "trusted_system": false,
+        "exclusive": false,
+        "no_delete": false
+      },
+      "worlds": 3072,
+      "view_entries": 538,
+      "candidates": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "C.tail",
+        "A.hosts",
+        "A.detail",
+        "S.targets",
+        "S.detail",
+        "S.system"
+      ],
+      "subsets_checked": 512,
+      "cheaper_rejected": 511,
+      "certificates": [
+        {
+          "change": {
+            "portal": "b"
+          },
+          "deadline": 4,
+          "normal": [
+            "stage",
+            "a"
+          ],
+          "alternative": [
+            "stage",
+            "b"
+          ],
+          "distinguish": [
+            "S.targets"
+          ]
+        },
+        {
+          "change": {
+            "registered": false
+          },
+          "deadline": 4,
+          "normal": [
+            "stage",
+            "a"
+          ],
+          "alternative": [
+            "NotFound"
+          ],
+          "distinguish": [
+            "S.system"
+          ]
+        },
+        {
+          "change": {
+            "exists": false
+          },
+          "deadline": 4,
+          "normal": [
+            "stage",
+            "a"
+          ],
+          "alternative": [
+            "NotFound"
+          ],
+          "distinguish": [
+            "S.detail"
+          ]
+        },
+        {
+          "change": {
+            "mapped": "self"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "already"
+          ],
+          "distinguish": [
+            "A.detail"
+          ]
+        },
+        {
+          "change": {
+            "host": "k"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "map",
+            "k"
+          ],
+          "distinguish": [
+            "A.hosts"
+          ]
+        },
+        {
+          "change": {
+            "late": false
+          },
+          "deadline": 2,
+          "normal": [
+            "readable",
+            true
+          ],
+          "alternative": [
+            "readable",
+            false
+          ],
+          "distinguish": [
+            "C.tail"
+          ]
+        },
+        {
+          "change": {
+            "install": "j"
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "j"
+          ],
+          "distinguish": [
+            "C.system"
+          ]
+        },
+        {
+          "change": {
+            "stamp": 11
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            11,
+            "i"
+          ],
+          "distinguish": [
+            "C.detail"
+          ]
+        },
+        {
+          "change": {
+            "pool": "q"
+          },
+          "deadline": 0,
+          "normal": [
+            "create",
+            "p"
+          ],
+          "alternative": [
+            "create",
+            "q"
+          ],
+          "distinguish": [
+            "C.pool"
+          ]
+        }
+      ],
+      "optima": [
+        [
+          "C.pool",
+          "C.detail",
+          "C.system",
+          "C.tail",
+          "A.hosts",
+          "A.detail",
+          "S.targets",
+          "S.detail",
+          "S.system"
+        ]
+      ],
+      "reads": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "C.tail",
+        "A.hosts",
+        "A.detail",
+        "S.targets",
+        "S.detail",
+        "S.system"
+      ],
+      "writes": [
+        "C.create",
+        "A.map"
+      ],
+      "by_rpc": [
+        5,
+        3,
+        3,
+        0
+      ],
+      "total": 11
+    }
+  },
+  "registry_epoch": {
+    "SDC": {
+      "protocol": "SDC",
+      "assumptions": {
+        "gate": false,
+        "registry_epoch": true,
+        "trusted_system": false,
+        "exclusive": false,
+        "no_delete": false
+      },
+      "worlds": 192,
+      "view_entries": 202,
+      "candidates": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "A.detail"
+      ],
+      "subsets_checked": 32,
+      "cheaper_rejected": 31,
+      "certificates": [
+        {
+          "change": {
+            "mapped": "self"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "already"
+          ],
+          "distinguish": [
+            "A.detail"
+          ]
+        },
+        {
+          "change": {
+            "host": "k"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "map",
+            "k"
+          ],
+          "distinguish": [
+            "A.hosts"
+          ]
+        },
+        {
+          "change": {
+            "install": "j"
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "j"
+          ],
+          "distinguish": [
+            "C.system"
+          ]
+        },
+        {
+          "change": {
+            "stamp": 11
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            11,
+            "i"
+          ],
+          "distinguish": [
+            "C.detail"
+          ]
+        },
+        {
+          "change": {
+            "pool": "q"
+          },
+          "deadline": 0,
+          "normal": [
+            "create",
+            "p"
+          ],
+          "alternative": [
+            "create",
+            "q"
+          ],
+          "distinguish": [
+            "C.pool"
+          ]
+        }
+      ],
+      "optima": [
+        [
+          "C.pool",
+          "C.detail",
+          "C.system",
+          "A.hosts",
+          "A.detail"
+        ]
+      ],
+      "reads": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "A.detail"
+      ],
+      "writes": [
+        "C.create",
+        "A.map"
+      ],
+      "by_rpc": [
+        4,
+        3,
+        0,
+        0
+      ],
+      "total": 7
+    },
+    "NVMe": {
+      "protocol": "NVMe",
+      "assumptions": {
+        "gate": false,
+        "registry_epoch": true,
+        "trusted_system": false,
+        "exclusive": false,
+        "no_delete": false
+      },
+      "worlds": 768,
+      "view_entries": 394,
+      "candidates": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "A.detail",
+        "S.targets",
+        "S.detail",
+        "S.system"
+      ],
+      "subsets_checked": 256,
+      "cheaper_rejected": 247,
+      "certificates": [
+        {
+          "change": {
+            "portal": "b"
+          },
+          "deadline": 4,
+          "normal": [
+            "stage",
+            "a"
+          ],
+          "alternative": [
+            "stage",
+            "b"
+          ],
+          "distinguish": [
+            "S.targets"
+          ]
+        },
+        {
+          "change": {
+            "exists": false
+          },
+          "deadline": 4,
+          "normal": [
+            "stage",
+            "a"
+          ],
+          "alternative": [
+            "NotFound"
+          ],
+          "distinguish": [
+            "S.detail"
+          ]
+        },
+        {
+          "change": {
+            "mapped": "self"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "already"
+          ],
+          "distinguish": [
+            "A.detail"
+          ]
+        },
+        {
+          "change": {
+            "host": "k"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "map",
+            "k"
+          ],
+          "distinguish": [
+            "A.hosts"
+          ]
+        },
+        {
+          "change": {
+            "install": "j"
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "j"
+          ],
+          "distinguish": [
+            "C.system"
+          ]
+        },
+        {
+          "change": {
+            "stamp": 11
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            11,
+            "i"
+          ],
+          "distinguish": [
+            "C.detail"
+          ]
+        },
+        {
+          "change": {
+            "pool": "q"
+          },
+          "deadline": 0,
+          "normal": [
+            "create",
+            "p"
+          ],
+          "alternative": [
+            "create",
+            "q"
+          ],
+          "distinguish": [
+            "C.pool"
+          ]
+        }
+      ],
+      "optima": [
+        [
+          "C.pool",
+          "C.detail",
+          "C.system",
+          "A.hosts",
+          "A.detail",
+          "S.targets",
+          "S.detail"
+        ]
+      ],
+      "reads": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "A.detail",
+        "S.targets",
+        "S.detail"
+      ],
+      "writes": [
+        "C.create",
+        "A.map"
+      ],
+      "by_rpc": [
+        4,
+        3,
+        2,
+        0
+      ],
+      "total": 9
+    }
+  },
+  "trusted_system": {
+    "SDC": {
+      "protocol": "SDC",
+      "assumptions": {
+        "gate": false,
+        "registry_epoch": false,
+        "trusted_system": true,
+        "exclusive": false,
+        "no_delete": false
+      },
+      "worlds": 96,
+      "view_entries": 102,
+      "candidates": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "A.detail"
+      ],
+      "subsets_checked": 32,
+      "cheaper_rejected": 26,
+      "certificates": [
+        {
+          "change": {
+            "mapped": "self"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "already"
+          ],
+          "distinguish": [
+            "A.detail"
+          ]
+        },
+        {
+          "change": {
+            "host": "k"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "map",
+            "k"
+          ],
+          "distinguish": [
+            "A.hosts"
+          ]
+        },
+        {
+          "change": {
+            "stamp": 11
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            11,
+            "i"
+          ],
+          "distinguish": [
+            "C.detail"
+          ]
+        },
+        {
+          "change": {
+            "pool": "q"
+          },
+          "deadline": 0,
+          "normal": [
+            "create",
+            "p"
+          ],
+          "alternative": [
+            "create",
+            "q"
+          ],
+          "distinguish": [
+            "C.pool"
+          ]
+        }
+      ],
+      "optima": [
+        [
+          "C.pool",
+          "C.detail",
+          "A.hosts",
+          "A.detail"
+        ]
+      ],
+      "reads": [
+        "C.pool",
+        "C.detail",
+        "A.hosts",
+        "A.detail"
+      ],
+      "writes": [
+        "C.create",
+        "A.map"
+      ],
+      "by_rpc": [
+        3,
+        3,
+        0,
+        0
+      ],
+      "total": 6
+    },
+    "NVMe": {
+      "protocol": "NVMe",
+      "assumptions": {
+        "gate": false,
+        "registry_epoch": false,
+        "trusted_system": true,
+        "exclusive": false,
+        "no_delete": false
+      },
+      "worlds": 384,
+      "view_entries": 198,
+      "candidates": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "A.detail",
+        "S.targets",
+        "S.detail",
+        "S.system"
+      ],
+      "subsets_checked": 256,
+      "cheaper_rejected": 219,
+      "certificates": [
+        {
+          "change": {
+            "portal": "b"
+          },
+          "deadline": 4,
+          "normal": [
+            "stage",
+            "a"
+          ],
+          "alternative": [
+            "stage",
+            "b"
+          ],
+          "distinguish": [
+            "S.targets"
+          ]
+        },
+        {
+          "change": {
+            "exists": false
+          },
+          "deadline": 4,
+          "normal": [
+            "stage",
+            "a"
+          ],
+          "alternative": [
+            "NotFound"
+          ],
+          "distinguish": [
+            "S.detail"
+          ]
+        },
+        {
+          "change": {
+            "mapped": "self"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "already"
+          ],
+          "distinguish": [
+            "A.detail"
+          ]
+        },
+        {
+          "change": {
+            "host": "k"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "map",
+            "k"
+          ],
+          "distinguish": [
+            "A.hosts"
+          ]
+        },
+        {
+          "change": {
+            "stamp": 11
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            11,
+            "i"
+          ],
+          "distinguish": [
+            "C.detail"
+          ]
+        },
+        {
+          "change": {
+            "pool": "q"
+          },
+          "deadline": 0,
+          "normal": [
+            "create",
+            "p"
+          ],
+          "alternative": [
+            "create",
+            "q"
+          ],
+          "distinguish": [
+            "C.pool"
+          ]
+        }
+      ],
+      "optima": [
+        [
+          "C.pool",
+          "C.detail",
+          "A.hosts",
+          "A.detail",
+          "S.targets",
+          "S.detail"
+        ]
+      ],
+      "reads": [
+        "C.pool",
+        "C.detail",
+        "A.hosts",
+        "A.detail",
+        "S.targets",
+        "S.detail"
+      ],
+      "writes": [
+        "C.create",
+        "A.map"
+      ],
+      "by_rpc": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "total": 8
+    }
+  },
+  "exclusive_C_A": {
+    "SDC": {
+      "protocol": "SDC",
+      "assumptions": {
+        "gate": false,
+        "registry_epoch": false,
+        "trusted_system": false,
+        "exclusive": true,
+        "no_delete": false
+      },
+      "worlds": 48,
+      "view_entries": 90,
+      "candidates": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "A.detail"
+      ],
+      "subsets_checked": 32,
+      "cheaper_rejected": 26,
+      "certificates": [
+        {
+          "change": {
+            "host": "k"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "map",
+            "k"
+          ],
+          "distinguish": [
+            "A.hosts"
+          ]
+        },
+        {
+          "change": {
+            "install": "j"
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "j"
+          ],
+          "distinguish": [
+            "C.system"
+          ]
+        },
+        {
+          "change": {
+            "stamp": 11
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            11,
+            "i"
+          ],
+          "distinguish": [
+            "C.detail"
+          ]
+        },
+        {
+          "change": {
+            "pool": "q"
+          },
+          "deadline": 0,
+          "normal": [
+            "create",
+            "p"
+          ],
+          "alternative": [
+            "create",
+            "q"
+          ],
+          "distinguish": [
+            "C.pool"
+          ]
+        }
+      ],
+      "optima": [
+        [
+          "C.pool",
+          "C.detail",
+          "C.system",
+          "A.hosts"
+        ]
+      ],
+      "reads": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts"
+      ],
+      "writes": [
+        "C.create",
+        "A.map"
+      ],
+      "by_rpc": [
+        4,
+        2,
+        0,
+        0
+      ],
+      "total": 6
+    },
+    "NVMe": {
+      "protocol": "NVMe",
+      "assumptions": {
+        "gate": false,
+        "registry_epoch": false,
+        "trusted_system": false,
+        "exclusive": true,
+        "no_delete": false
+      },
+      "worlds": 384,
+      "view_entries": 250,
+      "candidates": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "A.detail",
+        "S.targets",
+        "S.detail",
+        "S.system"
+      ],
+      "subsets_checked": 256,
+      "cheaper_rejected": 247,
+      "certificates": [
+        {
+          "change": {
+            "portal": "b"
+          },
+          "deadline": 4,
+          "normal": [
+            "stage",
+            "a"
+          ],
+          "alternative": [
+            "stage",
+            "b"
+          ],
+          "distinguish": [
+            "S.targets"
+          ]
+        },
+        {
+          "change": {
+            "registered": false
+          },
+          "deadline": 4,
+          "normal": [
+            "stage",
+            "a"
+          ],
+          "alternative": [
+            "NotFound"
+          ],
+          "distinguish": [
+            "S.system"
+          ]
+        },
+        {
+          "change": {
+            "exists": false
+          },
+          "deadline": 4,
+          "normal": [
+            "stage",
+            "a"
+          ],
+          "alternative": [
+            "NotFound"
+          ],
+          "distinguish": [
+            "S.detail"
+          ]
+        },
+        {
+          "change": {
+            "host": "k"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "map",
+            "k"
+          ],
+          "distinguish": [
+            "A.hosts"
+          ]
+        },
+        {
+          "change": {
+            "install": "j"
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "j"
+          ],
+          "distinguish": [
+            "C.system"
+          ]
+        },
+        {
+          "change": {
+            "stamp": 11
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            11,
+            "i"
+          ],
+          "distinguish": [
+            "C.detail"
+          ]
+        },
+        {
+          "change": {
+            "pool": "q"
+          },
+          "deadline": 0,
+          "normal": [
+            "create",
+            "p"
+          ],
+          "alternative": [
+            "create",
+            "q"
+          ],
+          "distinguish": [
+            "C.pool"
+          ]
+        }
+      ],
+      "optima": [
+        [
+          "C.pool",
+          "C.detail",
+          "C.system",
+          "A.hosts",
+          "S.targets",
+          "S.detail",
+          "S.system"
+        ]
+      ],
+      "reads": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "S.targets",
+        "S.detail",
+        "S.system"
+      ],
+      "writes": [
+        "C.create",
+        "A.map"
+      ],
+      "by_rpc": [
+        4,
+        2,
+        3,
+        0
+      ],
+      "total": 9
+    }
+  },
+  "pin_A_S": {
+    "SDC": {
+      "protocol": "SDC",
+      "assumptions": {
+        "gate": false,
+        "registry_epoch": false,
+        "trusted_system": false,
+        "exclusive": false,
+        "no_delete": true
+      },
+      "worlds": 192,
+      "view_entries": 202,
+      "candidates": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "A.detail"
+      ],
+      "subsets_checked": 32,
+      "cheaper_rejected": 31,
+      "certificates": [
+        {
+          "change": {
+            "mapped": "self"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "already"
+          ],
+          "distinguish": [
+            "A.detail"
+          ]
+        },
+        {
+          "change": {
+            "host": "k"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "map",
+            "k"
+          ],
+          "distinguish": [
+            "A.hosts"
+          ]
+        },
+        {
+          "change": {
+            "install": "j"
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "j"
+          ],
+          "distinguish": [
+            "C.system"
+          ]
+        },
+        {
+          "change": {
+            "stamp": 11
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            11,
+            "i"
+          ],
+          "distinguish": [
+            "C.detail"
+          ]
+        },
+        {
+          "change": {
+            "pool": "q"
+          },
+          "deadline": 0,
+          "normal": [
+            "create",
+            "p"
+          ],
+          "alternative": [
+            "create",
+            "q"
+          ],
+          "distinguish": [
+            "C.pool"
+          ]
+        }
+      ],
+      "optima": [
+        [
+          "C.pool",
+          "C.detail",
+          "C.system",
+          "A.hosts",
+          "A.detail"
+        ]
+      ],
+      "reads": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "A.detail"
+      ],
+      "writes": [
+        "C.create",
+        "A.map"
+      ],
+      "by_rpc": [
+        4,
+        3,
+        0,
+        0
+      ],
+      "total": 7
+    },
+    "NVMe": {
+      "protocol": "NVMe",
+      "assumptions": {
+        "gate": false,
+        "registry_epoch": false,
+        "trusted_system": false,
+        "exclusive": false,
+        "no_delete": true
+      },
+      "worlds": 768,
+      "view_entries": 394,
+      "candidates": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "A.detail",
+        "S.targets",
+        "S.detail",
+        "S.system"
+      ],
+      "subsets_checked": 256,
+      "cheaper_rejected": 247,
+      "certificates": [
+        {
+          "change": {
+            "portal": "b"
+          },
+          "deadline": 4,
+          "normal": [
+            "stage",
+            "a"
+          ],
+          "alternative": [
+            "stage",
+            "b"
+          ],
+          "distinguish": [
+            "S.targets"
+          ]
+        },
+        {
+          "change": {
+            "registered": false
+          },
+          "deadline": 4,
+          "normal": [
+            "stage",
+            "a"
+          ],
+          "alternative": [
+            "NotFound"
+          ],
+          "distinguish": [
+            "S.system"
+          ]
+        },
+        {
+          "change": {
+            "mapped": "self"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "already"
+          ],
+          "distinguish": [
+            "A.detail"
+          ]
+        },
+        {
+          "change": {
+            "host": "k"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "map",
+            "k"
+          ],
+          "distinguish": [
+            "A.hosts"
+          ]
+        },
+        {
+          "change": {
+            "install": "j"
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "j"
+          ],
+          "distinguish": [
+            "C.system"
+          ]
+        },
+        {
+          "change": {
+            "stamp": 11
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            11,
+            "i"
+          ],
+          "distinguish": [
+            "C.detail"
+          ]
+        },
+        {
+          "change": {
+            "pool": "q"
+          },
+          "deadline": 0,
+          "normal": [
+            "create",
+            "p"
+          ],
+          "alternative": [
+            "create",
+            "q"
+          ],
+          "distinguish": [
+            "C.pool"
+          ]
+        }
+      ],
+      "optima": [
+        [
+          "C.pool",
+          "C.detail",
+          "C.system",
+          "A.hosts",
+          "A.detail",
+          "S.targets",
+          "S.system"
+        ]
+      ],
+      "reads": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "A.detail",
+        "S.targets",
+        "S.system"
+      ],
+      "writes": [
+        "C.create",
+        "A.map"
+      ],
+      "by_rpc": [
+        4,
+        3,
+        2,
+        0
+      ],
+      "total": 9
+    }
+  },
+  "both_leases": {
+    "SDC": {
+      "protocol": "SDC",
+      "assumptions": {
+        "gate": false,
+        "registry_epoch": false,
+        "trusted_system": false,
+        "exclusive": true,
+        "no_delete": true
+      },
+      "worlds": 48,
+      "view_entries": 90,
+      "candidates": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "A.detail"
+      ],
+      "subsets_checked": 32,
+      "cheaper_rejected": 26,
+      "certificates": [
+        {
+          "change": {
+            "host": "k"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "map",
+            "k"
+          ],
+          "distinguish": [
+            "A.hosts"
+          ]
+        },
+        {
+          "change": {
+            "install": "j"
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "j"
+          ],
+          "distinguish": [
+            "C.system"
+          ]
+        },
+        {
+          "change": {
+            "stamp": 11
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            11,
+            "i"
+          ],
+          "distinguish": [
+            "C.detail"
+          ]
+        },
+        {
+          "change": {
+            "pool": "q"
+          },
+          "deadline": 0,
+          "normal": [
+            "create",
+            "p"
+          ],
+          "alternative": [
+            "create",
+            "q"
+          ],
+          "distinguish": [
+            "C.pool"
+          ]
+        }
+      ],
+      "optima": [
+        [
+          "C.pool",
+          "C.detail",
+          "C.system",
+          "A.hosts"
+        ]
+      ],
+      "reads": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts"
+      ],
+      "writes": [
+        "C.create",
+        "A.map"
+      ],
+      "by_rpc": [
+        4,
+        2,
+        0,
+        0
+      ],
+      "total": 6
+    },
+    "NVMe": {
+      "protocol": "NVMe",
+      "assumptions": {
+        "gate": false,
+        "registry_epoch": false,
+        "trusted_system": false,
+        "exclusive": true,
+        "no_delete": true
+      },
+      "worlds": 192,
+      "view_entries": 186,
+      "candidates": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "A.detail",
+        "S.targets",
+        "S.detail",
+        "S.system"
+      ],
+      "subsets_checked": 256,
+      "cheaper_rejected": 219,
+      "certificates": [
+        {
+          "change": {
+            "portal": "b"
+          },
+          "deadline": 4,
+          "normal": [
+            "stage",
+            "a"
+          ],
+          "alternative": [
+            "stage",
+            "b"
+          ],
+          "distinguish": [
+            "S.targets"
+          ]
+        },
+        {
+          "change": {
+            "registered": false
+          },
+          "deadline": 4,
+          "normal": [
+            "stage",
+            "a"
+          ],
+          "alternative": [
+            "NotFound"
+          ],
+          "distinguish": [
+            "S.system"
+          ]
+        },
+        {
+          "change": {
+            "host": "k"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "map",
+            "k"
+          ],
+          "distinguish": [
+            "A.hosts"
+          ]
+        },
+        {
+          "change": {
+            "install": "j"
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "j"
+          ],
+          "distinguish": [
+            "C.system"
+          ]
+        },
+        {
+          "change": {
+            "stamp": 11
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            11,
+            "i"
+          ],
+          "distinguish": [
+            "C.detail"
+          ]
+        },
+        {
+          "change": {
+            "pool": "q"
+          },
+          "deadline": 0,
+          "normal": [
+            "create",
+            "p"
+          ],
+          "alternative": [
+            "create",
+            "q"
+          ],
+          "distinguish": [
+            "C.pool"
+          ]
+        }
+      ],
+      "optima": [
+        [
+          "C.pool",
+          "C.detail",
+          "C.system",
+          "A.hosts",
+          "S.targets",
+          "S.system"
+        ]
+      ],
+      "reads": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "S.targets",
+        "S.system"
+      ],
+      "writes": [
+        "C.create",
+        "A.map"
+      ],
+      "by_rpc": [
+        4,
+        2,
+        2,
+        0
+      ],
+      "total": 8
+    }
+  },
+  "trusted_plus_leases": {
+    "SDC": {
+      "protocol": "SDC",
+      "assumptions": {
+        "gate": false,
+        "registry_epoch": false,
+        "trusted_system": true,
+        "exclusive": true,
+        "no_delete": true
+      },
+      "worlds": 24,
+      "view_entries": 46,
+      "candidates": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "A.detail"
+      ],
+      "subsets_checked": 32,
+      "cheaper_rejected": 16,
+      "certificates": [
+        {
+          "change": {
+            "host": "k"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "map",
+            "k"
+          ],
+          "distinguish": [
+            "A.hosts"
+          ]
+        },
+        {
+          "change": {
+            "stamp": 11
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            11,
+            "i"
+          ],
+          "distinguish": [
+            "C.detail"
+          ]
+        },
+        {
+          "change": {
+            "pool": "q"
+          },
+          "deadline": 0,
+          "normal": [
+            "create",
+            "p"
+          ],
+          "alternative": [
+            "create",
+            "q"
+          ],
+          "distinguish": [
+            "C.pool"
+          ]
+        }
+      ],
+      "optima": [
+        [
+          "C.pool",
+          "C.detail",
+          "A.hosts"
+        ]
+      ],
+      "reads": [
+        "C.pool",
+        "C.detail",
+        "A.hosts"
+      ],
+      "writes": [
+        "C.create",
+        "A.map"
+      ],
+      "by_rpc": [
+        3,
+        2,
+        0,
+        0
+      ],
+      "total": 5
+    },
+    "NVMe": {
+      "protocol": "NVMe",
+      "assumptions": {
+        "gate": false,
+        "registry_epoch": false,
+        "trusted_system": true,
+        "exclusive": true,
+        "no_delete": true
+      },
+      "worlds": 48,
+      "view_entries": 78,
+      "candidates": [
+        "C.pool",
+        "C.detail",
+        "C.system",
+        "A.hosts",
+        "A.detail",
+        "S.targets",
+        "S.detail",
+        "S.system"
+      ],
+      "subsets_checked": 256,
+      "cheaper_rejected": 93,
+      "certificates": [
+        {
+          "change": {
+            "portal": "b"
+          },
+          "deadline": 4,
+          "normal": [
+            "stage",
+            "a"
+          ],
+          "alternative": [
+            "stage",
+            "b"
+          ],
+          "distinguish": [
+            "S.targets"
+          ]
+        },
+        {
+          "change": {
+            "host": "k"
+          },
+          "deadline": 3,
+          "normal": [
+            "map",
+            "h"
+          ],
+          "alternative": [
+            "map",
+            "k"
+          ],
+          "distinguish": [
+            "A.hosts"
+          ]
+        },
+        {
+          "change": {
+            "stamp": 11
+          },
+          "deadline": 1,
+          "normal": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            10,
+            "i"
+          ],
+          "alternative": [
+            "receipt",
+            "v",
+            "p",
+            8,
+            11,
+            "i"
+          ],
+          "distinguish": [
+            "C.detail"
+          ]
+        },
+        {
+          "change": {
+            "pool": "q"
+          },
+          "deadline": 0,
+          "normal": [
+            "create",
+            "p"
+          ],
+          "alternative": [
+            "create",
+            "q"
+          ],
+          "distinguish": [
+            "C.pool"
+          ]
+        }
+      ],
+      "optima": [
+        [
+          "C.pool",
+          "C.detail",
+          "A.hosts",
+          "S.targets"
+        ]
+      ],
+      "reads": [
+        "C.pool",
+        "C.detail",
+        "A.hosts",
+        "S.targets"
+      ],
+      "writes": [
+        "C.create",
+        "A.map"
+      ],
+      "by_rpc": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "total": 6
+    }
+  }
+}

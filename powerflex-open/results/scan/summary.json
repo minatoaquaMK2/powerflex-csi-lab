@@ -1,0 +1,114 @@
+{
+  "1-fatal": {
+    "P_us": {
+      "blocks": 1,
+      "ref": 46.687
+    },
+    "bytes": {
+      "blocks": 1,
+      "ref": 61896.6
+    },
+    "allocs": {
+      "blocks": 1,
+      "ref": 509.658
+    }
+  },
+  "1-info": {
+    "P_us": {
+      "blocks": 1,
+      "ref": 748.895
+    },
+    "bytes": {
+      "blocks": 1,
+      "ref": 63140.667
+    },
+    "allocs": {
+      "blocks": 1,
+      "ref": 526.875
+    }
+  },
+  "32-fatal": {
+    "P_us": {
+      "blocks": 1,
+      "ref": 416.625
+    },
+    "bytes": {
+      "blocks": 1,
+      "ref": 194462.533
+    },
+    "allocs": {
+      "blocks": 1,
+      "ref": 2233.183
+    }
+  },
+  "32-info": {
+    "P_us": {
+      "blocks": 1,
+      "ref": 1180.896
+    },
+    "bytes": {
+      "blocks": 1,
+      "ref": 196070.267
+    },
+    "allocs": {
+      "blocks": 1,
+      "ref": 2250.85
+    }
+  },
+  "256-fatal": {
+    "P_us": {
+      "blocks": 1,
+      "ref": 1911.833
+    },
+    "bytes": {
+      "blocks": 1,
+      "ref": 1155125.867
+    },
+    "allocs": {
+      "blocks": 1,
+      "ref": 14571.2
+    }
+  },
+  "256-info": {
+    "P_us": {
+      "blocks": 1,
+      "ref": 2622.729
+    },
+    "bytes": {
+      "blocks": 1,
+      "ref": 1157642.667
+    },
+    "allocs": {
+      "blocks": 1,
+      "ref": 14590.0
+    }
+  },
+  "1024-fatal": {
+    "P_us": {
+      "blocks": 1,
+      "ref": 7655.73
+    },
+    "bytes": {
+      "blocks": 1,
+      "ref": 4476530.0
+    },
+    "allocs": {
+      "blocks": 1,
+      "ref": 56835.833
+    }
+  },
+  "1024-info": {
+    "P_us": {
+      "blocks": 1,
+      "ref": 8350.334
+    },
+    "bytes": {
+      "blocks": 1,
+      "ref": 4466724.0
+    },
+    "allocs": {
+      "blocks": 1,
+      "ref": 56861.917
+    }
+  }
+}

@@ -1,0 +1,470 @@
+{
+  "nvme": {
+    "A.byName": {
+      "base": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "candidate": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "A.guid": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "A.publisher": {
+      "base": [
+        "A",
+        "Internal",
+        0,
+        0
+      ],
+      "candidate": [
+        "A",
+        "Internal",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "A.status": {
+      "base": [
+        "A",
+        "Internal",
+        0,
+        0
+      ],
+      "candidate": [
+        "A",
+        "Internal",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.check": {
+      "base": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "candidate": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.install": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.poolName": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.receipt": {
+      "base": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "candidate": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.resolve": {
+      "base": [
+        "C",
+        "Internal",
+        0,
+        0
+      ],
+      "candidate": [
+        "C",
+        "Internal",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.tail": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "S.connect": {
+      "base": [
+        "S",
+        "Internal",
+        1,
+        0
+      ],
+      "candidate": [
+        "S",
+        "Internal",
+        1,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "S.discovery": {
+      "base": [
+        "S",
+        "Internal",
+        1,
+        0
+      ],
+      "candidate": [
+        "S",
+        "Internal",
+        1,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "S.exists": {
+      "base": [
+        "S",
+        "NotFound",
+        1,
+        0
+      ],
+      "candidate": [
+        "S",
+        "NotFound",
+        1,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "S.registry": {
+      "base": [
+        "S",
+        "NotFound",
+        1,
+        0
+      ],
+      "candidate": [
+        "S",
+        "NotFound",
+        1,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "empty2": {
+      "base": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "candidate": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "normal": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 0
+    },
+    "tail101": {
+      "base": [
+        "C",
+        "Unknown",
+        0,
+        0
+      ],
+      "candidate": [
+        "C",
+        "Unknown",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 101
+    },
+    "withdraw2": {
+      "base": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "candidate": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    }
+  },
+  "sdc": {
+    "A.guid": {
+      "base": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "candidate": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "A.publisher": {
+      "base": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "candidate": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "A.status": {
+      "base": [
+        "A",
+        "Internal",
+        0,
+        0
+      ],
+      "candidate": [
+        "A",
+        "Internal",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.check": {
+      "base": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "candidate": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.install": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.poolName": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.receipt": {
+      "base": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "candidate": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.resolve": {
+      "base": [
+        "C",
+        "Internal",
+        0,
+        0
+      ],
+      "candidate": [
+        "C",
+        "Internal",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.tail": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "normal": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 0
+    },
+    "tail101": {
+      "base": [
+        "C",
+        "Unknown",
+        0,
+        0
+      ],
+      "candidate": [
+        "C",
+        "Unknown",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 101
+    }
+  }
+}

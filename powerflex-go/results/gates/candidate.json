@@ -1,0 +1,162 @@
+{
+  "accepted": true,
+  "baseline": {
+    "nvme": 16,
+    "sdc": 11
+  },
+  "conditional_floor": {
+    "nvme": 15,
+    "sdc": 11
+  },
+  "decision": "keep-for-review",
+  "failures": 0,
+  "grpc": {
+    "ordered": {
+      "differences": [
+        {
+          "diff": {
+            "base": [
+              "A",
+              "NotFound",
+              0,
+              0
+            ],
+            "candidate": [
+              "A",
+              "Internal",
+              0,
+              0
+            ],
+            "first": [
+              "steps.A.code",
+              "NotFound",
+              "Internal"
+            ],
+            "injected": 1
+          },
+          "p": "nvme",
+          "point": "A.byName"
+        },
+        {
+          "diff": {
+            "base": [
+              "A",
+              "NotFound",
+              0,
+              0
+            ],
+            "candidate": [
+              "A",
+              "Internal",
+              0,
+              0
+            ],
+            "first": [
+              "steps.A.code",
+              "NotFound",
+              "Internal"
+            ],
+            "injected": 1
+          },
+          "p": "nvme",
+          "point": "empty2"
+        },
+        {
+          "diff": {
+            "base": [
+              "A",
+              "NotFound",
+              0,
+              0
+            ],
+            "candidate": [
+              "A",
+              "Internal",
+              0,
+              0
+            ],
+            "first": [
+              "steps.A.code",
+              "NotFound",
+              "Internal"
+            ],
+            "injected": 1
+          },
+          "p": "nvme",
+          "point": "withdraw2"
+        },
+        {
+          "diff": {
+            "base": [
+              "A",
+              "Internal",
+              0,
+              0
+            ],
+            "candidate": [
+              "P",
+              "OK",
+              1,
+              1
+            ],
+            "first": [
+              "steps.A.code",
+              "Internal",
+              "OK"
+            ],
+            "injected": 0
+          },
+          "p": "nvme",
+          "point": "A.publisher"
+        }
+      ],
+      "required": false,
+      "tested": 29
+    },
+    "rejected": [],
+    "tested": 37,
+    "waived": [
+      {
+        "diff": {
+          "base": [
+            "A",
+            "NotFound",
+            0,
+            0
+          ],
+          "candidate": [
+            "P",
+            "OK",
+            1,
+            1
+          ],
+          "first": [
+            "code",
+            "NotFound",
+            "OK"
+          ]
+        },
+        "p": "nvme",
+        "point": "A.byName"
+      }
+    ]
+  },
+  "mode": "pool_fault",
+  "patch_sha256": "966073e40cdfe8ddb9444c9a68f0432c3f67470fbfcc00913aeb4d149cf18859",
+  "seconds": 7.947,
+  "seeds": 500,
+  "tested": 2425,
+  "tlc": {
+    "defect": "",
+    "detected": "pass",
+    "distinct": 571,
+    "expected": "pass",
+    "generated": 1142,
+    "module": "GoSnapshots"
+  },
+  "totals": {
+    "nvme": 15,
+    "sdc": 11
+  },
+  "upstream": true
+}

@@ -1,0 +1,56 @@
+TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 0 and seed 42 with 1 worker on 2 cores with 512MB heap and 64MB offheap memory [pid: 59500] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <builtin>/Lookup.tla
+Parsing file <builtin>/Naturals.tla)
+Parsing file <builtin>/_TLCTrace.tla)
+Parsing file <builtin>/TLC.tla)
+Parsing file <builtin>/TLCExt.tla)
+Parsing file <builtin>/Sequences.tla)
+Parsing file <builtin>/FiniteSets.tla)
+Parsing file <builtin>/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Lookup
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Lookup
+Starting... (2026-12-21 19:46:41)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Computed 128 initial states...
+Computed 256 initial states...
+Finished computing initial states: 384 distinct states generated at 2026-12-21 19:46:42.
+Error: Invariant Equivalent is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ readable = TRUE
+/\ answer = "none"
+/\ key = "b"
+/\ cached = "none"
+/\ phase = "start"
+/\ dir = [a |-> "missing", b |-> "broken", noncanonical |-> "missing"]
+
+State 2: <Read line 17, col 9 to line 20, col 74 of module Lookup>
+/\ readable = TRUE
+/\ answer = "Unavailable"
+/\ key = "b"
+/\ cached = "none"
+/\ phase = "returned"
+/\ dir = [a |-> "missing", b |-> "broken", noncanonical |-> "missing"]
+
+412 states generated, 412 distinct states found, 383 states left on queue.
+The depth of the complete state graph search is 2.
+Finished in 00s at (2026-12-21 19:46:42)
+Trace exploration spec path: ./Lookup_TTrace_1797853601.tla

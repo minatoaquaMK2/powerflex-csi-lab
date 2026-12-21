@@ -1,0 +1,528 @@
+[
+  {
+    "cost": {
+      "nvme": 16,
+      "sdc": 11
+    },
+    "edit": "A.publisher",
+    "kept": false,
+    "proposal": 8,
+    "retained": 0,
+    "verdict": {
+      "accepted": false,
+      "decision": "reject",
+      "failures": 245,
+      "mode": "exact_slots",
+      "patch_sha256": "3465c1c698842c9299bd1c636dff4128f6d60e71b7d45e97e80cee37db92879e",
+      "schedule": {
+        "busy": 0,
+        "flags": [
+          "rehost"
+        ],
+        "id": "sdc/rehost",
+        "lose": "",
+        "p": "sdc",
+        "us": 1000
+      },
+      "seconds": 5.362,
+      "seeds": 500,
+      "tested": 2425,
+      "totals": null,
+      "violation": [
+        "I3",
+        "backend",
+        [],
+        [
+          "wrong-owner"
+        ]
+      ]
+    },
+    "weight_bytes": 26446
+  },
+  {
+    "cost": {
+      "nvme": 16,
+      "sdc": 11
+    },
+    "edit": "C.install",
+    "kept": false,
+    "proposal": 16,
+    "retained": 0,
+    "verdict": {
+      "accepted": false,
+      "decision": "reject",
+      "failures": 1130,
+      "mode": "exact_slots",
+      "patch_sha256": "3ebba9ddf468895802470a6c8f30a27cbd03ef064afa79751d9f752b43f1b3f7",
+      "schedule": {
+        "busy": 0,
+        "flags": [
+          "install2"
+        ],
+        "id": "sdc/install2",
+        "lose": "",
+        "p": "sdc",
+        "us": 1000
+      },
+      "seconds": 7.054,
+      "seeds": 500,
+      "tested": 2425,
+      "totals": null,
+      "violation": [
+        "I1",
+        "C[0].reply.volume.volume_context.InstallationID",
+        "1c078b073d75512d",
+        "1c078b073d75512c"
+      ]
+    },
+    "weight_bytes": 19842
+  },
+  {
+    "cost": {
+      "nvme": 16,
+      "sdc": 11
+    },
+    "edit": "A.byName",
+    "kept": false,
+    "proposal": 64,
+    "retained": 0,
+    "verdict": {
+      "accepted": false,
+      "decision": "reject",
+      "failures": 0,
+      "grpc": {
+        "ordered": {
+          "differences": [
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "A",
+                  "Internal",
+                  0,
+                  0
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "Internal"
+                ],
+                "injected": 1
+              },
+              "p": "nvme",
+              "point": "A.byName"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "A",
+                  "Internal",
+                  0,
+                  0
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "Internal"
+                ],
+                "injected": 1
+              },
+              "p": "nvme",
+              "point": "empty2"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "A",
+                  "Internal",
+                  0,
+                  0
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "Internal"
+                ],
+                "injected": 1
+              },
+              "p": "nvme",
+              "point": "withdraw2"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "Internal",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "Internal",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "A.publisher"
+            }
+          ],
+          "required": true,
+          "tested": 29
+        },
+        "rejected": [
+          {
+            "diff": {
+              "base": [
+                "A",
+                "NotFound",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "NotFound",
+                "OK"
+              ]
+            },
+            "p": "nvme",
+            "point": "A.byName"
+          }
+        ],
+        "tested": 37,
+        "waived": []
+      },
+      "mode": "exact_slots",
+      "patch_sha256": "966073e40cdfe8ddb9444c9a68f0432c3f67470fbfcc00913aeb4d149cf18859",
+      "seconds": 9.177,
+      "seeds": 500,
+      "tested": 2425,
+      "totals": {
+        "nvme": 15,
+        "sdc": 11
+      },
+      "violation": [
+        "gateway",
+        {
+          "diff": {
+            "base": [
+              "A",
+              "NotFound",
+              0,
+              0
+            ],
+            "candidate": [
+              "P",
+              "OK",
+              1,
+              1
+            ],
+            "first": [
+              "code",
+              "NotFound",
+              "OK"
+            ]
+          },
+          "p": "nvme",
+          "point": "A.byName"
+        }
+      ]
+    },
+    "weight_bytes": 13223
+  },
+  {
+    "cost": {
+      "nvme": 16,
+      "sdc": 11
+    },
+    "edit": "S.registry",
+    "kept": false,
+    "proposal": 512,
+    "retained": 0,
+    "verdict": {
+      "accepted": false,
+      "decision": "reject",
+      "failures": 39,
+      "mode": "exact_slots",
+      "patch_sha256": "1f65b3ca4c16a7d080a7fdc229e0491797087fa6eef71324a8509f40685eeb2f",
+      "schedule": {
+        "busy": 0,
+        "flags": [
+          "unregistered"
+        ],
+        "id": "nvme/unregistered",
+        "lose": "",
+        "p": "nvme",
+        "us": 1000
+      },
+      "seconds": 5.701,
+      "seeds": 500,
+      "tested": 2425,
+      "totals": null,
+      "violation": [
+        "I4",
+        "S[2].code",
+        "NotFound",
+        "OK"
+      ]
+    },
+    "weight_bytes": 9921
+  },
+  {
+    "cost": {
+      "nvme": 16,
+      "sdc": 11
+    },
+    "edit": "C.poolName",
+    "kept": false,
+    "proposal": 1,
+    "retained": 0,
+    "verdict": {
+      "accepted": false,
+      "decision": "reject",
+      "failures": 4,
+      "mode": "exact_slots",
+      "patch_sha256": "ef92b6861f4cc82c31551a5f489baa72122d7b54512993a9eeef002e06cd94ab",
+      "schedule": {
+        "busy": 0,
+        "flags": [
+          "reverseErr"
+        ],
+        "id": "sdc/outside-reverseErr",
+        "lose": "",
+        "p": "sdc",
+        "us": 1000
+      },
+      "seconds": 5.783,
+      "seeds": 500,
+      "tested": 2425,
+      "totals": null,
+      "violation": [
+        "I1",
+        "C[0].reply.volume.volume_context.StoragePoolName",
+        "",
+        "Gold"
+      ]
+    },
+    "weight_bytes": 8546
+  },
+  {
+    "cost": {
+      "nvme": 16,
+      "sdc": 11
+    },
+    "edit": "C.check",
+    "kept": false,
+    "proposal": 2,
+    "retained": 0,
+    "verdict": {
+      "accepted": false,
+      "decision": "reject",
+      "failures": 736,
+      "mode": "exact_slots",
+      "patch_sha256": "3c3e9fbd50c38848b4a7520183248f79a4626692ec14a23803c7f417f5bb4db4",
+      "schedule": {
+        "busy": 0,
+        "flags": [
+          "repool"
+        ],
+        "id": "sdc/repool",
+        "lose": "",
+        "p": "sdc",
+        "us": 1000
+      },
+      "seconds": 7.061,
+      "seeds": 500,
+      "tested": 2425,
+      "totals": null,
+      "violation": [
+        "I1",
+        "C[0].code",
+        "AlreadyExists",
+        "OK"
+      ]
+    },
+    "weight_bytes": 8546
+  },
+  {
+    "cost": {
+      "nvme": 16,
+      "sdc": 11
+    },
+    "edit": "S.connect",
+    "kept": false,
+    "proposal": 128,
+    "retained": 0,
+    "verdict": {
+      "accepted": false,
+      "decision": "reject",
+      "failures": 65,
+      "mode": "exact_slots",
+      "patch_sha256": "00228abc2ea03f0999ad210115028af5d31594f77b82c1eacb3466057c252358",
+      "schedule": {
+        "busy": 0,
+        "flags": [
+          "rotate"
+        ],
+        "id": "nvme/rotate",
+        "lose": "",
+        "p": "nvme",
+        "us": 1000
+      },
+      "seconds": 6.088,
+      "seeds": 500,
+      "tested": 2425,
+      "totals": null,
+      "violation": [
+        "I4",
+        "S[2].code",
+        "Internal",
+        "OK"
+      ]
+    },
+    "weight_bytes": 5387
+  },
+  {
+    "cost": {
+      "nvme": 16,
+      "sdc": 11
+    },
+    "edit": "C.tail",
+    "kept": false,
+    "proposal": 4,
+    "retained": 0,
+    "verdict": {
+      "accepted": false,
+      "decision": "reject",
+      "failures": 1347,
+      "mode": "exact_slots",
+      "patch_sha256": "a7cbf6d816800f372dfdd4cf599627443a67a8deebfb4e584c2b0d284fe8289f",
+      "schedule": {
+        "busy": 0,
+        "flags": [],
+        "id": "sdc/normal",
+        "lose": "",
+        "p": "sdc",
+        "us": 1000
+      },
+      "seconds": 5.082,
+      "seeds": 500,
+      "tested": 2425,
+      "totals": null,
+      "violation": [
+        "I2",
+        "readability",
+        "1 final attempts",
+        0
+      ]
+    },
+    "weight_bytes": 1912
+  },
+  {
+    "cost": {
+      "nvme": 16,
+      "sdc": 11
+    },
+    "edit": "A.status",
+    "kept": false,
+    "proposal": 32,
+    "retained": 0,
+    "verdict": {
+      "accepted": false,
+      "decision": "reject",
+      "failures": 664,
+      "mode": "exact_slots",
+      "patch_sha256": "a88e3f67e2580be29c6a04652c8000b03a4da0131e17758fd12acc68891a8562",
+      "schedule": {
+        "busy": 0,
+        "flags": [
+          "other"
+        ],
+        "id": "sdc/other",
+        "lose": "",
+        "p": "sdc",
+        "us": 1000
+      },
+      "seconds": 5.245,
+      "seeds": 500,
+      "tested": 2425,
+      "totals": null,
+      "violation": [
+        "I3",
+        "backend",
+        [],
+        [
+          "blind-map"
+        ]
+      ]
+    },
+    "weight_bytes": 1912
+  },
+  {
+    "cost": {
+      "nvme": 16,
+      "sdc": 11
+    },
+    "edit": "S.exists",
+    "kept": false,
+    "proposal": 256,
+    "retained": 0,
+    "verdict": {
+      "accepted": false,
+      "decision": "reject",
+      "failures": 39,
+      "mode": "exact_slots",
+      "patch_sha256": "b33a1059ace5332d971c88bfec2778113d8c3e42666f586f045e870eeb9e9d97",
+      "schedule": {
+        "busy": 0,
+        "flags": [
+          "deleted"
+        ],
+        "id": "nvme/deleted",
+        "lose": "",
+        "p": "nvme",
+        "us": 1000
+      },
+      "seconds": 4.915,
+      "seeds": 500,
+      "tested": 2425,
+      "totals": null,
+      "violation": [
+        "I4",
+        "S[2].code",
+        "NotFound",
+        "OK"
+      ]
+    },
+    "weight_bytes": 1138
+  }
+]

@@ -1,0 +1,19 @@
+PowerFlex CSI Lab
+
+This independent research repository contains upstream code and fixtures from
+Dell Technologies, distributed with their original copyright and Apache 2.0
+license notices. See driver/LICENSE, driver/licenses/, projection/inputs/LICENSE,
+powerflex-go/LICENSE and the SDK archive for upstream notices.
+
+driver/ is dell/csi-powerflex ce06b85937171dc7e6a99e7ac58d9e5bb1865ef6
+with service/node.go modified for the SDC lookup and request logger experiment.
+The modification is recorded in powerflex-open/patches/r3.patch.
+The clean source and goscaleio v1.25.0 are archived in powerflex-go/upstream/.
+No upstream endorsement or affiliation is implied.
+
+For publication, local filesystem prefixes in the CPU profile string table were
+replaced and the corresponding powerflex-open/SHA256SUMS entry was updated.
+The original profile SHA-256 was
+0d23a8fe328197d82f2bc9e3dcb41524052c4835f05d99fd2b7751a1ea166631.
+The cumulative top 60 profile report remained byte-identical. The frozen
+powerflex-go manifest and proposal/measurement locks are unchanged.

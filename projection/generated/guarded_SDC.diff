@@ -1,0 +1,32 @@
+--- baseline.py
++++ guarded_SDC.py
+@@ -13,19 +13,14 @@
+         at(20)
+         v=get('C.receipt','detail')
+         if not v:raise Stop('Unavailable')
+-        name=next((x['name'] for x in get('C.poolName','pool') if x['id']==v['pool']),'')
++        name=pool['name']
+         at(30)
+         inst=get('C.install','system')[0]['install']
+         at(40)
+-        requested=next(x['id'] for x in get('C.check','pool') if x['name']=='Gold')
+         if v['pool']!=requested or v['sizeGiB']!=8:raise Stop('AlreadyExists')
+         receipt=dict(id=CSI_ID,pool=v['pool'],poolName=name,size=v['sizeGiB'],
+                      stamp=v['stamp'],install=inst,name=v['name'])
+         at(50)
+-        for i in range(101):
+-            at(50+3*i)
+-            if ask('C.tail','detail')[0]==200:break
+-        else:raise Stop('ReadFailure')
+         return {'volume':receipt}
+     assert ctx['volume']['id']==CSI_ID
+     if step=='A':
+@@ -42,8 +37,6 @@
+         if not vol:raise Stop('NotFound')
+         state=vol['mapped']
+         at(30)
+-        rows=get('A.publisher','hosts')
+-        host=next(x for x in rows if x['name']=='node') if nv else next(x for x in rows if x['guid']=='NODE')
+         if state=='other':raise Stop('FailedPrecondition')
+         if state!='self':
+             code,_=ask('A.map','mapHost' if nv else 'mapSdc',{'host':host['id']})

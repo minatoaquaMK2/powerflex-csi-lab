@@ -1,0 +1,53 @@
+# Copyright © 2020-2025 Dell Inc. or its subsidiaries. All Rights Reserved.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#      http://www.apache.org/licenses/LICENSE-2.0
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+kind: Pod
+apiVersion: v1
+metadata:
+  name: my-csi-app-inline-volumes
+spec:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 54321
+    fsGroup: 54321
+  containers:
+    - name: my-frontend
+      image: busybox
+      command: ["sleep", "100000"]
+      volumeMounts:
+        - mountPath: "/data0"
+          name: my-csi-volume
+        - mountPath: "/data1"
+          name: my-csi-volume-xfs
+      securityContext:
+        runAsUser: 54321
+        allowPrivilegeEscalation: false
+  volumes:
+    - name: my-csi-volume
+      csi:
+        driver: csi-vxflexos.dellemc.com
+        fsType: "ext4"
+        volumeAttributes:
+          volumeName: "my-csi-volume"
+          size: "8Gi"
+          storagepool: ephemeral
+          systemID: ephemeral
+    - name: my-csi-volume-xfs
+      csi:
+        driver: csi-vxflexos.dellemc.com
+        fsType: "xfs"
+        volumeAttributes:
+          volumeName: "my-csi-volume-xfs"
+          size: "10Gi"
+          storagepool: ephemeral
+          systemID: ephemeral

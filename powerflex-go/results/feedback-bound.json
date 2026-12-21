@@ -1,0 +1,100 @@
+{
+  "check": {
+    "defect": "",
+    "detected": "pass",
+    "distinct": 33792,
+    "expected": "pass",
+    "generated": 67584,
+    "module": "FeedbackBound"
+  },
+  "exact_slots": {
+    "nvme": {
+      "requests": 16,
+      "sites": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.poolName",
+        "C.install",
+        "C.check",
+        "C.tail",
+        "A.guid",
+        "A.byName",
+        "A.status",
+        "A.publisher",
+        "A.map",
+        "S.discovery",
+        "S.exists",
+        "S.registry",
+        "S.connect"
+      ],
+      "survivors": [
+        0
+      ]
+    },
+    "sdc": {
+      "requests": 11,
+      "sites": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.poolName",
+        "C.install",
+        "C.check",
+        "C.tail",
+        "A.guid",
+        "A.status",
+        "A.publisher",
+        "A.map"
+      ],
+      "survivors": [
+        0
+      ]
+    }
+  },
+  "pool_fault": {
+    "nvme": {
+      "requests": 15,
+      "sites": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.poolName",
+        "C.install",
+        "C.check",
+        "C.tail",
+        "A.guid",
+        "A.status",
+        "A.publisher",
+        "A.map",
+        "S.discovery",
+        "S.exists",
+        "S.registry",
+        "S.connect"
+      ],
+      "survivors": [
+        0,
+        64
+      ]
+    },
+    "sdc": {
+      "requests": 11,
+      "sites": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.poolName",
+        "C.install",
+        "C.check",
+        "C.tail",
+        "A.guid",
+        "A.status",
+        "A.publisher",
+        "A.map"
+      ],
+      "survivors": [
+        0
+      ]
+    }
+  }
+}

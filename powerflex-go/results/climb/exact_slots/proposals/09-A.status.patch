@@ -1,0 +1,16 @@
+--- a/service/controller.go
++++ b/service/controller.go
+@@ -1837,7 +1837,12 @@
+ 		return resp, err
+ 	}
+ 	volID := getVolumeIDFromCsiVolumeID(csiVolID)
+-	vol, err := s.getVolByID(volID, systemID)
++	var vol *siotypes.Volume
++	if true {
++		vol = &siotypes.Volume{ID: volID}
++	} else {
++		vol, err = s.getVolByID(volID, systemID)
++	}
+ 	if err != nil {
+ 		if strings.EqualFold(err.Error(), sioGatewayVolumeNotFound) || strings.Contains(err.Error(), "must be a hexadecimal number") ||
+ 			strings.Contains(err.Error(), "Invalid volume") {

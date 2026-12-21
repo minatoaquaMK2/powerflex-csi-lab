@@ -1,0 +1,61 @@
+{
+  "edits": [
+    "A.byName"
+  ],
+  "mask": 64,
+  "nvme": {
+    "base_calls": 143782,
+    "candidate_calls": 139676,
+    "divergences": 0,
+    "pairs": 6196,
+    "prior": [
+      0,
+      1,
+      64,
+      65
+    ],
+    "promoted": [
+      "nvme/outside-reverseErr",
+      "nvme/outside-rename"
+    ],
+    "reached": 2732,
+    "requests": 15,
+    "saved_calls": {
+      "0": 2873,
+      "1": 2571,
+      "2": 721,
+      "3": 31
+    },
+    "seeds": 5000,
+    "survivors": [
+      0,
+      64
+    ],
+    "winner": 64
+  },
+  "sdc": {
+    "base_calls": 95138,
+    "candidate_calls": 95138,
+    "divergences": 0,
+    "pairs": 5229,
+    "prior": [
+      0,
+      1
+    ],
+    "promoted": [
+      "sdc/outside-reverseErr",
+      "sdc/outside-rename"
+    ],
+    "reached": 2750,
+    "requests": 11,
+    "saved_calls": {
+      "0": 5229
+    },
+    "seeds": 5000,
+    "survivors": [
+      0
+    ],
+    "winner": 0
+  },
+  "sha256": "966073e40cdfe8ddb9444c9a68f0432c3f67470fbfcc00913aeb4d149cf18859"
+}

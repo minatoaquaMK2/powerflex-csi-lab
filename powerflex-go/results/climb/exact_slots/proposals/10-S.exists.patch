@@ -1,0 +1,18 @@
+--- a/service/stager.go
++++ b/service/stager.go
+@@ -107,9 +107,12 @@
+ 	}
+ 
+ 	// Validate volume existence
+-	_, err = n.adminClient.GetVolume("", strings.TrimSpace(volID), "", "", false)
+-	if err != nil {
+-		return nil, status.Errorf(codes.NotFound, "volume %s not found: %s", volID, err.Error())
++	if !(true) {
++		_, err = n.adminClient.GetVolume("", strings.TrimSpace(volID), "", "", false)
++		if err != nil {
++			return nil, status.Errorf(codes.NotFound, "volume %s not found: %s", volID, err.Error())
++		}
++
+ 	}
+ 
+ 	// Build NGUID

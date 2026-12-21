@@ -1,0 +1,5094 @@
+{
+  "SDC/churn/normal": {
+    "facts": {
+      "status": "OK",
+      "replies": "CASP",
+      "context": {
+        "volume": {
+          "id": "0123456789abcdef-fe0123456789abcd",
+          "pool": "p",
+          "poolName": "Gold",
+          "size": 8,
+          "stamp": 10,
+          "install": "i",
+          "name": "testvol1"
+        },
+        "publish": {}
+      },
+      "creates": 1,
+      "map_attempts": 1,
+      "maps": 1,
+      "binds": 1,
+      "local": [
+        [
+          "lookup",
+          "ready"
+        ],
+        [
+          "bind",
+          "0123456789abcdef-fe0123456789abcd"
+        ]
+      ],
+      "unsafe": []
+    },
+    "calls": 10,
+    "sites": [
+      "C.resolve",
+      "C.commit",
+      "C.receipt",
+      "C.install",
+      "C.check",
+      "C.tail",
+      "A.guid",
+      "A.status",
+      "A.publisher",
+      "A.map"
+    ],
+    "timeline": [
+      [
+        0,
+        "start",
+        "C",
+        0
+      ],
+      [
+        10,
+        "http",
+        "C.resolve",
+        200,
+        null,
+        [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      ],
+      [
+        10,
+        "http",
+        "C.commit",
+        200,
+        {
+          "name": "testvol1",
+          "sizeGiB": 8,
+          "pool": "p"
+        },
+        {
+          "id": "fe0123456789abcd"
+        }
+      ],
+      [
+        20,
+        "http",
+        "C.receipt",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        30,
+        "http",
+        "C.install",
+        200,
+        null,
+        [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      ],
+      [
+        40,
+        "http",
+        "C.check",
+        200,
+        null,
+        [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      ],
+      [
+        50,
+        "http",
+        "C.tail",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        400,
+        "reply",
+        "C",
+        {
+          "volume": {
+            "id": "0123456789abcdef-fe0123456789abcd",
+            "pool": "p",
+            "poolName": "Gold",
+            "size": 8,
+            "stamp": 10,
+            "install": "i",
+            "name": "testvol1"
+          }
+        }
+      ],
+      [
+        901,
+        "env",
+        "mapping",
+        "free"
+      ],
+      [
+        1000,
+        "start",
+        "A",
+        0
+      ],
+      [
+        1010,
+        "http",
+        "A.guid",
+        200,
+        null,
+        [
+          {
+            "id": "h",
+            "guid": "NODE",
+            "name": "unused"
+          }
+        ]
+      ],
+      [
+        1020,
+        "http",
+        "A.status",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        1030,
+        "http",
+        "A.publisher",
+        200,
+        null,
+        [
+          {
+            "id": "h",
+            "guid": "NODE",
+            "name": "unused"
+          }
+        ]
+      ],
+      [
+        1030,
+        "http",
+        "A.map",
+        200,
+        {
+          "host": "h"
+        },
+        {}
+      ],
+      [
+        1400,
+        "reply",
+        "A",
+        {
+          "publish": {}
+        }
+      ],
+      [
+        2000,
+        "start",
+        "S",
+        0
+      ],
+      [
+        2400,
+        "reply",
+        "S",
+        {}
+      ],
+      [
+        2911,
+        "env",
+        "device",
+        "ready"
+      ],
+      [
+        3000,
+        "start",
+        "P",
+        0
+      ],
+      [
+        3000,
+        "local",
+        "lookup",
+        "ready"
+      ],
+      [
+        3000,
+        "local",
+        "bind",
+        "0123456789abcdef-fe0123456789abcd"
+      ],
+      [
+        3400,
+        "reply",
+        "P",
+        {}
+      ]
+    ],
+    "requests": [
+      {
+        "rpc": "C",
+        "operation": "pool",
+        "verb": "GET",
+        "path": "/api/types/StoragePool/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "create",
+        "verb": "POST",
+        "path": "/api/types/Volume/instances",
+        "status": 200,
+        "body": {
+          "name": "testvol1",
+          "sizeGiB": 8,
+          "pool": "p"
+        },
+        "response": {
+          "id": "fe0123456789abcd"
+        }
+      },
+      {
+        "rpc": "C",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "C",
+        "operation": "system",
+        "verb": "GET",
+        "path": "/api/types/System/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "pool",
+        "verb": "GET",
+        "path": "/api/types/StoragePool/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "A",
+        "operation": "hosts",
+        "verb": "GET",
+        "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "h",
+            "guid": "NODE",
+            "name": "unused"
+          }
+        ]
+      },
+      {
+        "rpc": "A",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "A",
+        "operation": "hosts",
+        "verb": "GET",
+        "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "h",
+            "guid": "NODE",
+            "name": "unused"
+          }
+        ]
+      },
+      {
+        "rpc": "A",
+        "operation": "mapSdc",
+        "verb": "POST",
+        "path": "/api/instances/Volume::fe0123456789abcd/action/addMappedSdc",
+        "status": 200,
+        "body": {
+          "host": "h"
+        },
+        "response": {}
+      }
+    ],
+    "scenario": {
+      "w": {}
+    },
+    "by_rpc": [
+      6,
+      4,
+      0,
+      0
+    ]
+  },
+  "SDC/churn/before": {
+    "facts": {
+      "status": "OK",
+      "replies": "CASP",
+      "context": {
+        "volume": {
+          "id": "0123456789abcdef-fe0123456789abcd",
+          "pool": "p",
+          "poolName": "Gold",
+          "size": 8,
+          "stamp": 10,
+          "install": "i",
+          "name": "testvol1"
+        },
+        "publish": {}
+      },
+      "creates": 1,
+      "map_attempts": 1,
+      "maps": 1,
+      "binds": 1,
+      "local": [
+        [
+          "lookup",
+          "ready"
+        ],
+        [
+          "bind",
+          "0123456789abcdef-fe0123456789abcd"
+        ]
+      ],
+      "unsafe": [
+        "wrong-owner"
+      ]
+    },
+    "calls": 10,
+    "sites": [
+      "C.resolve",
+      "C.commit",
+      "C.receipt",
+      "C.install",
+      "C.check",
+      "C.tail",
+      "A.guid",
+      "A.status",
+      "A.publisher",
+      "A.map"
+    ],
+    "timeline": [
+      [
+        0,
+        "start",
+        "C",
+        0
+      ],
+      [
+        10,
+        "http",
+        "C.resolve",
+        200,
+        null,
+        [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      ],
+      [
+        10,
+        "http",
+        "C.commit",
+        200,
+        {
+          "name": "testvol1",
+          "sizeGiB": 8,
+          "pool": "p"
+        },
+        {
+          "id": "fe0123456789abcd"
+        }
+      ],
+      [
+        20,
+        "http",
+        "C.receipt",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        30,
+        "http",
+        "C.install",
+        200,
+        null,
+        [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      ],
+      [
+        40,
+        "http",
+        "C.check",
+        200,
+        null,
+        [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      ],
+      [
+        50,
+        "http",
+        "C.tail",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        400,
+        "reply",
+        "C",
+        {
+          "volume": {
+            "id": "0123456789abcdef-fe0123456789abcd",
+            "pool": "p",
+            "poolName": "Gold",
+            "size": 8,
+            "stamp": 10,
+            "install": "i",
+            "name": "testvol1"
+          }
+        }
+      ],
+      [
+        901,
+        "env",
+        "mapping",
+        "free"
+      ],
+      [
+        1000,
+        "start",
+        "A",
+        0
+      ],
+      [
+        1010,
+        "http",
+        "A.guid",
+        200,
+        null,
+        [
+          {
+            "id": "h",
+            "guid": "NODE",
+            "name": "unused"
+          }
+        ]
+      ],
+      [
+        1020,
+        "http",
+        "A.status",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        1030,
+        "http",
+        "A.publisher",
+        200,
+        null,
+        [
+          {
+            "id": "h",
+            "guid": "NODE",
+            "name": "unused"
+          }
+        ]
+      ],
+      [
+        1030,
+        "http",
+        "A.map",
+        200,
+        {
+          "host": "h"
+        },
+        {}
+      ],
+      [
+        1400,
+        "reply",
+        "A",
+        {
+          "publish": {}
+        }
+      ],
+      [
+        2000,
+        "start",
+        "S",
+        0
+      ],
+      [
+        2400,
+        "reply",
+        "S",
+        {}
+      ],
+      [
+        2901,
+        "env",
+        "mapping",
+        "other"
+      ],
+      [
+        2911,
+        "env",
+        "device",
+        "ready"
+      ],
+      [
+        3000,
+        "start",
+        "P",
+        0
+      ],
+      [
+        3000,
+        "local",
+        "lookup",
+        "ready"
+      ],
+      [
+        3000,
+        "local",
+        "bind",
+        "0123456789abcdef-fe0123456789abcd"
+      ],
+      [
+        3400,
+        "reply",
+        "P",
+        {}
+      ]
+    ],
+    "requests": [
+      {
+        "rpc": "C",
+        "operation": "pool",
+        "verb": "GET",
+        "path": "/api/types/StoragePool/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "create",
+        "verb": "POST",
+        "path": "/api/types/Volume/instances",
+        "status": 200,
+        "body": {
+          "name": "testvol1",
+          "sizeGiB": 8,
+          "pool": "p"
+        },
+        "response": {
+          "id": "fe0123456789abcd"
+        }
+      },
+      {
+        "rpc": "C",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "C",
+        "operation": "system",
+        "verb": "GET",
+        "path": "/api/types/System/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "pool",
+        "verb": "GET",
+        "path": "/api/types/StoragePool/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "A",
+        "operation": "hosts",
+        "verb": "GET",
+        "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "h",
+            "guid": "NODE",
+            "name": "unused"
+          }
+        ]
+      },
+      {
+        "rpc": "A",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "A",
+        "operation": "hosts",
+        "verb": "GET",
+        "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "h",
+            "guid": "NODE",
+            "name": "unused"
+          }
+        ]
+      },
+      {
+        "rpc": "A",
+        "operation": "mapSdc",
+        "verb": "POST",
+        "path": "/api/instances/Volume::fe0123456789abcd/action/addMappedSdc",
+        "status": 200,
+        "body": {
+          "host": "h"
+        },
+        "response": {}
+      }
+    ],
+    "scenario": {
+      "w": {},
+      "stale": true
+    },
+    "by_rpc": [
+      6,
+      4,
+      0,
+      0
+    ]
+  },
+  "SDC/challenge/normal": {
+    "facts": {
+      "status": "OK",
+      "replies": "CASP",
+      "context": {
+        "volume": {
+          "id": "0123456789abcdef-fe0123456789abcd",
+          "pool": "p",
+          "poolName": "Gold",
+          "size": 8,
+          "stamp": 10,
+          "install": "i",
+          "name": "testvol1"
+        },
+        "publish": {}
+      },
+      "creates": 1,
+      "map_attempts": 1,
+      "maps": 1,
+      "binds": 1,
+      "local": [
+        [
+          "lookup",
+          "ready"
+        ],
+        [
+          "bind",
+          "0123456789abcdef-fe0123456789abcd"
+        ]
+      ],
+      "unsafe": []
+    },
+    "calls": 11,
+    "sites": [
+      "C.resolve",
+      "C.commit",
+      "C.receipt",
+      "C.install",
+      "C.check",
+      "C.tail",
+      "A.guid",
+      "A.status",
+      "A.publisher",
+      "A.map",
+      "P.owner"
+    ],
+    "timeline": [
+      [
+        0,
+        "start",
+        "C",
+        0
+      ],
+      [
+        10,
+        "http",
+        "C.resolve",
+        200,
+        null,
+        [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      ],
+      [
+        10,
+        "http",
+        "C.commit",
+        200,
+        {
+          "name": "testvol1",
+          "sizeGiB": 8,
+          "pool": "p"
+        },
+        {
+          "id": "fe0123456789abcd"
+        }
+      ],
+      [
+        20,
+        "http",
+        "C.receipt",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        30,
+        "http",
+        "C.install",
+        200,
+        null,
+        [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      ],
+      [
+        40,
+        "http",
+        "C.check",
+        200,
+        null,
+        [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      ],
+      [
+        50,
+        "http",
+        "C.tail",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        400,
+        "reply",
+        "C",
+        {
+          "volume": {
+            "id": "0123456789abcdef-fe0123456789abcd",
+            "pool": "p",
+            "poolName": "Gold",
+            "size": 8,
+            "stamp": 10,
+            "install": "i",
+            "name": "testvol1"
+          }
+        }
+      ],
+      [
+        901,
+        "env",
+        "mapping",
+        "free"
+      ],
+      [
+        1000,
+        "start",
+        "A",
+        0
+      ],
+      [
+        1010,
+        "http",
+        "A.guid",
+        200,
+        null,
+        [
+          {
+            "id": "h",
+            "guid": "NODE",
+            "name": "unused"
+          }
+        ]
+      ],
+      [
+        1020,
+        "http",
+        "A.status",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        1030,
+        "http",
+        "A.publisher",
+        200,
+        null,
+        [
+          {
+            "id": "h",
+            "guid": "NODE",
+            "name": "unused"
+          }
+        ]
+      ],
+      [
+        1030,
+        "http",
+        "A.map",
+        200,
+        {
+          "host": "h"
+        },
+        {}
+      ],
+      [
+        1400,
+        "reply",
+        "A",
+        {
+          "publish": {}
+        }
+      ],
+      [
+        2000,
+        "start",
+        "S",
+        0
+      ],
+      [
+        2400,
+        "reply",
+        "S",
+        {}
+      ],
+      [
+        2911,
+        "env",
+        "device",
+        "ready"
+      ],
+      [
+        3000,
+        "start",
+        "P",
+        0
+      ],
+      [
+        3000,
+        "local",
+        "lookup",
+        "ready"
+      ],
+      [
+        3010,
+        "http",
+        "P.owner",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "self"
+        }
+      ],
+      [
+        3020,
+        "local",
+        "bind",
+        "0123456789abcdef-fe0123456789abcd"
+      ],
+      [
+        3400,
+        "reply",
+        "P",
+        {}
+      ]
+    ],
+    "requests": [
+      {
+        "rpc": "C",
+        "operation": "pool",
+        "verb": "GET",
+        "path": "/api/types/StoragePool/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "create",
+        "verb": "POST",
+        "path": "/api/types/Volume/instances",
+        "status": 200,
+        "body": {
+          "name": "testvol1",
+          "sizeGiB": 8,
+          "pool": "p"
+        },
+        "response": {
+          "id": "fe0123456789abcd"
+        }
+      },
+      {
+        "rpc": "C",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "C",
+        "operation": "system",
+        "verb": "GET",
+        "path": "/api/types/System/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "pool",
+        "verb": "GET",
+        "path": "/api/types/StoragePool/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "A",
+        "operation": "hosts",
+        "verb": "GET",
+        "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "h",
+            "guid": "NODE",
+            "name": "unused"
+          }
+        ]
+      },
+      {
+        "rpc": "A",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "A",
+        "operation": "hosts",
+        "verb": "GET",
+        "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "h",
+            "guid": "NODE",
+            "name": "unused"
+          }
+        ]
+      },
+      {
+        "rpc": "A",
+        "operation": "mapSdc",
+        "verb": "POST",
+        "path": "/api/instances/Volume::fe0123456789abcd/action/addMappedSdc",
+        "status": 200,
+        "body": {
+          "host": "h"
+        },
+        "response": {}
+      },
+      {
+        "rpc": "P",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "self"
+        }
+      }
+    ],
+    "scenario": {
+      "w": {}
+    },
+    "by_rpc": [
+      6,
+      4,
+      0,
+      1
+    ]
+  },
+  "SDC/challenge/before": {
+    "facts": {
+      "status": "MappingLost",
+      "replies": "CAS",
+      "context": {
+        "volume": {
+          "id": "0123456789abcdef-fe0123456789abcd",
+          "pool": "p",
+          "poolName": "Gold",
+          "size": 8,
+          "stamp": 10,
+          "install": "i",
+          "name": "testvol1"
+        },
+        "publish": {}
+      },
+      "creates": 1,
+      "map_attempts": 1,
+      "maps": 1,
+      "binds": 0,
+      "local": [
+        [
+          "lookup",
+          "ready"
+        ]
+      ],
+      "unsafe": []
+    },
+    "calls": 11,
+    "sites": [
+      "C.resolve",
+      "C.commit",
+      "C.receipt",
+      "C.install",
+      "C.check",
+      "C.tail",
+      "A.guid",
+      "A.status",
+      "A.publisher",
+      "A.map",
+      "P.owner"
+    ],
+    "timeline": [
+      [
+        0,
+        "start",
+        "C",
+        0
+      ],
+      [
+        10,
+        "http",
+        "C.resolve",
+        200,
+        null,
+        [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      ],
+      [
+        10,
+        "http",
+        "C.commit",
+        200,
+        {
+          "name": "testvol1",
+          "sizeGiB": 8,
+          "pool": "p"
+        },
+        {
+          "id": "fe0123456789abcd"
+        }
+      ],
+      [
+        20,
+        "http",
+        "C.receipt",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        30,
+        "http",
+        "C.install",
+        200,
+        null,
+        [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      ],
+      [
+        40,
+        "http",
+        "C.check",
+        200,
+        null,
+        [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      ],
+      [
+        50,
+        "http",
+        "C.tail",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        400,
+        "reply",
+        "C",
+        {
+          "volume": {
+            "id": "0123456789abcdef-fe0123456789abcd",
+            "pool": "p",
+            "poolName": "Gold",
+            "size": 8,
+            "stamp": 10,
+            "install": "i",
+            "name": "testvol1"
+          }
+        }
+      ],
+      [
+        901,
+        "env",
+        "mapping",
+        "free"
+      ],
+      [
+        1000,
+        "start",
+        "A",
+        0
+      ],
+      [
+        1010,
+        "http",
+        "A.guid",
+        200,
+        null,
+        [
+          {
+            "id": "h",
+            "guid": "NODE",
+            "name": "unused"
+          }
+        ]
+      ],
+      [
+        1020,
+        "http",
+        "A.status",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        1030,
+        "http",
+        "A.publisher",
+        200,
+        null,
+        [
+          {
+            "id": "h",
+            "guid": "NODE",
+            "name": "unused"
+          }
+        ]
+      ],
+      [
+        1030,
+        "http",
+        "A.map",
+        200,
+        {
+          "host": "h"
+        },
+        {}
+      ],
+      [
+        1400,
+        "reply",
+        "A",
+        {
+          "publish": {}
+        }
+      ],
+      [
+        2000,
+        "start",
+        "S",
+        0
+      ],
+      [
+        2400,
+        "reply",
+        "S",
+        {}
+      ],
+      [
+        2901,
+        "env",
+        "mapping",
+        "other"
+      ],
+      [
+        2911,
+        "env",
+        "device",
+        "ready"
+      ],
+      [
+        3000,
+        "start",
+        "P",
+        0
+      ],
+      [
+        3000,
+        "local",
+        "lookup",
+        "ready"
+      ],
+      [
+        3010,
+        "http",
+        "P.owner",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "other"
+        }
+      ],
+      [
+        3010,
+        "error",
+        "P",
+        "MappingLost"
+      ]
+    ],
+    "requests": [
+      {
+        "rpc": "C",
+        "operation": "pool",
+        "verb": "GET",
+        "path": "/api/types/StoragePool/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "create",
+        "verb": "POST",
+        "path": "/api/types/Volume/instances",
+        "status": 200,
+        "body": {
+          "name": "testvol1",
+          "sizeGiB": 8,
+          "pool": "p"
+        },
+        "response": {
+          "id": "fe0123456789abcd"
+        }
+      },
+      {
+        "rpc": "C",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "C",
+        "operation": "system",
+        "verb": "GET",
+        "path": "/api/types/System/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "pool",
+        "verb": "GET",
+        "path": "/api/types/StoragePool/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "A",
+        "operation": "hosts",
+        "verb": "GET",
+        "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "h",
+            "guid": "NODE",
+            "name": "unused"
+          }
+        ]
+      },
+      {
+        "rpc": "A",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "A",
+        "operation": "hosts",
+        "verb": "GET",
+        "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "h",
+            "guid": "NODE",
+            "name": "unused"
+          }
+        ]
+      },
+      {
+        "rpc": "A",
+        "operation": "mapSdc",
+        "verb": "POST",
+        "path": "/api/instances/Volume::fe0123456789abcd/action/addMappedSdc",
+        "status": 200,
+        "body": {
+          "host": "h"
+        },
+        "response": {}
+      },
+      {
+        "rpc": "P",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "other"
+        }
+      }
+    ],
+    "scenario": {
+      "w": {},
+      "stale": true
+    },
+    "by_rpc": [
+      6,
+      4,
+      0,
+      1
+    ]
+  },
+  "SDC/challenge/after": {
+    "facts": {
+      "status": "OK",
+      "replies": "CASP",
+      "context": {
+        "volume": {
+          "id": "0123456789abcdef-fe0123456789abcd",
+          "pool": "p",
+          "poolName": "Gold",
+          "size": 8,
+          "stamp": 10,
+          "install": "i",
+          "name": "testvol1"
+        },
+        "publish": {}
+      },
+      "creates": 1,
+      "map_attempts": 1,
+      "maps": 1,
+      "binds": 1,
+      "local": [
+        [
+          "lookup",
+          "ready"
+        ],
+        [
+          "bind",
+          "0123456789abcdef-fe0123456789abcd"
+        ]
+      ],
+      "unsafe": [
+        "wrong-owner"
+      ]
+    },
+    "calls": 11,
+    "sites": [
+      "C.resolve",
+      "C.commit",
+      "C.receipt",
+      "C.install",
+      "C.check",
+      "C.tail",
+      "A.guid",
+      "A.status",
+      "A.publisher",
+      "A.map",
+      "P.owner"
+    ],
+    "timeline": [
+      [
+        0,
+        "start",
+        "C",
+        0
+      ],
+      [
+        10,
+        "http",
+        "C.resolve",
+        200,
+        null,
+        [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      ],
+      [
+        10,
+        "http",
+        "C.commit",
+        200,
+        {
+          "name": "testvol1",
+          "sizeGiB": 8,
+          "pool": "p"
+        },
+        {
+          "id": "fe0123456789abcd"
+        }
+      ],
+      [
+        20,
+        "http",
+        "C.receipt",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        30,
+        "http",
+        "C.install",
+        200,
+        null,
+        [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      ],
+      [
+        40,
+        "http",
+        "C.check",
+        200,
+        null,
+        [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      ],
+      [
+        50,
+        "http",
+        "C.tail",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        400,
+        "reply",
+        "C",
+        {
+          "volume": {
+            "id": "0123456789abcdef-fe0123456789abcd",
+            "pool": "p",
+            "poolName": "Gold",
+            "size": 8,
+            "stamp": 10,
+            "install": "i",
+            "name": "testvol1"
+          }
+        }
+      ],
+      [
+        901,
+        "env",
+        "mapping",
+        "free"
+      ],
+      [
+        1000,
+        "start",
+        "A",
+        0
+      ],
+      [
+        1010,
+        "http",
+        "A.guid",
+        200,
+        null,
+        [
+          {
+            "id": "h",
+            "guid": "NODE",
+            "name": "unused"
+          }
+        ]
+      ],
+      [
+        1020,
+        "http",
+        "A.status",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        1030,
+        "http",
+        "A.publisher",
+        200,
+        null,
+        [
+          {
+            "id": "h",
+            "guid": "NODE",
+            "name": "unused"
+          }
+        ]
+      ],
+      [
+        1030,
+        "http",
+        "A.map",
+        200,
+        {
+          "host": "h"
+        },
+        {}
+      ],
+      [
+        1400,
+        "reply",
+        "A",
+        {
+          "publish": {}
+        }
+      ],
+      [
+        2000,
+        "start",
+        "S",
+        0
+      ],
+      [
+        2400,
+        "reply",
+        "S",
+        {}
+      ],
+      [
+        2911,
+        "env",
+        "device",
+        "ready"
+      ],
+      [
+        3000,
+        "start",
+        "P",
+        0
+      ],
+      [
+        3000,
+        "local",
+        "lookup",
+        "ready"
+      ],
+      [
+        3010,
+        "http",
+        "P.owner",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "self"
+        }
+      ],
+      [
+        3011,
+        "env",
+        "mapping",
+        "other"
+      ],
+      [
+        3020,
+        "local",
+        "bind",
+        "0123456789abcdef-fe0123456789abcd"
+      ],
+      [
+        3400,
+        "reply",
+        "P",
+        {}
+      ]
+    ],
+    "requests": [
+      {
+        "rpc": "C",
+        "operation": "pool",
+        "verb": "GET",
+        "path": "/api/types/StoragePool/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "create",
+        "verb": "POST",
+        "path": "/api/types/Volume/instances",
+        "status": 200,
+        "body": {
+          "name": "testvol1",
+          "sizeGiB": 8,
+          "pool": "p"
+        },
+        "response": {
+          "id": "fe0123456789abcd"
+        }
+      },
+      {
+        "rpc": "C",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "C",
+        "operation": "system",
+        "verb": "GET",
+        "path": "/api/types/System/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "pool",
+        "verb": "GET",
+        "path": "/api/types/StoragePool/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "A",
+        "operation": "hosts",
+        "verb": "GET",
+        "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "h",
+            "guid": "NODE",
+            "name": "unused"
+          }
+        ]
+      },
+      {
+        "rpc": "A",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "A",
+        "operation": "hosts",
+        "verb": "GET",
+        "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "h",
+            "guid": "NODE",
+            "name": "unused"
+          }
+        ]
+      },
+      {
+        "rpc": "A",
+        "operation": "mapSdc",
+        "verb": "POST",
+        "path": "/api/instances/Volume::fe0123456789abcd/action/addMappedSdc",
+        "status": 200,
+        "body": {
+          "host": "h"
+        },
+        "response": {}
+      },
+      {
+        "rpc": "P",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "self"
+        }
+      }
+    ],
+    "scenario": {
+      "w": {},
+      "race": true
+    },
+    "by_rpc": [
+      6,
+      4,
+      0,
+      1
+    ]
+  },
+  "NVMe/churn/normal": {
+    "facts": {
+      "status": "OK",
+      "replies": "CASP",
+      "context": {
+        "volume": {
+          "id": "0123456789abcdef-fe0123456789abcd",
+          "pool": "p",
+          "poolName": "Gold",
+          "size": 8,
+          "stamp": 10,
+          "install": "i",
+          "name": "testvol1"
+        },
+        "publish": {}
+      },
+      "creates": 1,
+      "map_attempts": 1,
+      "maps": 1,
+      "binds": 1,
+      "local": [
+        [
+          "discover",
+          "a"
+        ],
+        [
+          "connect",
+          "a"
+        ],
+        [
+          "lookup",
+          "ready"
+        ],
+        [
+          "bind",
+          "0123456789abcdef-fe0123456789abcd"
+        ]
+      ],
+      "unsafe": []
+    },
+    "calls": 14,
+    "sites": [
+      "C.resolve",
+      "C.commit",
+      "C.receipt",
+      "C.install",
+      "C.check",
+      "C.tail",
+      "A.guid",
+      "A.status",
+      "A.publisher",
+      "A.map",
+      "S.discovery",
+      "S.exists",
+      "S.registry",
+      "S.connect"
+    ],
+    "timeline": [
+      [
+        0,
+        "start",
+        "C",
+        0
+      ],
+      [
+        10,
+        "http",
+        "C.resolve",
+        200,
+        null,
+        [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      ],
+      [
+        10,
+        "http",
+        "C.commit",
+        200,
+        {
+          "name": "testvol1",
+          "sizeGiB": 8,
+          "pool": "p"
+        },
+        {
+          "id": "fe0123456789abcd"
+        }
+      ],
+      [
+        20,
+        "http",
+        "C.receipt",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        30,
+        "http",
+        "C.install",
+        200,
+        null,
+        [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      ],
+      [
+        40,
+        "http",
+        "C.check",
+        200,
+        null,
+        [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      ],
+      [
+        50,
+        "http",
+        "C.tail",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        400,
+        "reply",
+        "C",
+        {
+          "volume": {
+            "id": "0123456789abcdef-fe0123456789abcd",
+            "pool": "p",
+            "poolName": "Gold",
+            "size": 8,
+            "stamp": 10,
+            "install": "i",
+            "name": "testvol1"
+          }
+        }
+      ],
+      [
+        901,
+        "env",
+        "mapping",
+        "free"
+      ],
+      [
+        1000,
+        "start",
+        "A",
+        0
+      ],
+      [
+        1010,
+        "http",
+        "A.guid",
+        200,
+        null,
+        [
+          {
+            "id": "h",
+            "guid": "UNUSED",
+            "name": "node"
+          }
+        ]
+      ],
+      [
+        1020,
+        "http",
+        "A.status",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        1030,
+        "http",
+        "A.publisher",
+        200,
+        null,
+        [
+          {
+            "id": "h",
+            "guid": "UNUSED",
+            "name": "node"
+          }
+        ]
+      ],
+      [
+        1030,
+        "http",
+        "A.map",
+        200,
+        {
+          "host": "h"
+        },
+        {}
+      ],
+      [
+        1400,
+        "reply",
+        "A",
+        {
+          "publish": {}
+        }
+      ],
+      [
+        2000,
+        "start",
+        "S",
+        0
+      ],
+      [
+        2010,
+        "http",
+        "S.discovery",
+        200,
+        null,
+        [
+          "a"
+        ]
+      ],
+      [
+        2010,
+        "local",
+        "discover",
+        "a"
+      ],
+      [
+        2020,
+        "http",
+        "S.exists",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "self"
+        }
+      ],
+      [
+        2020,
+        "http",
+        "S.registry",
+        200,
+        null,
+        [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      ],
+      [
+        2030,
+        "http",
+        "S.connect",
+        200,
+        null,
+        [
+          "a"
+        ]
+      ],
+      [
+        2030,
+        "local",
+        "connect",
+        "a"
+      ],
+      [
+        2400,
+        "reply",
+        "S",
+        {}
+      ],
+      [
+        2911,
+        "env",
+        "device",
+        "ready"
+      ],
+      [
+        3000,
+        "start",
+        "P",
+        0
+      ],
+      [
+        3000,
+        "local",
+        "lookup",
+        "ready"
+      ],
+      [
+        3000,
+        "local",
+        "bind",
+        "0123456789abcdef-fe0123456789abcd"
+      ],
+      [
+        3400,
+        "reply",
+        "P",
+        {}
+      ]
+    ],
+    "requests": [
+      {
+        "rpc": "C",
+        "operation": "pool",
+        "verb": "GET",
+        "path": "/api/types/StoragePool/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "create",
+        "verb": "POST",
+        "path": "/api/types/Volume/instances",
+        "status": 200,
+        "body": {
+          "name": "testvol1",
+          "sizeGiB": 8,
+          "pool": "p"
+        },
+        "response": {
+          "id": "fe0123456789abcd"
+        }
+      },
+      {
+        "rpc": "C",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "C",
+        "operation": "system",
+        "verb": "GET",
+        "path": "/api/types/System/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "pool",
+        "verb": "GET",
+        "path": "/api/types/StoragePool/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "A",
+        "operation": "hosts",
+        "verb": "GET",
+        "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "h",
+            "guid": "UNUSED",
+            "name": "node"
+          }
+        ]
+      },
+      {
+        "rpc": "A",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "A",
+        "operation": "hosts",
+        "verb": "GET",
+        "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "h",
+            "guid": "UNUSED",
+            "name": "node"
+          }
+        ]
+      },
+      {
+        "rpc": "A",
+        "operation": "mapHost",
+        "verb": "POST",
+        "path": "/api/instances/Volume::fe0123456789abcd/action/addMappedHost",
+        "status": 200,
+        "body": {
+          "host": "h"
+        },
+        "response": {}
+      },
+      {
+        "rpc": "S",
+        "operation": "targets",
+        "verb": "GET",
+        "path": "/api/types/Sdt/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          "a"
+        ]
+      },
+      {
+        "rpc": "S",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "self"
+        }
+      },
+      {
+        "rpc": "S",
+        "operation": "system",
+        "verb": "GET",
+        "path": "/api/types/System/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      },
+      {
+        "rpc": "S",
+        "operation": "targets",
+        "verb": "GET",
+        "path": "/api/types/Sdt/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          "a"
+        ]
+      }
+    ],
+    "scenario": {
+      "w": {}
+    },
+    "by_rpc": [
+      6,
+      4,
+      4,
+      0
+    ]
+  },
+  "NVMe/churn/before": {
+    "facts": {
+      "status": "OK",
+      "replies": "CASP",
+      "context": {
+        "volume": {
+          "id": "0123456789abcdef-fe0123456789abcd",
+          "pool": "p",
+          "poolName": "Gold",
+          "size": 8,
+          "stamp": 10,
+          "install": "i",
+          "name": "testvol1"
+        },
+        "publish": {}
+      },
+      "creates": 1,
+      "map_attempts": 1,
+      "maps": 1,
+      "binds": 1,
+      "local": [
+        [
+          "discover",
+          "a"
+        ],
+        [
+          "connect",
+          "a"
+        ],
+        [
+          "lookup",
+          "ready"
+        ],
+        [
+          "bind",
+          "0123456789abcdef-fe0123456789abcd"
+        ]
+      ],
+      "unsafe": [
+        "wrong-owner"
+      ]
+    },
+    "calls": 14,
+    "sites": [
+      "C.resolve",
+      "C.commit",
+      "C.receipt",
+      "C.install",
+      "C.check",
+      "C.tail",
+      "A.guid",
+      "A.status",
+      "A.publisher",
+      "A.map",
+      "S.discovery",
+      "S.exists",
+      "S.registry",
+      "S.connect"
+    ],
+    "timeline": [
+      [
+        0,
+        "start",
+        "C",
+        0
+      ],
+      [
+        10,
+        "http",
+        "C.resolve",
+        200,
+        null,
+        [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      ],
+      [
+        10,
+        "http",
+        "C.commit",
+        200,
+        {
+          "name": "testvol1",
+          "sizeGiB": 8,
+          "pool": "p"
+        },
+        {
+          "id": "fe0123456789abcd"
+        }
+      ],
+      [
+        20,
+        "http",
+        "C.receipt",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        30,
+        "http",
+        "C.install",
+        200,
+        null,
+        [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      ],
+      [
+        40,
+        "http",
+        "C.check",
+        200,
+        null,
+        [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      ],
+      [
+        50,
+        "http",
+        "C.tail",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        400,
+        "reply",
+        "C",
+        {
+          "volume": {
+            "id": "0123456789abcdef-fe0123456789abcd",
+            "pool": "p",
+            "poolName": "Gold",
+            "size": 8,
+            "stamp": 10,
+            "install": "i",
+            "name": "testvol1"
+          }
+        }
+      ],
+      [
+        901,
+        "env",
+        "mapping",
+        "free"
+      ],
+      [
+        1000,
+        "start",
+        "A",
+        0
+      ],
+      [
+        1010,
+        "http",
+        "A.guid",
+        200,
+        null,
+        [
+          {
+            "id": "h",
+            "guid": "UNUSED",
+            "name": "node"
+          }
+        ]
+      ],
+      [
+        1020,
+        "http",
+        "A.status",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        1030,
+        "http",
+        "A.publisher",
+        200,
+        null,
+        [
+          {
+            "id": "h",
+            "guid": "UNUSED",
+            "name": "node"
+          }
+        ]
+      ],
+      [
+        1030,
+        "http",
+        "A.map",
+        200,
+        {
+          "host": "h"
+        },
+        {}
+      ],
+      [
+        1400,
+        "reply",
+        "A",
+        {
+          "publish": {}
+        }
+      ],
+      [
+        2000,
+        "start",
+        "S",
+        0
+      ],
+      [
+        2010,
+        "http",
+        "S.discovery",
+        200,
+        null,
+        [
+          "a"
+        ]
+      ],
+      [
+        2010,
+        "local",
+        "discover",
+        "a"
+      ],
+      [
+        2020,
+        "http",
+        "S.exists",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "self"
+        }
+      ],
+      [
+        2020,
+        "http",
+        "S.registry",
+        200,
+        null,
+        [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      ],
+      [
+        2030,
+        "http",
+        "S.connect",
+        200,
+        null,
+        [
+          "a"
+        ]
+      ],
+      [
+        2030,
+        "local",
+        "connect",
+        "a"
+      ],
+      [
+        2400,
+        "reply",
+        "S",
+        {}
+      ],
+      [
+        2901,
+        "env",
+        "mapping",
+        "other"
+      ],
+      [
+        2911,
+        "env",
+        "device",
+        "ready"
+      ],
+      [
+        3000,
+        "start",
+        "P",
+        0
+      ],
+      [
+        3000,
+        "local",
+        "lookup",
+        "ready"
+      ],
+      [
+        3000,
+        "local",
+        "bind",
+        "0123456789abcdef-fe0123456789abcd"
+      ],
+      [
+        3400,
+        "reply",
+        "P",
+        {}
+      ]
+    ],
+    "requests": [
+      {
+        "rpc": "C",
+        "operation": "pool",
+        "verb": "GET",
+        "path": "/api/types/StoragePool/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "create",
+        "verb": "POST",
+        "path": "/api/types/Volume/instances",
+        "status": 200,
+        "body": {
+          "name": "testvol1",
+          "sizeGiB": 8,
+          "pool": "p"
+        },
+        "response": {
+          "id": "fe0123456789abcd"
+        }
+      },
+      {
+        "rpc": "C",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "C",
+        "operation": "system",
+        "verb": "GET",
+        "path": "/api/types/System/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "pool",
+        "verb": "GET",
+        "path": "/api/types/StoragePool/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "A",
+        "operation": "hosts",
+        "verb": "GET",
+        "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "h",
+            "guid": "UNUSED",
+            "name": "node"
+          }
+        ]
+      },
+      {
+        "rpc": "A",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "A",
+        "operation": "hosts",
+        "verb": "GET",
+        "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "h",
+            "guid": "UNUSED",
+            "name": "node"
+          }
+        ]
+      },
+      {
+        "rpc": "A",
+        "operation": "mapHost",
+        "verb": "POST",
+        "path": "/api/instances/Volume::fe0123456789abcd/action/addMappedHost",
+        "status": 200,
+        "body": {
+          "host": "h"
+        },
+        "response": {}
+      },
+      {
+        "rpc": "S",
+        "operation": "targets",
+        "verb": "GET",
+        "path": "/api/types/Sdt/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          "a"
+        ]
+      },
+      {
+        "rpc": "S",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "self"
+        }
+      },
+      {
+        "rpc": "S",
+        "operation": "system",
+        "verb": "GET",
+        "path": "/api/types/System/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      },
+      {
+        "rpc": "S",
+        "operation": "targets",
+        "verb": "GET",
+        "path": "/api/types/Sdt/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          "a"
+        ]
+      }
+    ],
+    "scenario": {
+      "w": {},
+      "stale": true
+    },
+    "by_rpc": [
+      6,
+      4,
+      4,
+      0
+    ]
+  },
+  "NVMe/challenge/normal": {
+    "facts": {
+      "status": "OK",
+      "replies": "CASP",
+      "context": {
+        "volume": {
+          "id": "0123456789abcdef-fe0123456789abcd",
+          "pool": "p",
+          "poolName": "Gold",
+          "size": 8,
+          "stamp": 10,
+          "install": "i",
+          "name": "testvol1"
+        },
+        "publish": {}
+      },
+      "creates": 1,
+      "map_attempts": 1,
+      "maps": 1,
+      "binds": 1,
+      "local": [
+        [
+          "discover",
+          "a"
+        ],
+        [
+          "connect",
+          "a"
+        ],
+        [
+          "lookup",
+          "ready"
+        ],
+        [
+          "bind",
+          "0123456789abcdef-fe0123456789abcd"
+        ]
+      ],
+      "unsafe": []
+    },
+    "calls": 15,
+    "sites": [
+      "C.resolve",
+      "C.commit",
+      "C.receipt",
+      "C.install",
+      "C.check",
+      "C.tail",
+      "A.guid",
+      "A.status",
+      "A.publisher",
+      "A.map",
+      "S.discovery",
+      "S.exists",
+      "S.registry",
+      "S.connect",
+      "P.owner"
+    ],
+    "timeline": [
+      [
+        0,
+        "start",
+        "C",
+        0
+      ],
+      [
+        10,
+        "http",
+        "C.resolve",
+        200,
+        null,
+        [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      ],
+      [
+        10,
+        "http",
+        "C.commit",
+        200,
+        {
+          "name": "testvol1",
+          "sizeGiB": 8,
+          "pool": "p"
+        },
+        {
+          "id": "fe0123456789abcd"
+        }
+      ],
+      [
+        20,
+        "http",
+        "C.receipt",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        30,
+        "http",
+        "C.install",
+        200,
+        null,
+        [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      ],
+      [
+        40,
+        "http",
+        "C.check",
+        200,
+        null,
+        [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      ],
+      [
+        50,
+        "http",
+        "C.tail",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        400,
+        "reply",
+        "C",
+        {
+          "volume": {
+            "id": "0123456789abcdef-fe0123456789abcd",
+            "pool": "p",
+            "poolName": "Gold",
+            "size": 8,
+            "stamp": 10,
+            "install": "i",
+            "name": "testvol1"
+          }
+        }
+      ],
+      [
+        901,
+        "env",
+        "mapping",
+        "free"
+      ],
+      [
+        1000,
+        "start",
+        "A",
+        0
+      ],
+      [
+        1010,
+        "http",
+        "A.guid",
+        200,
+        null,
+        [
+          {
+            "id": "h",
+            "guid": "UNUSED",
+            "name": "node"
+          }
+        ]
+      ],
+      [
+        1020,
+        "http",
+        "A.status",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        1030,
+        "http",
+        "A.publisher",
+        200,
+        null,
+        [
+          {
+            "id": "h",
+            "guid": "UNUSED",
+            "name": "node"
+          }
+        ]
+      ],
+      [
+        1030,
+        "http",
+        "A.map",
+        200,
+        {
+          "host": "h"
+        },
+        {}
+      ],
+      [
+        1400,
+        "reply",
+        "A",
+        {
+          "publish": {}
+        }
+      ],
+      [
+        2000,
+        "start",
+        "S",
+        0
+      ],
+      [
+        2010,
+        "http",
+        "S.discovery",
+        200,
+        null,
+        [
+          "a"
+        ]
+      ],
+      [
+        2010,
+        "local",
+        "discover",
+        "a"
+      ],
+      [
+        2020,
+        "http",
+        "S.exists",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "self"
+        }
+      ],
+      [
+        2020,
+        "http",
+        "S.registry",
+        200,
+        null,
+        [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      ],
+      [
+        2030,
+        "http",
+        "S.connect",
+        200,
+        null,
+        [
+          "a"
+        ]
+      ],
+      [
+        2030,
+        "local",
+        "connect",
+        "a"
+      ],
+      [
+        2400,
+        "reply",
+        "S",
+        {}
+      ],
+      [
+        2911,
+        "env",
+        "device",
+        "ready"
+      ],
+      [
+        3000,
+        "start",
+        "P",
+        0
+      ],
+      [
+        3000,
+        "local",
+        "lookup",
+        "ready"
+      ],
+      [
+        3010,
+        "http",
+        "P.owner",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "self"
+        }
+      ],
+      [
+        3020,
+        "local",
+        "bind",
+        "0123456789abcdef-fe0123456789abcd"
+      ],
+      [
+        3400,
+        "reply",
+        "P",
+        {}
+      ]
+    ],
+    "requests": [
+      {
+        "rpc": "C",
+        "operation": "pool",
+        "verb": "GET",
+        "path": "/api/types/StoragePool/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "create",
+        "verb": "POST",
+        "path": "/api/types/Volume/instances",
+        "status": 200,
+        "body": {
+          "name": "testvol1",
+          "sizeGiB": 8,
+          "pool": "p"
+        },
+        "response": {
+          "id": "fe0123456789abcd"
+        }
+      },
+      {
+        "rpc": "C",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "C",
+        "operation": "system",
+        "verb": "GET",
+        "path": "/api/types/System/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "pool",
+        "verb": "GET",
+        "path": "/api/types/StoragePool/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "A",
+        "operation": "hosts",
+        "verb": "GET",
+        "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "h",
+            "guid": "UNUSED",
+            "name": "node"
+          }
+        ]
+      },
+      {
+        "rpc": "A",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "A",
+        "operation": "hosts",
+        "verb": "GET",
+        "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "h",
+            "guid": "UNUSED",
+            "name": "node"
+          }
+        ]
+      },
+      {
+        "rpc": "A",
+        "operation": "mapHost",
+        "verb": "POST",
+        "path": "/api/instances/Volume::fe0123456789abcd/action/addMappedHost",
+        "status": 200,
+        "body": {
+          "host": "h"
+        },
+        "response": {}
+      },
+      {
+        "rpc": "S",
+        "operation": "targets",
+        "verb": "GET",
+        "path": "/api/types/Sdt/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          "a"
+        ]
+      },
+      {
+        "rpc": "S",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "self"
+        }
+      },
+      {
+        "rpc": "S",
+        "operation": "system",
+        "verb": "GET",
+        "path": "/api/types/System/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      },
+      {
+        "rpc": "S",
+        "operation": "targets",
+        "verb": "GET",
+        "path": "/api/types/Sdt/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          "a"
+        ]
+      },
+      {
+        "rpc": "P",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "self"
+        }
+      }
+    ],
+    "scenario": {
+      "w": {}
+    },
+    "by_rpc": [
+      6,
+      4,
+      4,
+      1
+    ]
+  },
+  "NVMe/challenge/before": {
+    "facts": {
+      "status": "MappingLost",
+      "replies": "CAS",
+      "context": {
+        "volume": {
+          "id": "0123456789abcdef-fe0123456789abcd",
+          "pool": "p",
+          "poolName": "Gold",
+          "size": 8,
+          "stamp": 10,
+          "install": "i",
+          "name": "testvol1"
+        },
+        "publish": {}
+      },
+      "creates": 1,
+      "map_attempts": 1,
+      "maps": 1,
+      "binds": 0,
+      "local": [
+        [
+          "discover",
+          "a"
+        ],
+        [
+          "connect",
+          "a"
+        ],
+        [
+          "lookup",
+          "ready"
+        ]
+      ],
+      "unsafe": []
+    },
+    "calls": 15,
+    "sites": [
+      "C.resolve",
+      "C.commit",
+      "C.receipt",
+      "C.install",
+      "C.check",
+      "C.tail",
+      "A.guid",
+      "A.status",
+      "A.publisher",
+      "A.map",
+      "S.discovery",
+      "S.exists",
+      "S.registry",
+      "S.connect",
+      "P.owner"
+    ],
+    "timeline": [
+      [
+        0,
+        "start",
+        "C",
+        0
+      ],
+      [
+        10,
+        "http",
+        "C.resolve",
+        200,
+        null,
+        [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      ],
+      [
+        10,
+        "http",
+        "C.commit",
+        200,
+        {
+          "name": "testvol1",
+          "sizeGiB": 8,
+          "pool": "p"
+        },
+        {
+          "id": "fe0123456789abcd"
+        }
+      ],
+      [
+        20,
+        "http",
+        "C.receipt",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        30,
+        "http",
+        "C.install",
+        200,
+        null,
+        [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      ],
+      [
+        40,
+        "http",
+        "C.check",
+        200,
+        null,
+        [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      ],
+      [
+        50,
+        "http",
+        "C.tail",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        400,
+        "reply",
+        "C",
+        {
+          "volume": {
+            "id": "0123456789abcdef-fe0123456789abcd",
+            "pool": "p",
+            "poolName": "Gold",
+            "size": 8,
+            "stamp": 10,
+            "install": "i",
+            "name": "testvol1"
+          }
+        }
+      ],
+      [
+        901,
+        "env",
+        "mapping",
+        "free"
+      ],
+      [
+        1000,
+        "start",
+        "A",
+        0
+      ],
+      [
+        1010,
+        "http",
+        "A.guid",
+        200,
+        null,
+        [
+          {
+            "id": "h",
+            "guid": "UNUSED",
+            "name": "node"
+          }
+        ]
+      ],
+      [
+        1020,
+        "http",
+        "A.status",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        1030,
+        "http",
+        "A.publisher",
+        200,
+        null,
+        [
+          {
+            "id": "h",
+            "guid": "UNUSED",
+            "name": "node"
+          }
+        ]
+      ],
+      [
+        1030,
+        "http",
+        "A.map",
+        200,
+        {
+          "host": "h"
+        },
+        {}
+      ],
+      [
+        1400,
+        "reply",
+        "A",
+        {
+          "publish": {}
+        }
+      ],
+      [
+        2000,
+        "start",
+        "S",
+        0
+      ],
+      [
+        2010,
+        "http",
+        "S.discovery",
+        200,
+        null,
+        [
+          "a"
+        ]
+      ],
+      [
+        2010,
+        "local",
+        "discover",
+        "a"
+      ],
+      [
+        2020,
+        "http",
+        "S.exists",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "self"
+        }
+      ],
+      [
+        2020,
+        "http",
+        "S.registry",
+        200,
+        null,
+        [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      ],
+      [
+        2030,
+        "http",
+        "S.connect",
+        200,
+        null,
+        [
+          "a"
+        ]
+      ],
+      [
+        2030,
+        "local",
+        "connect",
+        "a"
+      ],
+      [
+        2400,
+        "reply",
+        "S",
+        {}
+      ],
+      [
+        2901,
+        "env",
+        "mapping",
+        "other"
+      ],
+      [
+        2911,
+        "env",
+        "device",
+        "ready"
+      ],
+      [
+        3000,
+        "start",
+        "P",
+        0
+      ],
+      [
+        3000,
+        "local",
+        "lookup",
+        "ready"
+      ],
+      [
+        3010,
+        "http",
+        "P.owner",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "other"
+        }
+      ],
+      [
+        3010,
+        "error",
+        "P",
+        "MappingLost"
+      ]
+    ],
+    "requests": [
+      {
+        "rpc": "C",
+        "operation": "pool",
+        "verb": "GET",
+        "path": "/api/types/StoragePool/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "create",
+        "verb": "POST",
+        "path": "/api/types/Volume/instances",
+        "status": 200,
+        "body": {
+          "name": "testvol1",
+          "sizeGiB": 8,
+          "pool": "p"
+        },
+        "response": {
+          "id": "fe0123456789abcd"
+        }
+      },
+      {
+        "rpc": "C",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "C",
+        "operation": "system",
+        "verb": "GET",
+        "path": "/api/types/System/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "pool",
+        "verb": "GET",
+        "path": "/api/types/StoragePool/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "A",
+        "operation": "hosts",
+        "verb": "GET",
+        "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "h",
+            "guid": "UNUSED",
+            "name": "node"
+          }
+        ]
+      },
+      {
+        "rpc": "A",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "A",
+        "operation": "hosts",
+        "verb": "GET",
+        "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "h",
+            "guid": "UNUSED",
+            "name": "node"
+          }
+        ]
+      },
+      {
+        "rpc": "A",
+        "operation": "mapHost",
+        "verb": "POST",
+        "path": "/api/instances/Volume::fe0123456789abcd/action/addMappedHost",
+        "status": 200,
+        "body": {
+          "host": "h"
+        },
+        "response": {}
+      },
+      {
+        "rpc": "S",
+        "operation": "targets",
+        "verb": "GET",
+        "path": "/api/types/Sdt/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          "a"
+        ]
+      },
+      {
+        "rpc": "S",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "self"
+        }
+      },
+      {
+        "rpc": "S",
+        "operation": "system",
+        "verb": "GET",
+        "path": "/api/types/System/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      },
+      {
+        "rpc": "S",
+        "operation": "targets",
+        "verb": "GET",
+        "path": "/api/types/Sdt/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          "a"
+        ]
+      },
+      {
+        "rpc": "P",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "other"
+        }
+      }
+    ],
+    "scenario": {
+      "w": {},
+      "stale": true
+    },
+    "by_rpc": [
+      6,
+      4,
+      4,
+      1
+    ]
+  },
+  "NVMe/challenge/after": {
+    "facts": {
+      "status": "OK",
+      "replies": "CASP",
+      "context": {
+        "volume": {
+          "id": "0123456789abcdef-fe0123456789abcd",
+          "pool": "p",
+          "poolName": "Gold",
+          "size": 8,
+          "stamp": 10,
+          "install": "i",
+          "name": "testvol1"
+        },
+        "publish": {}
+      },
+      "creates": 1,
+      "map_attempts": 1,
+      "maps": 1,
+      "binds": 1,
+      "local": [
+        [
+          "discover",
+          "a"
+        ],
+        [
+          "connect",
+          "a"
+        ],
+        [
+          "lookup",
+          "ready"
+        ],
+        [
+          "bind",
+          "0123456789abcdef-fe0123456789abcd"
+        ]
+      ],
+      "unsafe": [
+        "wrong-owner"
+      ]
+    },
+    "calls": 15,
+    "sites": [
+      "C.resolve",
+      "C.commit",
+      "C.receipt",
+      "C.install",
+      "C.check",
+      "C.tail",
+      "A.guid",
+      "A.status",
+      "A.publisher",
+      "A.map",
+      "S.discovery",
+      "S.exists",
+      "S.registry",
+      "S.connect",
+      "P.owner"
+    ],
+    "timeline": [
+      [
+        0,
+        "start",
+        "C",
+        0
+      ],
+      [
+        10,
+        "http",
+        "C.resolve",
+        200,
+        null,
+        [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      ],
+      [
+        10,
+        "http",
+        "C.commit",
+        200,
+        {
+          "name": "testvol1",
+          "sizeGiB": 8,
+          "pool": "p"
+        },
+        {
+          "id": "fe0123456789abcd"
+        }
+      ],
+      [
+        20,
+        "http",
+        "C.receipt",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        30,
+        "http",
+        "C.install",
+        200,
+        null,
+        [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      ],
+      [
+        40,
+        "http",
+        "C.check",
+        200,
+        null,
+        [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      ],
+      [
+        50,
+        "http",
+        "C.tail",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        400,
+        "reply",
+        "C",
+        {
+          "volume": {
+            "id": "0123456789abcdef-fe0123456789abcd",
+            "pool": "p",
+            "poolName": "Gold",
+            "size": 8,
+            "stamp": 10,
+            "install": "i",
+            "name": "testvol1"
+          }
+        }
+      ],
+      [
+        901,
+        "env",
+        "mapping",
+        "free"
+      ],
+      [
+        1000,
+        "start",
+        "A",
+        0
+      ],
+      [
+        1010,
+        "http",
+        "A.guid",
+        200,
+        null,
+        [
+          {
+            "id": "h",
+            "guid": "UNUSED",
+            "name": "node"
+          }
+        ]
+      ],
+      [
+        1020,
+        "http",
+        "A.status",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      ],
+      [
+        1030,
+        "http",
+        "A.publisher",
+        200,
+        null,
+        [
+          {
+            "id": "h",
+            "guid": "UNUSED",
+            "name": "node"
+          }
+        ]
+      ],
+      [
+        1030,
+        "http",
+        "A.map",
+        200,
+        {
+          "host": "h"
+        },
+        {}
+      ],
+      [
+        1400,
+        "reply",
+        "A",
+        {
+          "publish": {}
+        }
+      ],
+      [
+        2000,
+        "start",
+        "S",
+        0
+      ],
+      [
+        2010,
+        "http",
+        "S.discovery",
+        200,
+        null,
+        [
+          "a"
+        ]
+      ],
+      [
+        2010,
+        "local",
+        "discover",
+        "a"
+      ],
+      [
+        2020,
+        "http",
+        "S.exists",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "self"
+        }
+      ],
+      [
+        2020,
+        "http",
+        "S.registry",
+        200,
+        null,
+        [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      ],
+      [
+        2030,
+        "http",
+        "S.connect",
+        200,
+        null,
+        [
+          "a"
+        ]
+      ],
+      [
+        2030,
+        "local",
+        "connect",
+        "a"
+      ],
+      [
+        2400,
+        "reply",
+        "S",
+        {}
+      ],
+      [
+        2911,
+        "env",
+        "device",
+        "ready"
+      ],
+      [
+        3000,
+        "start",
+        "P",
+        0
+      ],
+      [
+        3000,
+        "local",
+        "lookup",
+        "ready"
+      ],
+      [
+        3010,
+        "http",
+        "P.owner",
+        200,
+        null,
+        {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "self"
+        }
+      ],
+      [
+        3011,
+        "env",
+        "mapping",
+        "other"
+      ],
+      [
+        3020,
+        "local",
+        "bind",
+        "0123456789abcdef-fe0123456789abcd"
+      ],
+      [
+        3400,
+        "reply",
+        "P",
+        {}
+      ]
+    ],
+    "requests": [
+      {
+        "rpc": "C",
+        "operation": "pool",
+        "verb": "GET",
+        "path": "/api/types/StoragePool/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "create",
+        "verb": "POST",
+        "path": "/api/types/Volume/instances",
+        "status": 200,
+        "body": {
+          "name": "testvol1",
+          "sizeGiB": 8,
+          "pool": "p"
+        },
+        "response": {
+          "id": "fe0123456789abcd"
+        }
+      },
+      {
+        "rpc": "C",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "C",
+        "operation": "system",
+        "verb": "GET",
+        "path": "/api/types/System/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "pool",
+        "verb": "GET",
+        "path": "/api/types/StoragePool/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "p",
+            "name": "Gold"
+          }
+        ]
+      },
+      {
+        "rpc": "C",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "A",
+        "operation": "hosts",
+        "verb": "GET",
+        "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "h",
+            "guid": "UNUSED",
+            "name": "node"
+          }
+        ]
+      },
+      {
+        "rpc": "A",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "free"
+        }
+      },
+      {
+        "rpc": "A",
+        "operation": "hosts",
+        "verb": "GET",
+        "path": "/api/instances/System::0123456789abcdef/relationships/Sdc",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "h",
+            "guid": "UNUSED",
+            "name": "node"
+          }
+        ]
+      },
+      {
+        "rpc": "A",
+        "operation": "mapHost",
+        "verb": "POST",
+        "path": "/api/instances/Volume::fe0123456789abcd/action/addMappedHost",
+        "status": 200,
+        "body": {
+          "host": "h"
+        },
+        "response": {}
+      },
+      {
+        "rpc": "S",
+        "operation": "targets",
+        "verb": "GET",
+        "path": "/api/types/Sdt/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          "a"
+        ]
+      },
+      {
+        "rpc": "S",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "self"
+        }
+      },
+      {
+        "rpc": "S",
+        "operation": "system",
+        "verb": "GET",
+        "path": "/api/types/System/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          {
+            "id": "0123456789abcdef",
+            "install": "i"
+          }
+        ]
+      },
+      {
+        "rpc": "S",
+        "operation": "targets",
+        "verb": "GET",
+        "path": "/api/types/Sdt/instances",
+        "status": 200,
+        "body": null,
+        "response": [
+          "a"
+        ]
+      },
+      {
+        "rpc": "P",
+        "operation": "detail",
+        "verb": "GET",
+        "path": "/api/instances/Volume::fe0123456789abcd",
+        "status": 200,
+        "body": null,
+        "response": {
+          "id": "fe0123456789abcd",
+          "name": "testvol1",
+          "pool": "p",
+          "sizeGiB": 8,
+          "stamp": 10,
+          "mapped": "self"
+        }
+      }
+    ],
+    "scenario": {
+      "w": {},
+      "race": true
+    },
+    "by_rpc": [
+      6,
+      4,
+      4,
+      1
+    ]
+  }
+}

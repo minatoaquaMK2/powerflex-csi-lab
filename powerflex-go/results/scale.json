@@ -1,0 +1,77 @@
+{
+  "1024": {
+    "interval": [
+      31.18079478207376,
+      36.45182542539517
+    ],
+    "original": {
+      "alloc_per_publish": 58637759.0,
+      "calls": 5,
+      "list_bytes": 1123470,
+      "median_ms": 39.780771,
+      "p95_ms": 51.958666,
+      "samples": 120,
+      "total_bytes": 3371367
+    },
+    "paired_reduction_pct": 34.55106103456092,
+    "pool_fault": {
+      "alloc_per_publish": 39387252.5,
+      "calls": 4,
+      "list_bytes": 1123470,
+      "median_ms": 26.296479,
+      "p95_ms": 37.073125,
+      "samples": 120,
+      "total_bytes": 2247897
+    }
+  },
+  "11": {
+    "interval": [
+      10.919208506493716,
+      31.136187778439588
+    ],
+    "original": {
+      "alloc_per_publish": 1424078.5,
+      "calls": 5,
+      "list_bytes": 13223,
+      "median_ms": 1.547333,
+      "p95_ms": 2.904917,
+      "samples": 120,
+      "total_bytes": 40626
+    },
+    "paired_reduction_pct": 24.849805945410715,
+    "pool_fault": {
+      "alloc_per_publish": 1209091.5,
+      "calls": 4,
+      "list_bytes": 13223,
+      "median_ms": 1.250479,
+      "p95_ms": 2.18225,
+      "samples": 120,
+      "total_bytes": 27403
+    }
+  },
+  "128": {
+    "interval": [
+      24.963605319811393,
+      33.52743995853924
+    ],
+    "original": {
+      "alloc_per_publish": 8153182.5,
+      "calls": 5,
+      "list_bytes": 141454,
+      "median_ms": 6.4720415,
+      "p95_ms": 10.128208,
+      "samples": 120,
+      "total_bytes": 425319
+    },
+    "paired_reduction_pct": 30.681792056216345,
+    "pool_fault": {
+      "alloc_per_publish": 5715696.0,
+      "calls": 4,
+      "list_bytes": 141454,
+      "median_ms": 4.5489995,
+      "p95_ms": 7.682167,
+      "samples": 120,
+      "total_bytes": 283865
+    }
+  }
+}

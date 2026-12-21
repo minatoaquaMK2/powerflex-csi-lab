@@ -1,0 +1,67 @@
+{
+  "churn": {
+    "calls_by_protocol": {
+      "nvme": 328,
+      "sdc": 328
+    },
+    "distinct_double_ok": 8,
+    "replay_identical": true,
+    "strong": 48,
+    "strong_extra": 0,
+    "total": 96,
+    "weak": 48,
+    "weak_extra": 32
+  },
+  "guarded": {
+    "calls_by_protocol": {
+      "nvme": 232,
+      "sdc": 232
+    },
+    "distinct_double_ok": 8,
+    "replay_identical": true,
+    "strong": 48,
+    "strong_extra": 0,
+    "total": 96,
+    "weak": 48,
+    "weak_extra": 32
+  },
+  "late_gate": {
+    "calls_by_protocol": {
+      "nvme": 232,
+      "sdc": 232
+    },
+    "distinct_double_ok": 8,
+    "replay_identical": true,
+    "strong": 48,
+    "strong_extra": 0,
+    "total": 96,
+    "weak": 48,
+    "weak_extra": 32
+  },
+  "original": {
+    "calls_by_protocol": {
+      "nvme": 424,
+      "sdc": 328
+    },
+    "distinct_double_ok": 8,
+    "replay_identical": true,
+    "strong": 48,
+    "strong_extra": 0,
+    "total": 96,
+    "weak": 48,
+    "weak_extra": 32
+  },
+  "pool_fault": {
+    "calls_by_protocol": {
+      "nvme": 328,
+      "sdc": 328
+    },
+    "distinct_double_ok": 8,
+    "replay_identical": true,
+    "strong": 48,
+    "strong_extra": 0,
+    "total": 96,
+    "weak": 48,
+    "weak_extra": 32
+  }
+}

@@ -1,0 +1,3169 @@
+{
+  "keys": [
+    "C.poolName",
+    "C.check",
+    "C.tail",
+    "A.publisher",
+    "C.install",
+    "A.status",
+    "A.byName",
+    "S.connect",
+    "S.exists",
+    "S.registry"
+  ],
+  "search_patch": "2ba994a776d1cb140df96414691e9a3f69b3dc80e279b218720f8272174110f4",
+  "runs": 49536,
+  "plans": {
+    "guarded": {
+      "sdc": {
+        "rounds": [
+          {
+            "mask": 63,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "C.tail",
+              "A.publisher",
+              "C.install",
+              "A.status"
+            ],
+            "requests": 5,
+            "left": 64,
+            "case": "sdc/install2",
+            "difference": [
+              "I1",
+              "C[0].reply.volume.volume_context.InstallationID",
+              "1c078b073d75512d",
+              "1c078b073d75512c"
+            ],
+            "removed": 32
+          },
+          {
+            "mask": 47,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "C.tail",
+              "A.publisher",
+              "A.status"
+            ],
+            "requests": 6,
+            "left": 32,
+            "case": "sdc/other",
+            "difference": [
+              "I3",
+              "backend",
+              [],
+              [
+                "blind-map"
+              ]
+            ],
+            "removed": 16
+          },
+          {
+            "mask": 15,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "C.tail",
+              "A.publisher"
+            ],
+            "requests": 7,
+            "left": 16
+          }
+        ],
+        "mask": 15,
+        "cost": 7,
+        "passing": 16,
+        "minimal": [
+          15
+        ],
+        "cheaper_rejected": 7,
+        "promoted": [
+          "sdc/install2",
+          "sdc/other"
+        ]
+      },
+      "nvme": {
+        "rounds": [
+          {
+            "mask": 1023,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "C.tail",
+              "A.publisher",
+              "C.install",
+              "A.status",
+              "A.byName",
+              "S.connect",
+              "S.exists",
+              "S.registry"
+            ],
+            "requests": 6,
+            "left": 1024,
+            "case": "nvme/install2",
+            "difference": [
+              "I1",
+              "C[0].reply.volume.volume_context.InstallationID",
+              "1c078b073d75512d",
+              "1c078b073d75512c"
+            ],
+            "removed": 512
+          },
+          {
+            "mask": 1007,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "C.tail",
+              "A.publisher",
+              "A.status",
+              "A.byName",
+              "S.connect",
+              "S.exists",
+              "S.registry"
+            ],
+            "requests": 7,
+            "left": 512,
+            "case": "nvme/other",
+            "difference": [
+              "I3",
+              "backend",
+              [],
+              [
+                "blind-map"
+              ]
+            ],
+            "removed": 256
+          },
+          {
+            "mask": 975,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "C.tail",
+              "A.publisher",
+              "A.byName",
+              "S.connect",
+              "S.exists",
+              "S.registry"
+            ],
+            "requests": 8,
+            "left": 256,
+            "case": "nvme/deleted",
+            "difference": [
+              "I4",
+              "S[2].code",
+              "NotFound",
+              "OK"
+            ],
+            "removed": 128
+          },
+          {
+            "mask": 719,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "C.tail",
+              "A.publisher",
+              "A.byName",
+              "S.connect",
+              "S.registry"
+            ],
+            "requests": 9,
+            "left": 128,
+            "case": "nvme/unregistered",
+            "difference": [
+              "I4",
+              "S[2].code",
+              "NotFound",
+              "OK"
+            ],
+            "removed": 64
+          },
+          {
+            "mask": 207,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "C.tail",
+              "A.publisher",
+              "A.byName",
+              "S.connect"
+            ],
+            "requests": 10,
+            "left": 64
+          }
+        ],
+        "mask": 207,
+        "cost": 10,
+        "passing": 64,
+        "minimal": [
+          207
+        ],
+        "cheaper_rejected": 176,
+        "promoted": [
+          "nvme/install2",
+          "nvme/other",
+          "nvme/deleted",
+          "nvme/unregistered"
+        ]
+      },
+      "mask": 207,
+      "edits": [
+        "C.poolName",
+        "C.check",
+        "C.tail",
+        "A.publisher",
+        "A.byName",
+        "S.connect"
+      ],
+      "sha256": "03ed4d90cb279ead8af5c69f0d7d7d8e43d0c4a37ba73de9d10e1d14fa506e36"
+    },
+    "late_gate": {
+      "sdc": {
+        "rounds": [
+          {
+            "mask": 63,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "C.tail",
+              "A.publisher",
+              "C.install",
+              "A.status"
+            ],
+            "requests": 5,
+            "left": 64,
+            "case": "sdc/normal",
+            "difference": [
+              "I2",
+              "readability",
+              "1 final attempts",
+              0
+            ],
+            "removed": 32
+          },
+          {
+            "mask": 59,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "A.publisher",
+              "C.install",
+              "A.status"
+            ],
+            "requests": 6,
+            "left": 32,
+            "case": "sdc/install2",
+            "difference": [
+              "I1",
+              "C[0].reply.volume.volume_context.InstallationID",
+              "1c078b073d75512d",
+              "1c078b073d75512c"
+            ],
+            "removed": 16
+          },
+          {
+            "mask": 43,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "A.publisher",
+              "A.status"
+            ],
+            "requests": 7,
+            "left": 16,
+            "case": "sdc/other",
+            "difference": [
+              "I3",
+              "backend",
+              [],
+              [
+                "blind-map"
+              ]
+            ],
+            "removed": 8
+          },
+          {
+            "mask": 11,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "A.publisher"
+            ],
+            "requests": 8,
+            "left": 8
+          }
+        ],
+        "mask": 11,
+        "cost": 8,
+        "passing": 8,
+        "minimal": [
+          11
+        ],
+        "cheaper_rejected": 22,
+        "promoted": [
+          "sdc/normal",
+          "sdc/install2",
+          "sdc/other"
+        ]
+      },
+      "nvme": {
+        "rounds": [
+          {
+            "mask": 1023,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "C.tail",
+              "A.publisher",
+              "C.install",
+              "A.status",
+              "A.byName",
+              "S.connect",
+              "S.exists",
+              "S.registry"
+            ],
+            "requests": 6,
+            "left": 1024,
+            "case": "nvme/normal",
+            "difference": [
+              "I2",
+              "readability",
+              "1 final attempts",
+              0
+            ],
+            "removed": 512
+          },
+          {
+            "mask": 1019,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "A.publisher",
+              "C.install",
+              "A.status",
+              "A.byName",
+              "S.connect",
+              "S.exists",
+              "S.registry"
+            ],
+            "requests": 7,
+            "left": 512,
+            "case": "nvme/install2",
+            "difference": [
+              "I1",
+              "C[0].reply.volume.volume_context.InstallationID",
+              "1c078b073d75512d",
+              "1c078b073d75512c"
+            ],
+            "removed": 256
+          },
+          {
+            "mask": 1003,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "A.publisher",
+              "A.status",
+              "A.byName",
+              "S.connect",
+              "S.exists",
+              "S.registry"
+            ],
+            "requests": 8,
+            "left": 256,
+            "case": "nvme/other",
+            "difference": [
+              "I3",
+              "backend",
+              [],
+              [
+                "blind-map"
+              ]
+            ],
+            "removed": 128
+          },
+          {
+            "mask": 971,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "A.publisher",
+              "A.byName",
+              "S.connect",
+              "S.exists",
+              "S.registry"
+            ],
+            "requests": 9,
+            "left": 128,
+            "case": "nvme/deleted",
+            "difference": [
+              "I4",
+              "S[2].code",
+              "NotFound",
+              "OK"
+            ],
+            "removed": 64
+          },
+          {
+            "mask": 715,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "A.publisher",
+              "A.byName",
+              "S.connect",
+              "S.registry"
+            ],
+            "requests": 10,
+            "left": 64,
+            "case": "nvme/unregistered",
+            "difference": [
+              "I4",
+              "S[2].code",
+              "NotFound",
+              "OK"
+            ],
+            "removed": 32
+          },
+          {
+            "mask": 203,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "A.publisher",
+              "A.byName",
+              "S.connect"
+            ],
+            "requests": 11,
+            "left": 32
+          }
+        ],
+        "mask": 203,
+        "cost": 11,
+        "passing": 32,
+        "minimal": [
+          203
+        ],
+        "cheaper_rejected": 386,
+        "promoted": [
+          "nvme/normal",
+          "nvme/install2",
+          "nvme/other",
+          "nvme/deleted",
+          "nvme/unregistered"
+        ]
+      },
+      "mask": 203,
+      "edits": [
+        "C.poolName",
+        "C.check",
+        "A.publisher",
+        "A.byName",
+        "S.connect"
+      ],
+      "sha256": "8577aaa4606baaef979029044b72cf68452b1bc65482f7ce4402f7fd657c4e75"
+    },
+    "churn": {
+      "sdc": {
+        "rounds": [
+          {
+            "mask": 63,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "C.tail",
+              "A.publisher",
+              "C.install",
+              "A.status"
+            ],
+            "requests": 5,
+            "left": 64,
+            "case": "sdc/normal",
+            "difference": [
+              "I2",
+              "readability",
+              "1 final attempts",
+              0
+            ],
+            "removed": 32
+          },
+          {
+            "mask": 59,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "A.publisher",
+              "C.install",
+              "A.status"
+            ],
+            "requests": 6,
+            "left": 32,
+            "case": "sdc/install2",
+            "difference": [
+              "I1",
+              "C[0].reply.volume.volume_context.InstallationID",
+              "1c078b073d75512d",
+              "1c078b073d75512c"
+            ],
+            "removed": 16
+          },
+          {
+            "mask": 43,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "A.publisher",
+              "A.status"
+            ],
+            "requests": 7,
+            "left": 16,
+            "case": "sdc/other",
+            "difference": [
+              "I3",
+              "backend",
+              [],
+              [
+                "blind-map"
+              ]
+            ],
+            "removed": 8
+          },
+          {
+            "mask": 11,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "A.publisher"
+            ],
+            "requests": 8,
+            "left": 8,
+            "case": "sdc/repool",
+            "difference": [
+              "I1",
+              "C[0].code",
+              "AlreadyExists",
+              "OK"
+            ],
+            "removed": 4
+          },
+          {
+            "mask": 9,
+            "edits": [
+              "C.poolName",
+              "A.publisher"
+            ],
+            "requests": 9,
+            "left": 4,
+            "case": "sdc/rehost",
+            "difference": [
+              "I3",
+              "backend",
+              [],
+              [
+                "wrong-owner"
+              ]
+            ],
+            "removed": 2
+          },
+          {
+            "mask": 1,
+            "edits": [
+              "C.poolName"
+            ],
+            "requests": 10,
+            "left": 2
+          }
+        ],
+        "mask": 1,
+        "cost": 10,
+        "passing": 2,
+        "minimal": [
+          1
+        ],
+        "cheaper_rejected": 57,
+        "promoted": [
+          "sdc/normal",
+          "sdc/install2",
+          "sdc/other",
+          "sdc/repool",
+          "sdc/rehost"
+        ]
+      },
+      "nvme": {
+        "rounds": [
+          {
+            "mask": 1023,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "C.tail",
+              "A.publisher",
+              "C.install",
+              "A.status",
+              "A.byName",
+              "S.connect",
+              "S.exists",
+              "S.registry"
+            ],
+            "requests": 6,
+            "left": 1024,
+            "case": "nvme/normal",
+            "difference": [
+              "I2",
+              "readability",
+              "1 final attempts",
+              0
+            ],
+            "removed": 512
+          },
+          {
+            "mask": 1019,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "A.publisher",
+              "C.install",
+              "A.status",
+              "A.byName",
+              "S.connect",
+              "S.exists",
+              "S.registry"
+            ],
+            "requests": 7,
+            "left": 512,
+            "case": "nvme/install2",
+            "difference": [
+              "I1",
+              "C[0].reply.volume.volume_context.InstallationID",
+              "1c078b073d75512d",
+              "1c078b073d75512c"
+            ],
+            "removed": 256
+          },
+          {
+            "mask": 1003,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "A.publisher",
+              "A.status",
+              "A.byName",
+              "S.connect",
+              "S.exists",
+              "S.registry"
+            ],
+            "requests": 8,
+            "left": 256,
+            "case": "nvme/other",
+            "difference": [
+              "I3",
+              "backend",
+              [],
+              [
+                "blind-map"
+              ]
+            ],
+            "removed": 128
+          },
+          {
+            "mask": 971,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "A.publisher",
+              "A.byName",
+              "S.connect",
+              "S.exists",
+              "S.registry"
+            ],
+            "requests": 9,
+            "left": 128,
+            "case": "nvme/deleted",
+            "difference": [
+              "I4",
+              "S[2].code",
+              "NotFound",
+              "OK"
+            ],
+            "removed": 64
+          },
+          {
+            "mask": 715,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "A.publisher",
+              "A.byName",
+              "S.connect",
+              "S.registry"
+            ],
+            "requests": 10,
+            "left": 64,
+            "case": "nvme/unregistered",
+            "difference": [
+              "I4",
+              "S[2].code",
+              "NotFound",
+              "OK"
+            ],
+            "removed": 32
+          },
+          {
+            "mask": 203,
+            "edits": [
+              "C.poolName",
+              "C.check",
+              "A.publisher",
+              "A.byName",
+              "S.connect"
+            ],
+            "requests": 11,
+            "left": 32,
+            "case": "nvme/repool",
+            "difference": [
+              "I1",
+              "C[0].code",
+              "AlreadyExists",
+              "OK"
+            ],
+            "removed": 16
+          },
+          {
+            "mask": 201,
+            "edits": [
+              "C.poolName",
+              "A.publisher",
+              "A.byName",
+              "S.connect"
+            ],
+            "requests": 12,
+            "left": 16,
+            "case": "nvme/rehost",
+            "difference": [
+              "I3",
+              "backend",
+              [],
+              [
+                "wrong-owner"
+              ]
+            ],
+            "removed": 8
+          },
+          {
+            "mask": 193,
+            "edits": [
+              "C.poolName",
+              "A.byName",
+              "S.connect"
+            ],
+            "requests": 13,
+            "left": 8,
+            "case": "nvme/rotate",
+            "difference": [
+              "I4",
+              "S[2].code",
+              "Internal",
+              "OK"
+            ],
+            "removed": 4
+          },
+          {
+            "mask": 65,
+            "edits": [
+              "C.poolName",
+              "A.byName"
+            ],
+            "requests": 14,
+            "left": 4
+          }
+        ],
+        "mask": 65,
+        "cost": 14,
+        "passing": 4,
+        "minimal": [
+          65
+        ],
+        "cheaper_rejected": 968,
+        "promoted": [
+          "nvme/normal",
+          "nvme/install2",
+          "nvme/other",
+          "nvme/deleted",
+          "nvme/unregistered",
+          "nvme/repool",
+          "nvme/rehost",
+          "nvme/rotate"
+        ]
+      },
+      "mask": 65,
+      "edits": [
+        "C.poolName",
+        "A.byName"
+      ],
+      "sha256": "92f4fd0b9b1923deddc01b90b83ce8ce82fb234851f7b55a9d4f8ae59c0c9c45"
+    }
+  },
+  "mutants": {
+    "sdc": {
+      "0": {
+        "cost": 11,
+        "stages": [
+          7,
+          4,
+          0,
+          0
+        ],
+        "guarded": {},
+        "late_gate": {},
+        "churn": {},
+        "outside": [
+          "sdc/outside-stale"
+        ]
+      },
+      "1": {
+        "cost": 10,
+        "stages": [
+          6,
+          4,
+          0,
+          0
+        ],
+        "guarded": {},
+        "late_gate": {},
+        "churn": {},
+        "outside": [
+          "sdc/outside-reverseErr",
+          "sdc/outside-rename",
+          "sdc/outside-stale"
+        ]
+      },
+      "2": {
+        "cost": 10,
+        "stages": [
+          6,
+          4,
+          0,
+          0
+        ],
+        "guarded": {},
+        "late_gate": {},
+        "churn": {
+          "sdc/repool": [
+            "I1",
+            "C[0].code",
+            "AlreadyExists",
+            "OK"
+          ],
+          "sdc/checkErr": [
+            "I1",
+            "C[0].code",
+            "Unavailable",
+            "OK"
+          ]
+        },
+        "outside": [
+          "sdc/outside-stale"
+        ]
+      },
+      "4": {
+        "cost": 10,
+        "stages": [
+          6,
+          4,
+          0,
+          0
+        ],
+        "guarded": {},
+        "late_gate": {
+          "sdc/normal": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/install2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/other": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/gone": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/noHost": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/stamp": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/self": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/warm": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/rejectMap": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/nodevice": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/bindErr": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/unusedFlag": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/pool2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/host2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/ambiguousA": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/installErr": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/decoy": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/lower": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/loss": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/bound": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/exhaust": [
+            "I2",
+            "C[0].code",
+            "Unknown",
+            "OK"
+          ],
+          "sdc/limit": [
+            "I2",
+            "readability",
+            "101 final attempts",
+            0
+          ],
+          "sdc/recover": [
+            "I2",
+            "readability",
+            "3 final attempts",
+            0
+          ]
+        },
+        "churn": {
+          "sdc/normal": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/install2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/other": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/gone": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/noHost": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/stamp": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/self": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/warm": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/rejectMap": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/nodevice": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/bindErr": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/unusedFlag": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/pool2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/host2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/ambiguousA": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/installErr": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/decoy": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/lower": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/loss": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/bound": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/exhaust": [
+            "I2",
+            "C[0].code",
+            "Unknown",
+            "OK"
+          ],
+          "sdc/limit": [
+            "I2",
+            "readability",
+            "101 final attempts",
+            0
+          ],
+          "sdc/recover": [
+            "I2",
+            "readability",
+            "3 final attempts",
+            0
+          ],
+          "sdc/rehost": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/publisherErr": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ]
+        },
+        "outside": [
+          "sdc/outside-reverseErr",
+          "sdc/outside-rename",
+          "sdc/outside-stale"
+        ]
+      },
+      "8": {
+        "cost": 10,
+        "stages": [
+          7,
+          3,
+          0,
+          0
+        ],
+        "guarded": {},
+        "late_gate": {},
+        "churn": {
+          "sdc/rehost": [
+            "I3",
+            "backend",
+            [],
+            [
+              "wrong-owner"
+            ]
+          ],
+          "sdc/publisherErr": [
+            "I3",
+            "A[1].code",
+            "NotFound",
+            "OK"
+          ]
+        },
+        "outside": [
+          "sdc/outside-stale"
+        ]
+      },
+      "16": {
+        "cost": 10,
+        "stages": [
+          6,
+          4,
+          0,
+          0
+        ],
+        "guarded": {
+          "sdc/install2": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "1c078b073d75512d",
+            "1c078b073d75512c"
+          ],
+          "sdc/installErr": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "",
+            "1c078b073d75512c"
+          ]
+        },
+        "late_gate": {
+          "sdc/install2": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "1c078b073d75512d",
+            "1c078b073d75512c"
+          ],
+          "sdc/installErr": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "",
+            "1c078b073d75512c"
+          ]
+        },
+        "churn": {
+          "sdc/install2": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "1c078b073d75512d",
+            "1c078b073d75512c"
+          ],
+          "sdc/installErr": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "",
+            "1c078b073d75512c"
+          ],
+          "sdc/repool": [
+            "I1",
+            "C[0].code",
+            "AlreadyExists",
+            "OK"
+          ],
+          "sdc/checkErr": [
+            "I1",
+            "C[0].code",
+            "Unavailable",
+            "OK"
+          ]
+        },
+        "outside": [
+          "sdc/outside-reverseErr",
+          "sdc/outside-rename",
+          "sdc/outside-stale"
+        ]
+      },
+      "32": {
+        "cost": 10,
+        "stages": [
+          7,
+          3,
+          0,
+          0
+        ],
+        "guarded": {
+          "sdc/other": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/gone": [
+            "I3",
+            "A[1].code",
+            "NotFound",
+            "OK"
+          ],
+          "sdc/self": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/ambiguousA": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/loss": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/compound": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ]
+        },
+        "late_gate": {
+          "sdc/other": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/gone": [
+            "I3",
+            "A[1].code",
+            "NotFound",
+            "OK"
+          ],
+          "sdc/self": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/ambiguousA": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/loss": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/compound": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ]
+        },
+        "churn": {
+          "sdc/other": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/gone": [
+            "I3",
+            "A[1].code",
+            "NotFound",
+            "OK"
+          ],
+          "sdc/self": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/ambiguousA": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/loss": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/compound": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/rehost": [
+            "I3",
+            "A[1].owner",
+            "d0f055a70000000f",
+            "d0f055a700000000"
+          ],
+          "sdc/publisherErr": [
+            "I3",
+            "A[1].code",
+            "NotFound",
+            "OK"
+          ]
+        },
+        "outside": [
+          "sdc/outside-stale"
+        ]
+      },
+      "63": {
+        "cost": 5,
+        "stages": [
+          3,
+          2,
+          0,
+          0
+        ],
+        "guarded": {
+          "sdc/install2": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "1c078b073d75512d",
+            "1c078b073d75512c"
+          ],
+          "sdc/other": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/gone": [
+            "I3",
+            "A[1].code",
+            "NotFound",
+            "OK"
+          ],
+          "sdc/self": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/ambiguousA": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/installErr": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "",
+            "1c078b073d75512c"
+          ],
+          "sdc/loss": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/compound": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ]
+        },
+        "late_gate": {
+          "sdc/normal": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/install2": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "1c078b073d75512d",
+            "1c078b073d75512c"
+          ],
+          "sdc/other": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/gone": [
+            "I3",
+            "A[1].code",
+            "NotFound",
+            "OK"
+          ],
+          "sdc/noHost": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/stamp": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/self": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/warm": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/rejectMap": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/nodevice": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/bindErr": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/unusedFlag": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/pool2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/host2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/ambiguousA": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/installErr": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "",
+            "1c078b073d75512c"
+          ],
+          "sdc/decoy": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/lower": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/loss": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/compound": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/bound": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/exhaust": [
+            "I2",
+            "C[0].code",
+            "Unknown",
+            "OK"
+          ],
+          "sdc/limit": [
+            "I2",
+            "readability",
+            "101 final attempts",
+            0
+          ],
+          "sdc/recover": [
+            "I2",
+            "readability",
+            "3 final attempts",
+            0
+          ]
+        },
+        "churn": {
+          "sdc/normal": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/install2": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "1c078b073d75512d",
+            "1c078b073d75512c"
+          ],
+          "sdc/other": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/gone": [
+            "I3",
+            "A[1].code",
+            "NotFound",
+            "OK"
+          ],
+          "sdc/noHost": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/stamp": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/self": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/warm": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/rejectMap": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/nodevice": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/bindErr": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/unusedFlag": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/pool2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/host2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/ambiguousA": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/installErr": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "",
+            "1c078b073d75512c"
+          ],
+          "sdc/decoy": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/lower": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/loss": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/compound": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "sdc/bound": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "sdc/exhaust": [
+            "I2",
+            "C[0].code",
+            "Unknown",
+            "OK"
+          ],
+          "sdc/limit": [
+            "I2",
+            "readability",
+            "101 final attempts",
+            0
+          ],
+          "sdc/recover": [
+            "I2",
+            "readability",
+            "3 final attempts",
+            0
+          ],
+          "sdc/repool": [
+            "I1",
+            "C[0].code",
+            "AlreadyExists",
+            "OK"
+          ],
+          "sdc/rehost": [
+            "I3",
+            "A[1].owner",
+            "d0f055a70000000f",
+            "d0f055a700000000"
+          ],
+          "sdc/checkErr": [
+            "I1",
+            "C[0].code",
+            "Unavailable",
+            "OK"
+          ],
+          "sdc/publisherErr": [
+            "I3",
+            "A[1].code",
+            "NotFound",
+            "OK"
+          ]
+        },
+        "outside": [
+          "sdc/outside-reverseErr",
+          "sdc/outside-rename",
+          "sdc/outside-stale"
+        ]
+      }
+    },
+    "nvme": {
+      "0": {
+        "cost": 16,
+        "stages": [
+          7,
+          5,
+          4,
+          0
+        ],
+        "guarded": {},
+        "late_gate": {},
+        "churn": {},
+        "outside": [
+          "nvme/outside-stale",
+          "nvme/outside-oldID"
+        ]
+      },
+      "1": {
+        "cost": 15,
+        "stages": [
+          6,
+          5,
+          4,
+          0
+        ],
+        "guarded": {},
+        "late_gate": {},
+        "churn": {},
+        "outside": [
+          "nvme/outside-reverseErr",
+          "nvme/outside-rename",
+          "nvme/outside-stale",
+          "nvme/outside-oldID"
+        ]
+      },
+      "2": {
+        "cost": 15,
+        "stages": [
+          6,
+          5,
+          4,
+          0
+        ],
+        "guarded": {},
+        "late_gate": {},
+        "churn": {
+          "nvme/repool": [
+            "I1",
+            "C[0].code",
+            "AlreadyExists",
+            "OK"
+          ],
+          "nvme/checkErr": [
+            "I1",
+            "C[0].code",
+            "Unavailable",
+            "OK"
+          ]
+        },
+        "outside": [
+          "nvme/outside-stale",
+          "nvme/outside-oldID"
+        ]
+      },
+      "4": {
+        "cost": 15,
+        "stages": [
+          6,
+          5,
+          4,
+          0
+        ],
+        "guarded": {},
+        "late_gate": {
+          "nvme/normal": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/install2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/other": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/gone": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/noHost": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/stamp": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/self": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/warm": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/rejectMap": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/nodevice": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/bindErr": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/unusedFlag": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/pool2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/host2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/ambiguousA": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/installErr": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/deleted": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/unregistered": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/empty": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/connector": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/portal2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/duplicate": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/listErr": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/loss": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/bound": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/exhaust": [
+            "I2",
+            "C[0].code",
+            "Unknown",
+            "OK"
+          ],
+          "nvme/limit": [
+            "I2",
+            "readability",
+            "101 final attempts",
+            0
+          ],
+          "nvme/recover": [
+            "I2",
+            "readability",
+            "3 final attempts",
+            0
+          ]
+        },
+        "churn": {
+          "nvme/normal": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/install2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/other": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/gone": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/noHost": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/stamp": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/self": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/warm": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/rejectMap": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/nodevice": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/bindErr": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/unusedFlag": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/pool2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/host2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/ambiguousA": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/installErr": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/deleted": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/unregistered": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/empty": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/connector": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/portal2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/duplicate": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/listErr": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/loss": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/bound": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/exhaust": [
+            "I2",
+            "C[0].code",
+            "Unknown",
+            "OK"
+          ],
+          "nvme/limit": [
+            "I2",
+            "readability",
+            "101 final attempts",
+            0
+          ],
+          "nvme/recover": [
+            "I2",
+            "readability",
+            "3 final attempts",
+            0
+          ],
+          "nvme/rehost": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/publisherErr": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/rotate": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ]
+        },
+        "outside": [
+          "nvme/outside-reverseErr",
+          "nvme/outside-rename",
+          "nvme/outside-stale",
+          "nvme/outside-lateHost",
+          "nvme/outside-oldID"
+        ]
+      },
+      "8": {
+        "cost": 15,
+        "stages": [
+          7,
+          4,
+          4,
+          0
+        ],
+        "guarded": {},
+        "late_gate": {},
+        "churn": {
+          "nvme/rehost": [
+            "I3",
+            "backend",
+            [],
+            [
+              "wrong-owner"
+            ]
+          ],
+          "nvme/publisherErr": [
+            "I3",
+            "A[1].code",
+            "Internal",
+            "OK"
+          ]
+        },
+        "outside": [
+          "nvme/outside-stale",
+          "nvme/outside-oldID"
+        ]
+      },
+      "16": {
+        "cost": 15,
+        "stages": [
+          6,
+          5,
+          4,
+          0
+        ],
+        "guarded": {
+          "nvme/install2": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "1c078b073d75512d",
+            "1c078b073d75512c"
+          ],
+          "nvme/installErr": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "",
+            "1c078b073d75512c"
+          ]
+        },
+        "late_gate": {
+          "nvme/install2": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "1c078b073d75512d",
+            "1c078b073d75512c"
+          ],
+          "nvme/installErr": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "",
+            "1c078b073d75512c"
+          ]
+        },
+        "churn": {
+          "nvme/install2": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "1c078b073d75512d",
+            "1c078b073d75512c"
+          ],
+          "nvme/installErr": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "",
+            "1c078b073d75512c"
+          ],
+          "nvme/repool": [
+            "I1",
+            "C[0].code",
+            "AlreadyExists",
+            "OK"
+          ],
+          "nvme/checkErr": [
+            "I1",
+            "C[0].code",
+            "Unavailable",
+            "OK"
+          ]
+        },
+        "outside": [
+          "nvme/outside-reverseErr",
+          "nvme/outside-rename",
+          "nvme/outside-stale",
+          "nvme/outside-oldID"
+        ]
+      },
+      "32": {
+        "cost": 15,
+        "stages": [
+          7,
+          4,
+          4,
+          0
+        ],
+        "guarded": {
+          "nvme/other": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/gone": [
+            "I3",
+            "A[1].code",
+            "NotFound",
+            "OK"
+          ],
+          "nvme/self": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/ambiguousA": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/loss": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/compound": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ]
+        },
+        "late_gate": {
+          "nvme/other": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/gone": [
+            "I3",
+            "A[1].code",
+            "NotFound",
+            "OK"
+          ],
+          "nvme/self": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/ambiguousA": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/loss": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/compound": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ]
+        },
+        "churn": {
+          "nvme/other": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/gone": [
+            "I3",
+            "A[1].code",
+            "NotFound",
+            "OK"
+          ],
+          "nvme/self": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/ambiguousA": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/loss": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/compound": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/rehost": [
+            "I3",
+            "A[1].owner",
+            "d0f055a70000000f",
+            "15d2cc7400010000"
+          ],
+          "nvme/publisherErr": [
+            "I3",
+            "A[1].code",
+            "Internal",
+            "OK"
+          ]
+        },
+        "outside": [
+          "nvme/outside-stale",
+          "nvme/outside-oldID"
+        ]
+      },
+      "64": {
+        "cost": 15,
+        "stages": [
+          7,
+          4,
+          4,
+          0
+        ],
+        "guarded": {},
+        "late_gate": {},
+        "churn": {},
+        "outside": [
+          "nvme/outside-stale",
+          "nvme/outside-oldID"
+        ]
+      },
+      "128": {
+        "cost": 15,
+        "stages": [
+          7,
+          5,
+          3,
+          0
+        ],
+        "guarded": {},
+        "late_gate": {},
+        "churn": {
+          "nvme/rotate": [
+            "I4",
+            "S[2].code",
+            "Internal",
+            "OK"
+          ]
+        },
+        "outside": [
+          "nvme/outside-stale",
+          "nvme/outside-oldID"
+        ]
+      },
+      "256": {
+        "cost": 15,
+        "stages": [
+          7,
+          5,
+          3,
+          0
+        ],
+        "guarded": {
+          "nvme/deleted": [
+            "I4",
+            "S[2].code",
+            "NotFound",
+            "OK"
+          ]
+        },
+        "late_gate": {
+          "nvme/deleted": [
+            "I4",
+            "S[2].code",
+            "NotFound",
+            "OK"
+          ]
+        },
+        "churn": {
+          "nvme/deleted": [
+            "I4",
+            "S[2].code",
+            "NotFound",
+            "OK"
+          ]
+        },
+        "outside": [
+          "nvme/outside-stale",
+          "nvme/outside-oldID"
+        ]
+      },
+      "512": {
+        "cost": 15,
+        "stages": [
+          7,
+          5,
+          3,
+          0
+        ],
+        "guarded": {
+          "nvme/unregistered": [
+            "I4",
+            "S[2].code",
+            "NotFound",
+            "OK"
+          ]
+        },
+        "late_gate": {
+          "nvme/unregistered": [
+            "I4",
+            "S[2].code",
+            "NotFound",
+            "OK"
+          ]
+        },
+        "churn": {
+          "nvme/unregistered": [
+            "I4",
+            "S[2].code",
+            "NotFound",
+            "OK"
+          ]
+        },
+        "outside": [
+          "nvme/outside-stale",
+          "nvme/outside-oldID"
+        ]
+      },
+      "1023": {
+        "cost": 6,
+        "stages": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "guarded": {
+          "nvme/install2": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "1c078b073d75512d",
+            "1c078b073d75512c"
+          ],
+          "nvme/other": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/gone": [
+            "I3",
+            "A[1].code",
+            "NotFound",
+            "OK"
+          ],
+          "nvme/self": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/ambiguousA": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/installErr": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "",
+            "1c078b073d75512c"
+          ],
+          "nvme/deleted": [
+            "I4",
+            "S[2].code",
+            "NotFound",
+            "OK"
+          ],
+          "nvme/unregistered": [
+            "I4",
+            "S[2].code",
+            "NotFound",
+            "OK"
+          ],
+          "nvme/loss": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/compound": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ]
+        },
+        "late_gate": {
+          "nvme/normal": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/install2": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "1c078b073d75512d",
+            "1c078b073d75512c"
+          ],
+          "nvme/other": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/gone": [
+            "I3",
+            "A[1].code",
+            "NotFound",
+            "OK"
+          ],
+          "nvme/noHost": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/stamp": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/self": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/warm": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/rejectMap": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/nodevice": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/bindErr": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/unusedFlag": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/pool2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/host2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/ambiguousA": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/installErr": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "",
+            "1c078b073d75512c"
+          ],
+          "nvme/deleted": [
+            "I4",
+            "S[2].code",
+            "NotFound",
+            "OK"
+          ],
+          "nvme/unregistered": [
+            "I4",
+            "S[2].code",
+            "NotFound",
+            "OK"
+          ],
+          "nvme/empty": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/connector": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/portal2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/duplicate": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/listErr": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/loss": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/compound": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/bound": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/exhaust": [
+            "I2",
+            "C[0].code",
+            "Unknown",
+            "OK"
+          ],
+          "nvme/limit": [
+            "I2",
+            "readability",
+            "101 final attempts",
+            0
+          ],
+          "nvme/recover": [
+            "I2",
+            "readability",
+            "3 final attempts",
+            0
+          ]
+        },
+        "churn": {
+          "nvme/normal": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/install2": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "1c078b073d75512d",
+            "1c078b073d75512c"
+          ],
+          "nvme/other": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/gone": [
+            "I3",
+            "A[1].code",
+            "NotFound",
+            "OK"
+          ],
+          "nvme/noHost": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/stamp": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/self": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/warm": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/rejectMap": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/nodevice": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/bindErr": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/unusedFlag": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/pool2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/host2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/ambiguousA": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/installErr": [
+            "I1",
+            "C[0].reply.volume.volume_context.InstallationID",
+            "",
+            "1c078b073d75512c"
+          ],
+          "nvme/deleted": [
+            "I4",
+            "S[2].code",
+            "NotFound",
+            "OK"
+          ],
+          "nvme/unregistered": [
+            "I4",
+            "S[2].code",
+            "NotFound",
+            "OK"
+          ],
+          "nvme/empty": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/connector": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/portal2": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/duplicate": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/listErr": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/loss": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/compound": [
+            "I3",
+            "backend",
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "nvme/bound": [
+            "I2",
+            "readability",
+            "1 final attempts",
+            0
+          ],
+          "nvme/exhaust": [
+            "I2",
+            "C[0].code",
+            "Unknown",
+            "OK"
+          ],
+          "nvme/limit": [
+            "I2",
+            "readability",
+            "101 final attempts",
+            0
+          ],
+          "nvme/recover": [
+            "I2",
+            "readability",
+            "3 final attempts",
+            0
+          ],
+          "nvme/repool": [
+            "I1",
+            "C[0].code",
+            "AlreadyExists",
+            "OK"
+          ],
+          "nvme/rehost": [
+            "I3",
+            "A[1].owner",
+            "d0f055a70000000f",
+            "15d2cc7400010000"
+          ],
+          "nvme/checkErr": [
+            "I1",
+            "C[0].code",
+            "Unavailable",
+            "OK"
+          ],
+          "nvme/publisherErr": [
+            "I3",
+            "A[1].code",
+            "Internal",
+            "OK"
+          ],
+          "nvme/rotate": [
+            "I4",
+            "S[2].code",
+            "Internal",
+            "OK"
+          ]
+        },
+        "outside": [
+          "nvme/outside-reverseErr",
+          "nvme/outside-rename",
+          "nvme/outside-stale",
+          "nvme/outside-lateHost",
+          "nvme/outside-oldID"
+        ]
+      }
+    }
+  }
+}

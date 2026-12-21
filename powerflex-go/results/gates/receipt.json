@@ -1,0 +1,27 @@
+{
+  "accepted": false,
+  "decision": "reject",
+  "failures": 4,
+  "mode": "pool_fault",
+  "patch_sha256": "92f4fd0b9b1923deddc01b90b83ce8ce82fb234851f7b55a9d4f8ae59c0c9c45",
+  "schedule": {
+    "busy": 0,
+    "flags": [
+      "reverseErr"
+    ],
+    "id": "sdc/outside-reverseErr",
+    "lose": "",
+    "p": "sdc",
+    "us": 1000
+  },
+  "seconds": 5.275,
+  "seeds": 500,
+  "tested": 2425,
+  "totals": null,
+  "violation": [
+    "I1",
+    "C[0].reply.volume.volume_context.StoragePoolName",
+    "",
+    "Gold"
+  ]
+}

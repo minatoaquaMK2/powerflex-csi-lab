@@ -1,0 +1,153 @@
+{
+  "case": {
+    "busy": 0,
+    "flags": [
+      "other"
+    ],
+    "id": "nvme/other",
+    "lose": "",
+    "p": "nvme",
+    "us": 1000
+  },
+  "row": {
+    "calls": 11,
+    "id": "nvme/other",
+    "invalid": [
+      "blind-map"
+    ],
+    "mask": 32,
+    "steps": [
+      {
+        "code": "OK",
+        "creates": 1,
+        "http": [
+          {
+            "bytes": 160,
+            "method": "GET",
+            "path": "/api/types/StoragePool/instances",
+            "status": 200
+          },
+          {
+            "body": {
+              "name": "pf-lab01",
+              "protectionDomainId": "14dbbf5617523654",
+              "storagePoolId": "e65f9c2700000000",
+              "volumeSizeInKb": "8388608",
+              "volumeType": "ThinProvisioned"
+            },
+            "bytes": 25,
+            "method": "POST",
+            "path": "/api/types/Volume/instances",
+            "status": 200
+          },
+          {
+            "bytes": 142,
+            "method": "GET",
+            "path": "/api/instances/Volume::70662d6c61623031",
+            "status": 200
+          },
+          {
+            "bytes": 160,
+            "method": "GET",
+            "path": "/api/types/StoragePool/instances",
+            "status": 200
+          },
+          {
+            "bytes": 75,
+            "method": "GET",
+            "path": "/api/types/System/instances",
+            "status": 200
+          },
+          {
+            "bytes": 160,
+            "method": "GET",
+            "path": "/api/types/StoragePool/instances",
+            "status": 200
+          },
+          {
+            "bytes": 142,
+            "method": "GET",
+            "path": "/api/instances/Volume::70662d6c61623031",
+            "status": 200
+          }
+        ],
+        "maps": 0,
+        "ops": [
+          "C.resolve",
+          "C.commit",
+          "C.receipt",
+          "C.poolName",
+          "C.install",
+          "C.check",
+          "C.tail"
+        ],
+        "owner": "",
+        "reply": {
+          "volume": {
+            "capacity_bytes": 8589934592,
+            "volume_context": {
+              "CreationTime": "2018-11-13 17:21:59 +0000 UTC",
+              "InstallationID": "1c078b073d75512c",
+              "Name": "pf-lab01",
+              "StoragePoolID": "e65f9c2700000000",
+              "StoragePoolName": "Gold",
+              "StorageSystem": "14dbbf5617523654",
+              "fsType": ""
+            },
+            "volume_id": "14dbbf5617523654-70662d6c61623031"
+          }
+        },
+        "rpc": "C",
+        "tries": 0,
+        "us": 7000
+      },
+      {
+        "code": "Internal",
+        "creates": 1,
+        "error": "rpc error: code = Internal desc = error mapping volume to nvme host 192.168.0.1-513fda498aaf35e883d. Error: map conflict",
+        "http": [
+          {
+            "bytes": 112,
+            "method": "GET",
+            "path": "/api/instances/System::14dbbf5617523654/relationships/Sdc",
+            "status": 200
+          },
+          {
+            "bytes": 112,
+            "method": "GET",
+            "path": "/api/instances/System::14dbbf5617523654/relationships/Sdc",
+            "status": 200
+          },
+          {
+            "bytes": 112,
+            "method": "GET",
+            "path": "/api/instances/System::14dbbf5617523654/relationships/Sdc",
+            "status": 200
+          },
+          {
+            "body": {
+              "allowMultipleMappings": "false",
+              "hostId": "15d2cc7400010000"
+            },
+            "bytes": 61,
+            "method": "POST",
+            "path": "/api/instances/Volume::70662d6c61623031/action/addMappedHost",
+            "status": 409
+          }
+        ],
+        "maps": 0,
+        "ops": [
+          "A.guid",
+          "A.byName",
+          "A.byName",
+          "A.map/409"
+        ],
+        "owner": "d0f055a70000000c",
+        "reply": null,
+        "rpc": "A",
+        "tries": 1,
+        "us": 4000
+      }
+    ]
+  }
+}

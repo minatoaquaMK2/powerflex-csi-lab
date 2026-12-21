@@ -1,0 +1,210 @@
+{
+  "case": {
+    "busy": 0,
+    "flags": [
+      "deleted"
+    ],
+    "id": "nvme/deleted",
+    "lose": "",
+    "p": "nvme",
+    "us": 1000
+  },
+  "row": {
+    "calls": 15,
+    "id": "nvme/deleted",
+    "mask": 256,
+    "steps": [
+      {
+        "code": "OK",
+        "creates": 1,
+        "http": [
+          {
+            "bytes": 160,
+            "method": "GET",
+            "path": "/api/types/StoragePool/instances",
+            "status": 200
+          },
+          {
+            "body": {
+              "name": "pf-lab01",
+              "protectionDomainId": "14dbbf5617523654",
+              "storagePoolId": "e65f9c2700000000",
+              "volumeSizeInKb": "8388608",
+              "volumeType": "ThinProvisioned"
+            },
+            "bytes": 25,
+            "method": "POST",
+            "path": "/api/types/Volume/instances",
+            "status": 200
+          },
+          {
+            "bytes": 142,
+            "method": "GET",
+            "path": "/api/instances/Volume::70662d6c61623031",
+            "status": 200
+          },
+          {
+            "bytes": 160,
+            "method": "GET",
+            "path": "/api/types/StoragePool/instances",
+            "status": 200
+          },
+          {
+            "bytes": 75,
+            "method": "GET",
+            "path": "/api/types/System/instances",
+            "status": 200
+          },
+          {
+            "bytes": 160,
+            "method": "GET",
+            "path": "/api/types/StoragePool/instances",
+            "status": 200
+          },
+          {
+            "bytes": 142,
+            "method": "GET",
+            "path": "/api/instances/Volume::70662d6c61623031",
+            "status": 200
+          }
+        ],
+        "maps": 0,
+        "ops": [
+          "C.resolve",
+          "C.commit",
+          "C.receipt",
+          "C.poolName",
+          "C.install",
+          "C.check",
+          "C.tail"
+        ],
+        "owner": "",
+        "reply": {
+          "volume": {
+            "capacity_bytes": 8589934592,
+            "volume_context": {
+              "CreationTime": "2018-11-13 17:21:59 +0000 UTC",
+              "InstallationID": "1c078b073d75512c",
+              "Name": "pf-lab01",
+              "StoragePoolID": "e65f9c2700000000",
+              "StoragePoolName": "Gold",
+              "StorageSystem": "14dbbf5617523654",
+              "fsType": ""
+            },
+            "volume_id": "14dbbf5617523654-70662d6c61623031"
+          }
+        },
+        "rpc": "C",
+        "tries": 0,
+        "us": 7000
+      },
+      {
+        "code": "OK",
+        "creates": 1,
+        "http": [
+          {
+            "bytes": 112,
+            "method": "GET",
+            "path": "/api/instances/System::14dbbf5617523654/relationships/Sdc",
+            "status": 200
+          },
+          {
+            "bytes": 112,
+            "method": "GET",
+            "path": "/api/instances/System::14dbbf5617523654/relationships/Sdc",
+            "status": 200
+          },
+          {
+            "bytes": 142,
+            "method": "GET",
+            "path": "/api/instances/Volume::70662d6c61623031",
+            "status": 200
+          },
+          {
+            "bytes": 112,
+            "method": "GET",
+            "path": "/api/instances/System::14dbbf5617523654/relationships/Sdc",
+            "status": 200
+          },
+          {
+            "body": {
+              "allowMultipleMappings": "false",
+              "hostId": "15d2cc7400010000"
+            },
+            "bytes": 0,
+            "method": "POST",
+            "path": "/api/instances/Volume::70662d6c61623031/action/addMappedHost",
+            "status": 200
+          }
+        ],
+        "maps": 1,
+        "ops": [
+          "A.guid",
+          "A.byName",
+          "A.status",
+          "A.publisher",
+          "A.map"
+        ],
+        "owner": "15d2cc7400010000",
+        "reply": {},
+        "rpc": "A",
+        "tries": 1,
+        "us": 5000
+      },
+      {
+        "code": "OK",
+        "creates": 1,
+        "http": [
+          {
+            "bytes": 67,
+            "method": "GET",
+            "path": "/api/types/Sdt/instances",
+            "status": 200
+          },
+          {
+            "bytes": 75,
+            "method": "GET",
+            "path": "/api/types/System/instances",
+            "status": 200
+          },
+          {
+            "bytes": 67,
+            "method": "GET",
+            "path": "/api/types/Sdt/instances",
+            "status": 200
+          }
+        ],
+        "local": [
+          "discover=10.0.1.10",
+          "login=10.0.1.10",
+          "connect=10.0.1.10:4420"
+        ],
+        "maps": 1,
+        "ops": [
+          "S.discovery",
+          "S.registry",
+          "S.connect"
+        ],
+        "owner": "15d2cc7400010000",
+        "reply": {},
+        "rpc": "S",
+        "tries": 1,
+        "us": 3000
+      },
+      {
+        "code": "OK",
+        "creates": 1,
+        "maps": 1,
+        "mounts": [
+          "$CASE/block->$CASE/target:bind"
+        ],
+        "ops": [],
+        "owner": "15d2cc7400010000",
+        "reply": {},
+        "rpc": "P",
+        "tries": 1,
+        "us": 0
+      }
+    ]
+  }
+}

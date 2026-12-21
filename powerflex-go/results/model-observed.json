@@ -1,0 +1,85 @@
+{
+  "runs": {
+    "go-A.publisher": {
+      "defect": "",
+      "detected": "Mapping",
+      "distinct": null,
+      "expected": "Mapping",
+      "generated": null,
+      "module": "GoSnapshots"
+    },
+    "go-A.status": {
+      "defect": "",
+      "detected": "Mapping",
+      "distinct": null,
+      "expected": "Mapping",
+      "generated": null,
+      "module": "GoSnapshots"
+    },
+    "go-C.check": {
+      "defect": "",
+      "detected": "Receipt",
+      "distinct": null,
+      "expected": "Receipt",
+      "generated": null,
+      "module": "GoSnapshots"
+    },
+    "go-C.install": {
+      "defect": "",
+      "detected": "Receipt",
+      "distinct": null,
+      "expected": "Receipt",
+      "generated": null,
+      "module": "GoSnapshots"
+    },
+    "go-C.tail": {
+      "defect": "",
+      "detected": "Receipt",
+      "distinct": null,
+      "expected": "Receipt",
+      "generated": null,
+      "module": "GoSnapshots"
+    },
+    "go-S.connect": {
+      "defect": "",
+      "detected": "Staging",
+      "distinct": null,
+      "expected": "Staging",
+      "generated": null,
+      "module": "GoSnapshots"
+    },
+    "go-S.exists": {
+      "defect": "",
+      "detected": "Staging",
+      "distinct": null,
+      "expected": "Staging",
+      "generated": null,
+      "module": "GoSnapshots"
+    },
+    "go-S.registry": {
+      "defect": "",
+      "detected": "Staging",
+      "distinct": null,
+      "expected": "Staging",
+      "generated": null,
+      "module": "GoSnapshots"
+    },
+    "go-stale": {
+      "defect": "",
+      "detected": "Binding",
+      "distinct": null,
+      "expected": "Binding",
+      "generated": null,
+      "module": "GoSnapshots"
+    },
+    "observations": {
+      "defect": "",
+      "detected": "pass",
+      "distinct": 2569,
+      "expected": "pass",
+      "generated": 5138,
+      "module": "GoSnapshots"
+    }
+  },
+  "tlc_jar_sha256": "b6cd3c359d6b9f5ee8af6699fb8e0e87606cbbff644954fbe79fd8f4b68da6f7"
+}

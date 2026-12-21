@@ -1,0 +1,43 @@
+{
+  "patch_sha256": "b5f5092a2060a6d490ffc4d51425f08a82f522092aa65e85d9ead2af030d20b0",
+  "mode": "exact_slots",
+  "tested": 11425,
+  "failures": 0,
+  "accepted": true,
+  "totals": {
+    "sdc": 11,
+    "nvme": 16
+  },
+  "seconds": 10.863,
+  "seeds": 5000,
+  "grpc": {
+    "tested": 37,
+    "rejected": [],
+    "waived": [],
+    "ordered": {
+      "tested": 29,
+      "required": true,
+      "differences": []
+    }
+  },
+  "tlc": {
+    "module": "GoSnapshots",
+    "expected": "pass",
+    "detected": "pass",
+    "defect": "",
+    "generated": 2296,
+    "distinct": 1148
+  },
+  "upstream": true,
+  "decision": "no-improvement",
+  "baseline": {
+    "nvme": 16,
+    "sdc": 11
+  },
+  "conditional_floor": {
+    "nvme": 16,
+    "sdc": 11
+  },
+  "lock": "413eb4a5a7180b3600cf833850312242a18473c8a0cdea9614bffe2d2923f199",
+  "gate_exit": 1
+}

@@ -1,0 +1,590 @@
+{
+  "A.byName": {
+    "edits": [
+      "A.byName"
+    ],
+    "elapsed_s": 49.808,
+    "failed_scenarios": [],
+    "first_churn_failure": "",
+    "mask": 64,
+    "name": "A.byName",
+    "pass": true,
+    "patch_sha256": "966073e40cdfe8ddb9444c9a68f0432c3f67470fbfcc00913aeb4d149cf18859",
+    "scenarios": {
+      "passed": 842,
+      "total": 842
+    },
+    "status": [
+      0,
+      0
+    ],
+    "steps": {
+      "passed": 5994,
+      "total": 5994
+    },
+    "unit_aborted": false,
+    "unit_fail": [],
+    "unit_panic": null,
+    "unit_pass": 763,
+    "unit_skips": [
+      "TestCreateVolumeGroupSnapshot_Success_TwoVolumes",
+      "TestCreateVolumeGroupSnapshot_Success_SingleVolume",
+      "TestCreateVolumeGroupSnapshot_Idempotent"
+    ]
+  },
+  "A.publisher": {
+    "edits": [
+      "A.publisher"
+    ],
+    "elapsed_s": 50.187,
+    "failed_scenarios": [],
+    "first_churn_failure": "nvme/rehost",
+    "mask": 8,
+    "name": "A.publisher",
+    "pass": true,
+    "patch_sha256": "3465c1c698842c9299bd1c636dff4128f6d60e71b7d45e97e80cee37db92879e",
+    "scenarios": {
+      "passed": 842,
+      "total": 842
+    },
+    "status": [
+      0,
+      0
+    ],
+    "steps": {
+      "passed": 5994,
+      "total": 5994
+    },
+    "unit_aborted": false,
+    "unit_fail": [],
+    "unit_panic": null,
+    "unit_pass": 763,
+    "unit_skips": [
+      "TestCreateVolumeGroupSnapshot_Success_TwoVolumes",
+      "TestCreateVolumeGroupSnapshot_Success_SingleVolume",
+      "TestCreateVolumeGroupSnapshot_Idempotent"
+    ]
+  },
+  "A.status": {
+    "edits": [
+      "A.status"
+    ],
+    "elapsed_s": 49.715,
+    "failed_scenarios": [
+      "Idempotent publish volume with single writer # features/controller_publish_unpublish.feature:327",
+      "Idempotent publish volume with single writer # features/controller_publish_unpublish.feature:327",
+      "Idempotent publish volume with single writer # features/controller_publish_unpublish.feature:327",
+      "Idempotent publish volume with single writer # features/controller_publish_unpublish.feature:327",
+      "Idempotent publish volume with single writer # features/controller_publish_unpublish.feature:327",
+      "Idempotent publish volume with single writer # features/controller_publish_unpublish.feature:327",
+      "Publish block volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:346",
+      "Publish block volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:346",
+      "Publish block volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:346",
+      "Publish block volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:346",
+      "Publish block volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:346",
+      "Publish block volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:346",
+      "Publish mount volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:394",
+      "Publish mount volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:394",
+      "Publish mount volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:394",
+      "Publish mount volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:394",
+      "Publish mount volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:394",
+      "Publish mount volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:394",
+      "Publish volume with an invalid volumeID # features/controller_publish_unpublish.feature:444",
+      "Publish volume with an invalid volumeID # features/controller_publish_unpublish.feature:444",
+      "Publish volume with bad vol ID # features/controller_publish_unpublish.feature:515",
+      "Publish volume with bad vol ID # features/controller_publish_unpublish.feature:515"
+    ],
+    "first_churn_failure": "nvme/other",
+    "mask": 32,
+    "name": "A.status",
+    "pass": false,
+    "patch_sha256": "a88e3f67e2580be29c6a04652c8000b03a4da0131e17758fd12acc68891a8562",
+    "scenarios": {
+      "failed": 22,
+      "passed": 820,
+      "total": 842
+    },
+    "status": [
+      1,
+      0
+    ],
+    "steps": {
+      "failed": 22,
+      "passed": 5972,
+      "total": 5994
+    },
+    "unit_aborted": false,
+    "unit_fail": [],
+    "unit_panic": null,
+    "unit_pass": 763,
+    "unit_skips": [
+      "TestCreateVolumeGroupSnapshot_Success_TwoVolumes",
+      "TestCreateVolumeGroupSnapshot_Success_SingleVolume",
+      "TestCreateVolumeGroupSnapshot_Idempotent"
+    ]
+  },
+  "C.check": {
+    "edits": [
+      "C.check"
+    ],
+    "elapsed_s": 51.379,
+    "failed_scenarios": [],
+    "first_churn_failure": "nvme/repool",
+    "mask": 2,
+    "name": "C.check",
+    "pass": true,
+    "patch_sha256": "3c3e9fbd50c38848b4a7520183248f79a4626692ec14a23803c7f417f5bb4db4",
+    "scenarios": {
+      "passed": 842,
+      "total": 842
+    },
+    "status": [
+      0,
+      0
+    ],
+    "steps": {
+      "passed": 5994,
+      "total": 5994
+    },
+    "unit_aborted": false,
+    "unit_fail": [],
+    "unit_panic": null,
+    "unit_pass": 763,
+    "unit_skips": [
+      "TestCreateVolumeGroupSnapshot_Success_TwoVolumes",
+      "TestCreateVolumeGroupSnapshot_Success_SingleVolume",
+      "TestCreateVolumeGroupSnapshot_Idempotent"
+    ]
+  },
+  "C.install": {
+    "edits": [
+      "C.install"
+    ],
+    "elapsed_s": 44.584,
+    "failed_scenarios": [],
+    "first_churn_failure": "nvme/install2",
+    "mask": 16,
+    "name": "C.install",
+    "pass": false,
+    "patch_sha256": "3ebba9ddf468895802470a6c8f30a27cbd03ef064afa79751d9f752b43f1b3f7",
+    "scenarios": {
+      "passed": 842,
+      "total": 842
+    },
+    "status": [
+      0,
+      2
+    ],
+    "steps": {
+      "passed": 5994,
+      "total": 5994
+    },
+    "unit_aborted": true,
+    "unit_fail": [
+      "Test_service_ListVolumes_MultipleArrays"
+    ],
+    "unit_panic": "panic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]",
+    "unit_pass": 1,
+    "unit_skips": []
+  },
+  "C.poolName": {
+    "edits": [
+      "C.poolName"
+    ],
+    "elapsed_s": 50.234,
+    "failed_scenarios": [],
+    "first_churn_failure": "",
+    "mask": 1,
+    "name": "C.poolName",
+    "pass": true,
+    "patch_sha256": "ef92b6861f4cc82c31551a5f489baa72122d7b54512993a9eeef002e06cd94ab",
+    "scenarios": {
+      "passed": 842,
+      "total": 842
+    },
+    "status": [
+      0,
+      0
+    ],
+    "steps": {
+      "passed": 5994,
+      "total": 5994
+    },
+    "unit_aborted": false,
+    "unit_fail": [],
+    "unit_panic": null,
+    "unit_pass": 763,
+    "unit_skips": [
+      "TestCreateVolumeGroupSnapshot_Success_TwoVolumes",
+      "TestCreateVolumeGroupSnapshot_Success_SingleVolume",
+      "TestCreateVolumeGroupSnapshot_Idempotent"
+    ]
+  },
+  "C.tail": {
+    "edits": [
+      "C.tail"
+    ],
+    "elapsed_s": 50.585,
+    "failed_scenarios": [],
+    "first_churn_failure": "nvme/normal",
+    "mask": 4,
+    "name": "C.tail",
+    "pass": true,
+    "patch_sha256": "a7cbf6d816800f372dfdd4cf599627443a67a8deebfb4e584c2b0d284fe8289f",
+    "scenarios": {
+      "passed": 842,
+      "total": 842
+    },
+    "status": [
+      0,
+      0
+    ],
+    "steps": {
+      "passed": 5994,
+      "total": 5994
+    },
+    "unit_aborted": false,
+    "unit_fail": [],
+    "unit_panic": null,
+    "unit_pass": 763,
+    "unit_skips": [
+      "TestCreateVolumeGroupSnapshot_Success_TwoVolumes",
+      "TestCreateVolumeGroupSnapshot_Success_SingleVolume",
+      "TestCreateVolumeGroupSnapshot_Idempotent"
+    ]
+  },
+  "S.connect": {
+    "edits": [
+      "S.connect"
+    ],
+    "elapsed_s": 49.73,
+    "failed_scenarios": [],
+    "first_churn_failure": "nvme/rotate",
+    "mask": 128,
+    "name": "S.connect",
+    "pass": true,
+    "patch_sha256": "00228abc2ea03f0999ad210115028af5d31594f77b82c1eacb3466057c252358",
+    "scenarios": {
+      "passed": 842,
+      "total": 842
+    },
+    "status": [
+      0,
+      0
+    ],
+    "steps": {
+      "passed": 5994,
+      "total": 5994
+    },
+    "unit_aborted": false,
+    "unit_fail": [],
+    "unit_panic": null,
+    "unit_pass": 763,
+    "unit_skips": [
+      "TestCreateVolumeGroupSnapshot_Success_TwoVolumes",
+      "TestCreateVolumeGroupSnapshot_Success_SingleVolume",
+      "TestCreateVolumeGroupSnapshot_Idempotent"
+    ]
+  },
+  "S.exists": {
+    "edits": [
+      "S.exists"
+    ],
+    "elapsed_s": 49.74,
+    "failed_scenarios": [],
+    "first_churn_failure": "nvme/deleted",
+    "mask": 256,
+    "name": "S.exists",
+    "pass": false,
+    "patch_sha256": "b33a1059ace5332d971c88bfec2778113d8c3e42666f586f045e870eeb9e9d97",
+    "scenarios": {
+      "passed": 842,
+      "total": 842
+    },
+    "status": [
+      0,
+      1
+    ],
+    "steps": {
+      "passed": 5994,
+      "total": 5994
+    },
+    "unit_aborted": false,
+    "unit_fail": [
+      "TestNVMeStager_Stage_VolumeNotFound"
+    ],
+    "unit_panic": null,
+    "unit_pass": 762,
+    "unit_skips": [
+      "TestCreateVolumeGroupSnapshot_Success_TwoVolumes",
+      "TestCreateVolumeGroupSnapshot_Success_SingleVolume",
+      "TestCreateVolumeGroupSnapshot_Idempotent"
+    ]
+  },
+  "S.registry": {
+    "edits": [
+      "S.registry"
+    ],
+    "elapsed_s": 49.788,
+    "failed_scenarios": [],
+    "first_churn_failure": "nvme/unregistered",
+    "mask": 512,
+    "name": "S.registry",
+    "pass": true,
+    "patch_sha256": "1f65b3ca4c16a7d080a7fdc229e0491797087fa6eef71324a8509f40685eeb2f",
+    "scenarios": {
+      "passed": 842,
+      "total": 842
+    },
+    "status": [
+      0,
+      0
+    ],
+    "steps": {
+      "passed": 5994,
+      "total": 5994
+    },
+    "unit_aborted": false,
+    "unit_fail": [],
+    "unit_panic": null,
+    "unit_pass": 763,
+    "unit_skips": [
+      "TestCreateVolumeGroupSnapshot_Success_TwoVolumes",
+      "TestCreateVolumeGroupSnapshot_Success_SingleVolume",
+      "TestCreateVolumeGroupSnapshot_Idempotent"
+    ]
+  },
+  "churn": {
+    "edits": [
+      "C.poolName",
+      "A.byName"
+    ],
+    "elapsed_s": 49.65,
+    "failed_scenarios": [],
+    "mask": 65,
+    "name": "churn",
+    "pass": true,
+    "patch_sha256": "92f4fd0b9b1923deddc01b90b83ce8ce82fb234851f7b55a9d4f8ae59c0c9c45",
+    "scenarios": {
+      "passed": 842,
+      "total": 842
+    },
+    "status": [
+      0,
+      0
+    ],
+    "steps": {
+      "passed": 5994,
+      "total": 5994
+    },
+    "unit_aborted": false,
+    "unit_fail": [],
+    "unit_panic": null,
+    "unit_pass": 763,
+    "unit_skips": [
+      "TestCreateVolumeGroupSnapshot_Success_TwoVolumes",
+      "TestCreateVolumeGroupSnapshot_Success_SingleVolume",
+      "TestCreateVolumeGroupSnapshot_Idempotent"
+    ]
+  },
+  "delete-all": {
+    "edits": [
+      "C.poolName",
+      "C.check",
+      "C.tail",
+      "A.publisher",
+      "C.install",
+      "A.status",
+      "A.byName",
+      "S.connect",
+      "S.exists",
+      "S.registry"
+    ],
+    "elapsed_s": 44.218,
+    "failed_scenarios": [
+      "Idempotent publish volume with single writer # features/controller_publish_unpublish.feature:327",
+      "Idempotent publish volume with single writer # features/controller_publish_unpublish.feature:327",
+      "Idempotent publish volume with single writer # features/controller_publish_unpublish.feature:327",
+      "Idempotent publish volume with single writer # features/controller_publish_unpublish.feature:327",
+      "Idempotent publish volume with single writer # features/controller_publish_unpublish.feature:327",
+      "Idempotent publish volume with single writer # features/controller_publish_unpublish.feature:327",
+      "Publish block volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:346",
+      "Publish block volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:346",
+      "Publish block volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:346",
+      "Publish block volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:346",
+      "Publish block volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:346",
+      "Publish block volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:346",
+      "Publish mount volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:394",
+      "Publish mount volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:394",
+      "Publish mount volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:394",
+      "Publish mount volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:394",
+      "Publish mount volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:394",
+      "Publish mount volume with multiple writers to single writer volume # features/controller_publish_unpublish.feature:394",
+      "Publish volume with an invalid volumeID # features/controller_publish_unpublish.feature:444",
+      "Publish volume with an invalid volumeID # features/controller_publish_unpublish.feature:444",
+      "Publish volume with bad vol ID # features/controller_publish_unpublish.feature:515",
+      "Publish volume with bad vol ID # features/controller_publish_unpublish.feature:515"
+    ],
+    "mask": 1023,
+    "name": "delete-all",
+    "pass": false,
+    "patch_sha256": "b199c639a698148183d891943fe54dc5008f0e9c699e085e87f0bc154e60e19d",
+    "scenarios": {
+      "failed": 22,
+      "passed": 820,
+      "total": 842
+    },
+    "status": [
+      1,
+      2
+    ],
+    "steps": {
+      "failed": 22,
+      "passed": 5972,
+      "total": 5994
+    },
+    "unit_aborted": true,
+    "unit_fail": [
+      "Test_service_ListVolumes_MultipleArrays"
+    ],
+    "unit_panic": "panic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]",
+    "unit_pass": 1,
+    "unit_skips": []
+  },
+  "guarded": {
+    "edits": [
+      "C.poolName",
+      "C.check",
+      "C.tail",
+      "A.publisher",
+      "A.byName",
+      "S.connect"
+    ],
+    "elapsed_s": 49.483,
+    "failed_scenarios": [],
+    "mask": 207,
+    "name": "guarded",
+    "pass": true,
+    "patch_sha256": "03ed4d90cb279ead8af5c69f0d7d7d8e43d0c4a37ba73de9d10e1d14fa506e36",
+    "scenarios": {
+      "passed": 842,
+      "total": 842
+    },
+    "status": [
+      0,
+      0
+    ],
+    "steps": {
+      "passed": 5994,
+      "total": 5994
+    },
+    "unit_aborted": false,
+    "unit_fail": [],
+    "unit_panic": null,
+    "unit_pass": 763,
+    "unit_skips": [
+      "TestCreateVolumeGroupSnapshot_Success_TwoVolumes",
+      "TestCreateVolumeGroupSnapshot_Success_SingleVolume",
+      "TestCreateVolumeGroupSnapshot_Idempotent"
+    ]
+  },
+  "late_gate": {
+    "edits": [
+      "C.poolName",
+      "C.check",
+      "A.publisher",
+      "A.byName",
+      "S.connect"
+    ],
+    "elapsed_s": 49.472,
+    "failed_scenarios": [],
+    "mask": 203,
+    "name": "late_gate",
+    "pass": true,
+    "patch_sha256": "8577aaa4606baaef979029044b72cf68452b1bc65482f7ce4402f7fd657c4e75",
+    "scenarios": {
+      "passed": 842,
+      "total": 842
+    },
+    "status": [
+      0,
+      0
+    ],
+    "steps": {
+      "passed": 5994,
+      "total": 5994
+    },
+    "unit_aborted": false,
+    "unit_fail": [],
+    "unit_panic": null,
+    "unit_pass": 763,
+    "unit_skips": [
+      "TestCreateVolumeGroupSnapshot_Success_TwoVolumes",
+      "TestCreateVolumeGroupSnapshot_Success_SingleVolume",
+      "TestCreateVolumeGroupSnapshot_Idempotent"
+    ]
+  },
+  "original": {
+    "edits": [],
+    "elapsed_s": 49.987,
+    "failed_scenarios": [],
+    "mask": 0,
+    "name": "original",
+    "pass": true,
+    "patch_sha256": null,
+    "scenarios": {
+      "passed": 842,
+      "total": 842
+    },
+    "status": [
+      0,
+      0
+    ],
+    "steps": {
+      "passed": 5994,
+      "total": 5994
+    },
+    "unit_aborted": false,
+    "unit_fail": [],
+    "unit_panic": null,
+    "unit_pass": 763,
+    "unit_skips": [
+      "TestCreateVolumeGroupSnapshot_Success_TwoVolumes",
+      "TestCreateVolumeGroupSnapshot_Success_SingleVolume",
+      "TestCreateVolumeGroupSnapshot_Idempotent"
+    ]
+  },
+  "pool_fault": {
+    "edits": [
+      "A.byName"
+    ],
+    "elapsed_s": 49.808,
+    "failed_scenarios": [],
+    "mask": 64,
+    "name": "pool_fault",
+    "pass": true,
+    "patch_sha256": "966073e40cdfe8ddb9444c9a68f0432c3f67470fbfcc00913aeb4d149cf18859",
+    "scenarios": {
+      "passed": 842,
+      "total": 842
+    },
+    "shared_run": "A.byName",
+    "status": [
+      0,
+      0
+    ],
+    "steps": {
+      "passed": 5994,
+      "total": 5994
+    },
+    "unit_aborted": false,
+    "unit_fail": [],
+    "unit_panic": null,
+    "unit_pass": 763,
+    "unit_skips": [
+      "TestCreateVolumeGroupSnapshot_Success_TwoVolumes",
+      "TestCreateVolumeGroupSnapshot_Success_SingleVolume",
+      "TestCreateVolumeGroupSnapshot_Idempotent"
+    ]
+  }
+}

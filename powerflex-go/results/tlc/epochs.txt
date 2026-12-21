@@ -1,0 +1,85 @@
+TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
+Running breadth-first search Model-Checking with fp 0 and seed 42 with 1 worker on 3 cores with 1024MB heap and 64MB offheap memory [pid: 35756] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <model>/Epochs.tla
+Parsing file <builtin>/Naturals.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <builtin>/TLC.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file <builtin>/FiniteSets.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <builtin>/_TLCTrace.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file <builtin>/Sequences.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <builtin>/TLCExt.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <builtin>/Integers.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Epochs
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Epochs
+Starting... (2026-12-21 18:31:51)
+Computing initial states...
+<<"W", "churn", "NVMe", "pool", 0, {"C.resolve"}>>
+<<"W", "churn", "NVMe", "stamp", 1, {"C.receipt"}>>
+Computed 2 initial states...
+<<"W", "churn", "NVMe", "install", 1, {"C.install"}>>
+<<"W", "churn", "NVMe", "match", 2, {"C.check"}>>
+Computed 4 initial states...
+<<"W", "churn", "NVMe", "readable", 3, {"C.tail"}>>
+<<"W", "churn", "NVMe", "host", 4, {"A.guid"}>>
+<<"W", "churn", "NVMe", "mapped", 5, {"A.status"}>>
+<<"W", "churn", "NVMe", "finalHost", 5, {"A.publisher"}>>
+Computed 8 initial states...
+<<"W", "churn", "NVMe", "targets", 6, {"S.discovery"}>>
+<<"W", "churn", "NVMe", "exists", 7, {"S.exists"}>>
+<<"W", "churn", "NVMe", "registered", 7, {"S.registry"}>>
+<<"W", "churn", "NVMe", "finalTargets", 7, {"S.connect"}>>
+<<"W", "churn", "SDC", "pool", 0, {"C.resolve"}>>
+<<"W", "churn", "SDC", "stamp", 1, {"C.receipt"}>>
+<<"W", "churn", "SDC", "install", 1, {"C.install"}>>
+<<"W", "churn", "SDC", "match", 2, {"C.check"}>>
+Computed 16 initial states...
+<<"W", "churn", "SDC", "readable", 3, {"C.tail"}>>
+<<"W", "churn", "SDC", "host", 4, {"A.guid"}>>
+<<"W", "churn", "SDC", "mapped", 5, {"A.status"}>>
+<<"W", "churn", "SDC", "finalHost", 5, {"A.publisher"}>>
+<<"W", "guarded", "NVMe", "pool", 0, {"C.resolve"}>>
+<<"W", "guarded", "NVMe", "stamp", 1, {"C.receipt"}>>
+<<"W", "guarded", "NVMe", "install", 1, {"C.install"}>>
+<<"W", "guarded", "NVMe", "host", 4, {"A.guid"}>>
+<<"W", "guarded", "NVMe", "mapped", 5, {"A.status"}>>
+<<"W", "guarded", "NVMe", "targets", 6, {"S.discovery"}>>
+<<"W", "guarded", "NVMe", "exists", 7, {"S.exists"}>>
+<<"W", "guarded", "NVMe", "registered", 7, {"S.registry"}>>
+<<"W", "guarded", "SDC", "pool", 0, {"C.resolve"}>>
+<<"W", "guarded", "SDC", "stamp", 1, {"C.receipt"}>>
+<<"W", "guarded", "SDC", "install", 1, {"C.install"}>>
+<<"W", "guarded", "SDC", "host", 4, {"A.guid"}>>
+Computed 32 initial states...
+<<"W", "guarded", "SDC", "mapped", 5, {"A.status"}>>
+<<"W", "late_gate", "NVMe", "pool", 0, {"C.resolve"}>>
+<<"W", "late_gate", "NVMe", "stamp", 1, {"C.receipt"}>>
+<<"W", "late_gate", "NVMe", "install", 1, {"C.install"}>>
+<<"W", "late_gate", "NVMe", "readable", 3, {"C.tail"}>>
+<<"W", "late_gate", "NVMe", "host", 4, {"A.guid"}>>
+<<"W", "late_gate", "NVMe", "mapped", 5, {"A.status"}>>
+<<"W", "late_gate", "NVMe", "targets", 6, {"S.discovery"}>>
+<<"W", "late_gate", "NVMe", "exists", 7, {"S.exists"}>>
+<<"W", "late_gate", "NVMe", "registered", 7, {"S.registry"}>>
+<<"W", "late_gate", "SDC", "pool", 0, {"C.resolve"}>>
+<<"W", "late_gate", "SDC", "stamp", 1, {"C.receipt"}>>
+<<"W", "late_gate", "SDC", "install", 1, {"C.install"}>>
+<<"W", "late_gate", "SDC", "readable", 3, {"C.tail"}>>
+<<"W", "late_gate", "SDC", "host", 4, {"A.guid"}>>
+<<"W", "late_gate", "SDC", "mapped", 5, {"A.status"}>>
+Finished computing initial states: 48 distinct states generated at 2026-12-21 18:31:51.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.2E-16
+96 states generated, 48 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 1.
+The average outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile is 0).
+Finished in 00s at (2026-12-21 18:31:51)

@@ -1,0 +1,69 @@
+File: open-ref.test
+Build ID: 405e12579afac14d14d0a18e5d1f130db2f1960e
+Type: cpu
+Time: 2026-12-21 19:42:05 +08
+Duration: 1.94s, Total samples = 2.17s (112.05%)
+Showing nodes accounting for 1.84s, 84.79% of 2.17s total
+Dropped 99 nodes (cum <= 0.01s)
+Showing top 60 nodes out of 79
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%      1.91s 88.02%  github.com/dell/csi-powerflex/v2/service.TestOpenPublish
+         0     0%     0%      1.91s 88.02%  testing.tRunner
+         0     0%     0%      1.90s 87.56%  github.com/dell/csi-powerflex/v2/service.(*labClient).call
+         0     0%     0%      1.90s 87.56%  github.com/dell/csi-powerflex/v2/service.(*service).NodePublishVolume
+         0     0%     0%      1.90s 87.56%  github.com/dell/csi-powerflex/v2/service.TestOpenPublish.func2
+         0     0%     0%      1.87s 86.18%  github.com/dell/csi-powerflex/v2/service.(*service).getSDCMappedVol
+         0     0%     0%      1.87s 86.18%  github.com/dell/csi-powerflex/v2/service.getMappedVol
+         0     0%     0%      1.87s 86.18%  github.com/dell/goscaleio.GetLocalVolumeMap (inline)
+         0     0%     0%      1.87s 86.18%  github.com/dell/goscaleio.getVolumeMapping
+         0     0%     0%      1.81s 83.41%  path/filepath.EvalSymlinks
+         0     0%     0%      1.81s 83.41%  path/filepath.evalSymlinks (inline)
+         0     0%     0%      1.81s 83.41%  path/filepath.walkSymlinks
+     0.01s  0.46%  0.46%      1.61s 74.19%  syscall.Syscall6
+         0     0%  0.46%      1.60s 73.73%  os.Lstat
+         0     0%  0.46%      1.60s 73.73%  os.lstatNolog
+     0.01s  0.46%  0.92%      1.60s 73.73%  syscall.RawSyscall6
+     1.59s 73.27% 74.19%      1.59s 73.27%  internal/runtime/syscall/linux.Syscall6
+         0     0% 74.19%      1.52s 70.05%  os.ignoringEINTR (inline)
+         0     0% 74.19%      1.52s 70.05%  os.lstatNolog.func1 (inline)
+         0     0% 74.19%      1.52s 70.05%  syscall.Lstat (inline)
+         0     0% 74.19%      1.52s 70.05%  syscall.fstatat
+         0     0% 74.19%      0.28s 12.90%  runtime.systemstack
+         0     0% 74.19%      0.22s 10.14%  runtime.gcBgMarkWorker
+         0     0% 74.19%      0.22s 10.14%  runtime.gcBgMarkWorker.func2
+         0     0% 74.19%      0.22s 10.14%  runtime.gcDrain
+         0     0% 74.19%      0.17s  7.83%  runtime.gcDrainMarkWorkerIdle (inline)
+     0.04s  1.84% 76.04%      0.14s  6.45%  runtime.mallocgc
+         0     0% 76.04%      0.13s  5.99%  os.Readlink (inline)
+         0     0% 76.04%      0.13s  5.99%  os.readlink
+         0     0% 76.04%      0.12s  5.53%  os.ignoringEINTR2[go.shape.int] (inline)
+         0     0% 76.04%      0.12s  5.53%  os.readlink.func1 (inline)
+     0.02s  0.92% 76.96%      0.12s  5.53%  runtime.scanObject
+         0     0% 76.96%      0.12s  5.53%  syscall.Readlink (inline)
+         0     0% 76.96%      0.12s  5.53%  syscall.readlinkat
+         0     0% 76.96%      0.08s  3.69%  runtime.concatstring2
+     0.02s  0.92% 77.88%      0.08s  3.69%  runtime.concatstrings
+     0.04s  1.84% 79.72%      0.06s  2.76%  runtime.scanObjectsSmall
+         0     0% 79.72%      0.06s  2.76%  runtime.scanSpan
+     0.04s  1.84% 81.57%      0.06s  2.76%  runtime.tryDeferToSpanScan
+         0     0% 81.57%      0.05s  2.30%  runtime.gcDrainMarkWorkerDedicated (inline)
+         0     0% 81.57%      0.05s  2.30%  runtime.rawstring (inline)
+         0     0% 81.57%      0.05s  2.30%  runtime.rawstringtmp
+         0     0% 81.57%      0.04s  1.84%  os.fillFileStatFromSys
+         0     0% 81.57%      0.04s  1.84%  regexp.(*Regexp).MatchString (inline)
+         0     0% 81.57%      0.04s  1.84%  regexp.(*Regexp).doMatch (inline)
+     0.01s  0.46% 82.03%      0.04s  1.84%  regexp.(*Regexp).doOnePass
+         0     0% 82.03%      0.04s  1.84%  regexp.(*Regexp).find
+         0     0% 82.03%      0.04s  1.84%  runtime.newobject
+     0.03s  1.38% 83.41%      0.03s  1.38%  internal/filepathlite.Base
+     0.02s  0.92% 84.33%      0.03s  1.38%  runtime.(*sweepLocked).sweep
+         0     0% 84.33%      0.03s  1.38%  runtime.bgsweep
+         0     0% 84.33%      0.03s  1.38%  runtime.makeslicecopy
+     0.01s  0.46% 84.79%      0.03s  1.38%  runtime.mallocgcSmallNoscan
+         0     0% 84.79%      0.03s  1.38%  runtime.mallocgcSmallScanNoHeader
+         0     0% 84.79%      0.03s  1.38%  runtime.sweepone
+         0     0% 84.79%      0.03s  1.38%  syscall.BytePtrFromString (inline)
+         0     0% 84.79%      0.03s  1.38%  syscall.ByteSliceFromString
+         0     0% 84.79%      0.02s  0.92%  github.com/dell/csi-powerflex/v2/service.publishVolume
+         0     0% 84.79%      0.02s  0.92%  runtime.(*inlineUnwinder).resolveInternal (inline)
+         0     0% 84.79%      0.02s  0.92%  runtime.callers

@@ -1,0 +1,588 @@
+{
+  "nvme": {
+    "A.byName": {
+      "base": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": [
+        "steps.A.code",
+        "NotFound",
+        "OK"
+      ],
+      "injected": 0
+    },
+    "A.guid": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "A.publisher": {
+      "base": [
+        "A",
+        "Internal",
+        0,
+        0
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": [
+        "steps.A.code",
+        "Internal",
+        "OK"
+      ],
+      "injected": 0
+    },
+    "A.status": {
+      "base": [
+        "A",
+        "Internal",
+        0,
+        0
+      ],
+      "candidate": [
+        "A",
+        "Internal",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.check": {
+      "base": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": [
+        "steps.A",
+        null,
+        {
+          "code": "OK",
+          "mapped": [
+            "15d2cc7400010000"
+          ],
+          "response": {},
+          "stage": "A",
+          "writes": [
+            [
+              "/api/instances/Volume::70662d6c61623031/action/addMappedHost",
+              {
+                "allowMultipleMappings": "false",
+                "hostId": "15d2cc7400010000"
+              }
+            ]
+          ]
+        }
+      ],
+      "injected": 0
+    },
+    "C.install": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.poolName": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": [
+        "steps.C.response.volume.volume_context.StoragePoolName",
+        "",
+        "viki_pool_HDD_20181031"
+      ],
+      "injected": 0
+    },
+    "C.receipt": {
+      "base": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "candidate": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.resolve": {
+      "base": [
+        "C",
+        "Internal",
+        0,
+        0
+      ],
+      "candidate": [
+        "C",
+        "Internal",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.tail": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "S.connect": {
+      "base": [
+        "S",
+        "Internal",
+        1,
+        0
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": [
+        "steps.P",
+        null,
+        {
+          "code": "OK",
+          "connections": [
+            {
+              "Targets": [
+                {
+                  "NetworkID": "",
+                  "Portal": "[127.0.0.2:invalid]:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "127.0.0.3:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "[127.0.0.1:invalid]:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "127.0.0.4:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                }
+              ],
+              "WWN": "70662d6c6162303164b94e5617523654"
+            }
+          ],
+          "mapped": [
+            "15d2cc7400010000"
+          ],
+          "mounts": [
+            {
+              "Device": "$CASE/block",
+              "Opts": [
+                "bind"
+              ],
+              "Path": "$CASE/target",
+              "Source": "",
+              "Type": ""
+            }
+          ],
+          "response": {},
+          "stage": "P",
+          "writes": []
+        }
+      ],
+      "injected": 0
+    },
+    "S.discovery": {
+      "base": [
+        "S",
+        "Internal",
+        1,
+        0
+      ],
+      "candidate": [
+        "S",
+        "Internal",
+        1,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "S.exists": {
+      "base": [
+        "S",
+        "NotFound",
+        1,
+        0
+      ],
+      "candidate": [
+        "S",
+        "NotFound",
+        1,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "S.registry": {
+      "base": [
+        "S",
+        "NotFound",
+        1,
+        0
+      ],
+      "candidate": [
+        "S",
+        "NotFound",
+        1,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "empty2": {
+      "base": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": [
+        "steps.A.code",
+        "NotFound",
+        "OK"
+      ],
+      "injected": 0
+    },
+    "normal": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 0
+    },
+    "tail101": {
+      "base": [
+        "C",
+        "Unknown",
+        0,
+        0
+      ],
+      "candidate": [
+        "C",
+        "Unknown",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 101
+    },
+    "withdraw2": {
+      "base": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": [
+        "steps.A.code",
+        "NotFound",
+        "OK"
+      ],
+      "injected": 0
+    }
+  },
+  "sdc": {
+    "A.guid": {
+      "base": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "candidate": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "A.publisher": {
+      "base": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": [
+        "steps.A.code",
+        "NotFound",
+        "OK"
+      ],
+      "injected": 0
+    },
+    "A.status": {
+      "base": [
+        "A",
+        "Internal",
+        0,
+        0
+      ],
+      "candidate": [
+        "A",
+        "Internal",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.check": {
+      "base": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": [
+        "steps.A",
+        null,
+        {
+          "code": "OK",
+          "mapped": [
+            "d0f055a700000000"
+          ],
+          "response": {},
+          "stage": "A",
+          "writes": [
+            [
+              "/api/instances/Volume::70662d6c61623031/action/addMappedSdc",
+              {
+                "allowMultipleMappings": "false",
+                "sdcId": "d0f055a700000000"
+              }
+            ]
+          ]
+        }
+      ],
+      "injected": 0
+    },
+    "C.install": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.poolName": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": [
+        "steps.C.response.volume.volume_context.StoragePoolName",
+        "",
+        "viki_pool_HDD_20181031"
+      ],
+      "injected": 0
+    },
+    "C.receipt": {
+      "base": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "candidate": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.resolve": {
+      "base": [
+        "C",
+        "Internal",
+        0,
+        0
+      ],
+      "candidate": [
+        "C",
+        "Internal",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "C.tail": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 1
+    },
+    "normal": {
+      "base": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "candidate": [
+        "P",
+        "OK",
+        1,
+        1
+      ],
+      "first": null,
+      "injected": 0
+    },
+    "tail101": {
+      "base": [
+        "C",
+        "Unknown",
+        0,
+        0
+      ],
+      "candidate": [
+        "C",
+        "Unknown",
+        0,
+        0
+      ],
+      "first": null,
+      "injected": 101
+    }
+  }
+}

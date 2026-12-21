@@ -1,0 +1,25 @@
+--- a/service/controller.go
++++ b/service/controller.go
+@@ -811,6 +811,11 @@
+ 			return nil, status.Errorf(codes.Unavailable,
+ 				"error retrieving volume details: %s", err.Error())
+ 		}
++		// CreateVolume records the exact pool ID it resolved in volumeParam.
++		// Keep the original path for duplicate creates and unconfirmed IDs.
++		freshBlock := createResp != nil && pdID == "" && !zoneTopology &&
++			accTypeIsBlock(req.GetVolumeCapabilities()) && volumeParam.StoragePoolID != "" &&
++			volumeParam.StoragePoolID == vol.StoragePoolID
+ 		vi := s.getCSIVolume(vol, systemID)
+ 		vi.AccessibleTopology = volumeTopology
+ 
+@@ -847,6 +852,10 @@
+ 		}
+ 		s.clearCache()
+ 
++		// The experimental contract treats the receipt read as sufficient.
++		if freshBlock {
++			return csiResp, nil
++		}
+ 		volumeID := getVolumeIDFromCsiVolumeID(vi.VolumeId)
+ 		vol, err = getVolByIDFunc(s, volumeID, systemID)
+ 

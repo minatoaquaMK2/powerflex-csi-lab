@@ -1,0 +1,44 @@
+{
+  "cost": {
+    "nvme": 16,
+    "sdc": 11
+  },
+  "edits": [],
+  "grpc": 37,
+  "mask": 0,
+  "mode": "exact_slots",
+  "ordered": 29,
+  "retained": 0,
+  "tested": 24250,
+  "tlc": 0,
+  "trials": 10,
+  "upstream": {
+    "edits": [],
+    "elapsed_s": 50.156,
+    "failed_scenarios": [],
+    "mask": 0,
+    "name": "winner-upstream",
+    "pass": true,
+    "patch_sha256": null,
+    "scenarios": {
+      "passed": 842,
+      "total": 842
+    },
+    "status": [
+      0,
+      0
+    ],
+    "steps": {
+      "passed": 5994,
+      "total": 5994
+    },
+    "unit_fail": [],
+    "unit_pass": 763,
+    "unit_skips": [
+      "TestCreateVolumeGroupSnapshot_Success_TwoVolumes",
+      "TestCreateVolumeGroupSnapshot_Success_SingleVolume",
+      "TestCreateVolumeGroupSnapshot_Idempotent"
+    ]
+  },
+  "winner": null
+}

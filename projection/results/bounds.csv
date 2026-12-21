@@ -1,0 +1,17 @@
+profile,protocol,worlds,subsets,Create,ControllerPublish,NodeStage,NodePublish,min,reads
+guarded,SDC,192,32,4,3,0,0,7,C.pool C.detail C.system A.hosts A.detail
+guarded,NVMe,1536,256,4,3,3,0,10,C.pool C.detail C.system A.hosts A.detail S.targets S.detail S.system
+late_gate,SDC,384,64,5,3,0,0,8,C.pool C.detail C.system C.tail A.hosts A.detail
+late_gate,NVMe,3072,512,5,3,3,0,11,C.pool C.detail C.system C.tail A.hosts A.detail S.targets S.detail S.system
+registry_epoch,SDC,192,32,4,3,0,0,7,C.pool C.detail C.system A.hosts A.detail
+registry_epoch,NVMe,768,256,4,3,2,0,9,C.pool C.detail C.system A.hosts A.detail S.targets S.detail
+trusted_system,SDC,96,32,3,3,0,0,6,C.pool C.detail A.hosts A.detail
+trusted_system,NVMe,384,256,3,3,2,0,8,C.pool C.detail A.hosts A.detail S.targets S.detail
+exclusive_C_A,SDC,48,32,4,2,0,0,6,C.pool C.detail C.system A.hosts
+exclusive_C_A,NVMe,384,256,4,2,3,0,9,C.pool C.detail C.system A.hosts S.targets S.detail S.system
+pin_A_S,SDC,192,32,4,3,0,0,7,C.pool C.detail C.system A.hosts A.detail
+pin_A_S,NVMe,768,256,4,3,2,0,9,C.pool C.detail C.system A.hosts A.detail S.targets S.system
+both_leases,SDC,48,32,4,2,0,0,6,C.pool C.detail C.system A.hosts
+both_leases,NVMe,192,256,4,2,2,0,8,C.pool C.detail C.system A.hosts S.targets S.system
+trusted_plus_leases,SDC,24,32,3,2,0,0,5,C.pool C.detail A.hosts
+trusted_plus_leases,NVMe,48,256,3,2,1,0,6,C.pool C.detail A.hosts S.targets

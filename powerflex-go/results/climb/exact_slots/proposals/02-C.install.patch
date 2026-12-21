@@ -1,0 +1,17 @@
+--- a/service/service.go
++++ b/service/service.go
+@@ -1799,7 +1799,13 @@
+ func (s *service) getCSIVolume(vol *siotypes.Volume, systemID string) *csi.Volume {
+ 	// Get storage pool name; add to cache of ID to Name if not present
+ 	storagePoolName := s.getStoragePoolNameFromID(systemID, vol.StoragePoolID)
+-	installationID, err := s.getArrayInstallationID(systemID)
++	var err error
++	var installationID string
++	if true {
++		installationID = s.systems[systemID].System.InstallID
++	} else {
++		installationID, err = s.getArrayInstallationID(systemID)
++	}
+ 	if err != nil {
+ 		csmlog.Infof("getCSIVolume error system not found: %s with error: %v\n", systemID, err)
+ 	}

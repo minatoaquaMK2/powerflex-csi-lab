@@ -1,0 +1,5 @@
+driver/** -text
+powerflex-go/** -text
+powerflex-open/** -text
+projection/** -text
+docs/*.html -text

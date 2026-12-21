@@ -1,0 +1,7 @@
+{
+  "grpcio-tools": "1.86.1",
+  "protobuf": "7.37.1",
+  "descriptor_bytes": 413,
+  "sha256": "680c2074f0c279e6780c2f83c4a27d56cf9f9a9c2d98e0bcf257a5d6a5495d67",
+  "identical": true
+}

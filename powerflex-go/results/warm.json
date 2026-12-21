@@ -1,0 +1,202 @@
+{
+  "churn": {
+    "nvme": {
+      "base_calls": 961,
+      "calls": 896,
+      "cold": [
+        6,
+        4,
+        4,
+        0
+      ],
+      "response_bytes": 4457152,
+      "volumes": 64,
+      "warm": [
+        6,
+        4,
+        4,
+        0
+      ],
+      "warm_cost": 14
+    },
+    "sdc": {
+      "base_calls": 641,
+      "calls": 640,
+      "cold": [
+        6,
+        4,
+        0,
+        0
+      ],
+      "response_bytes": 3059840,
+      "volumes": 64,
+      "warm": [
+        6,
+        4,
+        0,
+        0
+      ],
+      "warm_cost": 10
+    }
+  },
+  "guarded": {
+    "nvme": {
+      "base_calls": 961,
+      "calls": 640,
+      "cold": [
+        4,
+        3,
+        3,
+        0
+      ],
+      "response_bytes": 2931392,
+      "volumes": 64,
+      "warm": [
+        4,
+        3,
+        3,
+        0
+      ],
+      "warm_cost": 10
+    },
+    "sdc": {
+      "base_calls": 641,
+      "calls": 448,
+      "cold": [
+        4,
+        3,
+        0,
+        0
+      ],
+      "response_bytes": 1878848,
+      "volumes": 64,
+      "warm": [
+        4,
+        3,
+        0,
+        0
+      ],
+      "warm_cost": 7
+    }
+  },
+  "late_gate": {
+    "nvme": {
+      "base_calls": 961,
+      "calls": 704,
+      "cold": [
+        5,
+        3,
+        3,
+        0
+      ],
+      "response_bytes": 2992640,
+      "volumes": 64,
+      "warm": [
+        5,
+        3,
+        3,
+        0
+      ],
+      "warm_cost": 11
+    },
+    "sdc": {
+      "base_calls": 641,
+      "calls": 512,
+      "cold": [
+        5,
+        3,
+        0,
+        0
+      ],
+      "response_bytes": 1940096,
+      "volumes": 64,
+      "warm": [
+        5,
+        3,
+        0,
+        0
+      ],
+      "warm_cost": 8
+    }
+  },
+  "original": {
+    "nvme": {
+      "base_calls": 961,
+      "calls": 961,
+      "cold": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "response_bytes": 5307697,
+      "volumes": 64,
+      "warm": [
+        6,
+        5,
+        4,
+        0
+      ],
+      "warm_cost": 15
+    },
+    "sdc": {
+      "base_calls": 641,
+      "calls": 641,
+      "cold": [
+        7,
+        4,
+        0,
+        0
+      ],
+      "response_bytes": 3064113,
+      "volumes": 64,
+      "warm": [
+        6,
+        4,
+        0,
+        0
+      ],
+      "warm_cost": 10
+    }
+  },
+  "pool_fault": {
+    "nvme": {
+      "base_calls": 961,
+      "calls": 897,
+      "cold": [
+        7,
+        4,
+        4,
+        0
+      ],
+      "response_bytes": 4461425,
+      "volumes": 64,
+      "warm": [
+        6,
+        4,
+        4,
+        0
+      ],
+      "warm_cost": 14
+    },
+    "sdc": {
+      "base_calls": 641,
+      "calls": 641,
+      "cold": [
+        7,
+        4,
+        0,
+        0
+      ],
+      "response_bytes": 3064113,
+      "volumes": 64,
+      "warm": [
+        6,
+        4,
+        0,
+        0
+      ],
+      "warm_cost": 10
+    }
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "nvme": {
+    "calls": 331,
+    "cases": 21,
+    "differences": {
+      "A.byName": {
+        "base": [
+          "A",
+          "NotFound",
+          0,
+          0
+        ],
+        "candidate": [
+          "P",
+          "OK",
+          1,
+          1
+        ],
+        "first": [
+          "code",
+          "NotFound",
+          "OK"
+        ]
+      },
+      "A.publisher": {
+        "base": [
+          "A",
+          "Internal",
+          0,
+          0
+        ],
+        "candidate": [
+          "P",
+          "OK",
+          1,
+          1
+        ],
+        "first": [
+          "code",
+          "Internal",
+          "OK"
+        ]
+      },
+      "C.poolName": {
+        "base": [
+          "P",
+          "OK",
+          1,
+          1
+        ],
+        "candidate": [
+          "P",
+          "OK",
+          1,
+          1
+        ],
+        "first": [
+          "response.volume.volume_context.StoragePoolName",
+          "",
+          "viki_pool_HDD_20181031"
+        ]
+      }
+    },
+    "errors": {
+      "A.map": [
+        "A",
+        "Internal",
+        0,
+        0
+      ],
+      "A.status": [
+        "A",
+        "Internal",
+        0,
+        0
+      ],
+      "C.check": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "C.commit": [
+        "C",
+        "Internal",
+        0,
+        0
+      ],
+      "C.receipt": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "C.resolve": [
+        "C",
+        "Internal",
+        0,
+        0
+      ],
+      "S.connect": [
+        "S",
+        "Internal",
+        1,
+        0
+      ],
+      "S.discovery": [
+        "S",
+        "Internal",
+        1,
+        0
+      ],
+      "S.exists": [
+        "S",
+        "NotFound",
+        1,
+        0
+      ],
+      "S.registry": [
+        "S",
+        "NotFound",
+        1,
+        0
+      ],
+      "tail101": [
+        "C",
+        "Unknown",
+        0,
+        0
+      ]
+    },
+    "injections": 116
+  },
+  "sdc": {
+    "calls": 230,
+    "cases": 16,
+    "differences": {
+      "A.publisher": {
+        "base": [
+          "A",
+          "NotFound",
+          0,
+          0
+        ],
+        "candidate": [
+          "P",
+          "OK",
+          1,
+          1
+        ],
+        "first": [
+          "code",
+          "NotFound",
+          "OK"
+        ]
+      },
+      "C.poolName": {
+        "base": [
+          "P",
+          "OK",
+          1,
+          1
+        ],
+        "candidate": [
+          "P",
+          "OK",
+          1,
+          1
+        ],
+        "first": [
+          "response.volume.volume_context.StoragePoolName",
+          "",
+          "viki_pool_HDD_20181031"
+        ]
+      }
+    },
+    "errors": {
+      "A.guid": [
+        "A",
+        "NotFound",
+        0,
+        0
+      ],
+      "A.map": [
+        "A",
+        "Internal",
+        0,
+        0
+      ],
+      "A.status": [
+        "A",
+        "Internal",
+        0,
+        0
+      ],
+      "C.check": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "C.commit": [
+        "C",
+        "Internal",
+        0,
+        0
+      ],
+      "C.receipt": [
+        "C",
+        "Unavailable",
+        0,
+        0
+      ],
+      "C.resolve": [
+        "C",
+        "Internal",
+        0,
+        0
+      ],
+      "tail101": [
+        "C",
+        "Unknown",
+        0,
+        0
+      ]
+    },
+    "injections": 112
+  }
+}

@@ -1,0 +1,1464 @@
+{
+  "churn": {
+    "nvme": {
+      "calls": 14,
+      "posts": 2,
+      "responses_bytes": 69637,
+      "sdk": 14,
+      "steps": [
+        {
+          "code": "OK",
+          "http": [
+            {
+              "bytes": 4273,
+              "method": "GET",
+              "path": "/api/types/StoragePool/instances",
+              "status": 200
+            },
+            {
+              "body": {
+                "name": "pf-lab01",
+                "protectionDomainId": "14dbbf5617523654",
+                "storagePoolId": "e65f9c2700000000",
+                "volumeSizeInKb": "8388608",
+                "volumeType": "ThinProvisioned"
+              },
+              "bytes": 26,
+              "method": "POST",
+              "path": "/api/types/Volume/instances",
+              "status": 200
+            },
+            {
+              "bytes": 955,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            },
+            {
+              "bytes": 9921,
+              "method": "GET",
+              "path": "/api/types/System/instances",
+              "status": 200
+            },
+            {
+              "bytes": 4273,
+              "method": "GET",
+              "path": "/api/types/StoragePool/instances",
+              "status": 200
+            },
+            {
+              "bytes": 955,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            }
+          ],
+          "ns": 2357917,
+          "response": {
+            "volume": {
+              "capacity_bytes": 8589934592,
+              "volume_context": {
+                "CreationTime": "2018-11-13 17:21:59 +0000 UTC",
+                "InstallationID": "1c078b073d75512c",
+                "Name": "pf-lab01",
+                "StoragePoolID": "e65f9c2700000000",
+                "StoragePoolName": "viki_pool_HDD_20181031",
+                "StorageSystem": "14dbbf5617523654",
+                "fsType": ""
+              },
+              "volume_id": "14dbbf5617523654-70662d6c61623031"
+            }
+          },
+          "stage": "C"
+        },
+        {
+          "code": "OK",
+          "http": [
+            {
+              "bytes": 13223,
+              "method": "GET",
+              "path": "/api/instances/System::14dbbf5617523654/relationships/Sdc",
+              "status": 200
+            },
+            {
+              "bytes": 955,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            },
+            {
+              "bytes": 13223,
+              "method": "GET",
+              "path": "/api/instances/System::14dbbf5617523654/relationships/Sdc",
+              "status": 200
+            },
+            {
+              "body": {
+                "allowMultipleMappings": "false",
+                "hostId": "15d2cc7400010000"
+              },
+              "bytes": 0,
+              "method": "POST",
+              "path": "/api/instances/Volume::70662d6c61623031/action/addMappedHost",
+              "status": 200
+            }
+          ],
+          "mapped": [
+            "15d2cc7400010000"
+          ],
+          "ns": 1803584,
+          "response": {},
+          "stage": "A"
+        },
+        {
+          "code": "OK",
+          "connections": [
+            {
+              "Targets": [
+                {
+                  "NetworkID": "",
+                  "Portal": "[127.0.0.2:invalid]:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "127.0.0.3:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "[127.0.0.1:invalid]:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "127.0.0.4:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                }
+              ],
+              "WWN": "70662d6c6162303164b94e5617523654"
+            }
+          ],
+          "http": [
+            {
+              "bytes": 5387,
+              "method": "GET",
+              "path": "/api/types/Sdt/instances",
+              "status": 200
+            },
+            {
+              "bytes": 1138,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            },
+            {
+              "bytes": 9921,
+              "method": "GET",
+              "path": "/api/types/System/instances",
+              "status": 200
+            },
+            {
+              "bytes": 5387,
+              "method": "GET",
+              "path": "/api/types/Sdt/instances",
+              "status": 200
+            }
+          ],
+          "mapped": [
+            "15d2cc7400010000"
+          ],
+          "ns": 1993125,
+          "response": {},
+          "stage": "S"
+        },
+        {
+          "code": "OK",
+          "connections": [
+            {
+              "Targets": [
+                {
+                  "NetworkID": "",
+                  "Portal": "[127.0.0.2:invalid]:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "127.0.0.3:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "[127.0.0.1:invalid]:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "127.0.0.4:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                }
+              ],
+              "WWN": "70662d6c6162303164b94e5617523654"
+            }
+          ],
+          "http": [],
+          "mapped": [
+            "15d2cc7400010000"
+          ],
+          "mounts": [
+            {
+              "Device": "$CASE/block",
+              "Opts": [
+                "bind"
+              ],
+              "Path": "$CASE/target",
+              "Source": "",
+              "Type": ""
+            }
+          ],
+          "ns": 49458,
+          "response": {},
+          "stage": "P"
+        }
+      ],
+      "vector": [
+        6,
+        4,
+        4,
+        0
+      ]
+    },
+    "sdc": {
+      "calls": 10,
+      "posts": 2,
+      "responses_bytes": 47810,
+      "sdk": 10,
+      "steps": [
+        {
+          "code": "OK",
+          "http": [
+            {
+              "bytes": 4273,
+              "method": "GET",
+              "path": "/api/types/StoragePool/instances",
+              "status": 200
+            },
+            {
+              "body": {
+                "name": "pf-lab01",
+                "protectionDomainId": "14dbbf5617523654",
+                "storagePoolId": "e65f9c2700000000",
+                "volumeSizeInKb": "8388608",
+                "volumeType": "ThinProvisioned"
+              },
+              "bytes": 26,
+              "method": "POST",
+              "path": "/api/types/Volume/instances",
+              "status": 200
+            },
+            {
+              "bytes": 957,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            },
+            {
+              "bytes": 9921,
+              "method": "GET",
+              "path": "/api/types/System/instances",
+              "status": 200
+            },
+            {
+              "bytes": 4273,
+              "method": "GET",
+              "path": "/api/types/StoragePool/instances",
+              "status": 200
+            },
+            {
+              "bytes": 957,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            }
+          ],
+          "ns": 3883083,
+          "response": {
+            "volume": {
+              "capacity_bytes": 8589934592,
+              "volume_context": {
+                "CreationTime": "2018-11-13 17:21:59 +0000 UTC",
+                "InstallationID": "1c078b073d75512c",
+                "Name": "pf-lab01",
+                "StoragePoolID": "e65f9c2700000000",
+                "StoragePoolName": "viki_pool_HDD_20181031",
+                "StorageSystem": "14dbbf5617523654",
+                "fsType": ""
+              },
+              "volume_id": "14dbbf5617523654-70662d6c61623031"
+            }
+          },
+          "stage": "C"
+        },
+        {
+          "code": "OK",
+          "http": [
+            {
+              "bytes": 13223,
+              "method": "GET",
+              "path": "/api/instances/System::14dbbf5617523654/relationships/Sdc",
+              "status": 200
+            },
+            {
+              "bytes": 957,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            },
+            {
+              "bytes": 13223,
+              "method": "GET",
+              "path": "/api/instances/System::14dbbf5617523654/relationships/Sdc",
+              "status": 200
+            },
+            {
+              "body": {
+                "allowMultipleMappings": "false",
+                "sdcId": "d0f055a700000000"
+              },
+              "bytes": 0,
+              "method": "POST",
+              "path": "/api/instances/Volume::70662d6c61623031/action/addMappedSdc",
+              "status": 200
+            }
+          ],
+          "mapped": [
+            "d0f055a700000000"
+          ],
+          "ns": 2352708,
+          "response": {},
+          "stage": "A"
+        },
+        {
+          "code": "OK",
+          "http": [],
+          "mapped": [
+            "d0f055a700000000"
+          ],
+          "ns": 11458,
+          "response": {},
+          "stage": "S"
+        },
+        {
+          "code": "OK",
+          "http": [],
+          "mapped": [
+            "d0f055a700000000"
+          ],
+          "mounts": [
+            {
+              "Device": "$CASE/block",
+              "Opts": [
+                "bind"
+              ],
+              "Path": "$CASE/target",
+              "Source": "",
+              "Type": ""
+            }
+          ],
+          "ns": 78334,
+          "response": {},
+          "stage": "P"
+        }
+      ],
+      "vector": [
+        6,
+        4,
+        0,
+        0
+      ]
+    }
+  },
+  "guarded": {
+    "nvme": {
+      "calls": 10,
+      "posts": 2,
+      "responses_bytes": 45799,
+      "sdk": 10,
+      "steps": [
+        {
+          "code": "OK",
+          "http": [
+            {
+              "bytes": 4273,
+              "method": "GET",
+              "path": "/api/types/StoragePool/instances",
+              "status": 200
+            },
+            {
+              "body": {
+                "name": "pf-lab01",
+                "protectionDomainId": "14dbbf5617523654",
+                "storagePoolId": "e65f9c2700000000",
+                "volumeSizeInKb": "8388608",
+                "volumeType": "ThinProvisioned"
+              },
+              "bytes": 26,
+              "method": "POST",
+              "path": "/api/types/Volume/instances",
+              "status": 200
+            },
+            {
+              "bytes": 955,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            },
+            {
+              "bytes": 9921,
+              "method": "GET",
+              "path": "/api/types/System/instances",
+              "status": 200
+            }
+          ],
+          "ns": 1991875,
+          "response": {
+            "volume": {
+              "capacity_bytes": 8589934592,
+              "volume_context": {
+                "CreationTime": "2018-11-13 17:21:59 +0000 UTC",
+                "InstallationID": "1c078b073d75512c",
+                "Name": "pf-lab01",
+                "StoragePoolID": "e65f9c2700000000",
+                "StoragePoolName": "viki_pool_HDD_20181031",
+                "StorageSystem": "14dbbf5617523654",
+                "fsType": ""
+              },
+              "volume_id": "14dbbf5617523654-70662d6c61623031"
+            }
+          },
+          "stage": "C"
+        },
+        {
+          "code": "OK",
+          "http": [
+            {
+              "bytes": 13223,
+              "method": "GET",
+              "path": "/api/instances/System::14dbbf5617523654/relationships/Sdc",
+              "status": 200
+            },
+            {
+              "bytes": 955,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            },
+            {
+              "body": {
+                "allowMultipleMappings": "false",
+                "hostId": "15d2cc7400010000"
+              },
+              "bytes": 0,
+              "method": "POST",
+              "path": "/api/instances/Volume::70662d6c61623031/action/addMappedHost",
+              "status": 200
+            }
+          ],
+          "mapped": [
+            "15d2cc7400010000"
+          ],
+          "ns": 1616708,
+          "response": {},
+          "stage": "A"
+        },
+        {
+          "code": "OK",
+          "connections": [
+            {
+              "Targets": [
+                {
+                  "NetworkID": "",
+                  "Portal": "[127.0.0.2:invalid]:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "127.0.0.3:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "[127.0.0.1:invalid]:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "127.0.0.4:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                }
+              ],
+              "WWN": "70662d6c6162303164b94e5617523654"
+            }
+          ],
+          "http": [
+            {
+              "bytes": 5387,
+              "method": "GET",
+              "path": "/api/types/Sdt/instances",
+              "status": 200
+            },
+            {
+              "bytes": 1138,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            },
+            {
+              "bytes": 9921,
+              "method": "GET",
+              "path": "/api/types/System/instances",
+              "status": 200
+            }
+          ],
+          "mapped": [
+            "15d2cc7400010000"
+          ],
+          "ns": 1220125,
+          "response": {},
+          "stage": "S"
+        },
+        {
+          "code": "OK",
+          "connections": [
+            {
+              "Targets": [
+                {
+                  "NetworkID": "",
+                  "Portal": "[127.0.0.2:invalid]:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "127.0.0.3:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "[127.0.0.1:invalid]:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "127.0.0.4:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                }
+              ],
+              "WWN": "70662d6c6162303164b94e5617523654"
+            }
+          ],
+          "http": [],
+          "mapped": [
+            "15d2cc7400010000"
+          ],
+          "mounts": [
+            {
+              "Device": "$CASE/block",
+              "Opts": [
+                "bind"
+              ],
+              "Path": "$CASE/target",
+              "Source": "",
+              "Type": ""
+            }
+          ],
+          "ns": 52333,
+          "response": {},
+          "stage": "P"
+        }
+      ],
+      "vector": [
+        4,
+        3,
+        3,
+        0
+      ]
+    },
+    "sdc": {
+      "calls": 7,
+      "posts": 2,
+      "responses_bytes": 29357,
+      "sdk": 7,
+      "steps": [
+        {
+          "code": "OK",
+          "http": [
+            {
+              "bytes": 4273,
+              "method": "GET",
+              "path": "/api/types/StoragePool/instances",
+              "status": 200
+            },
+            {
+              "body": {
+                "name": "pf-lab01",
+                "protectionDomainId": "14dbbf5617523654",
+                "storagePoolId": "e65f9c2700000000",
+                "volumeSizeInKb": "8388608",
+                "volumeType": "ThinProvisioned"
+              },
+              "bytes": 26,
+              "method": "POST",
+              "path": "/api/types/Volume/instances",
+              "status": 200
+            },
+            {
+              "bytes": 957,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            },
+            {
+              "bytes": 9921,
+              "method": "GET",
+              "path": "/api/types/System/instances",
+              "status": 200
+            }
+          ],
+          "ns": 3816959,
+          "response": {
+            "volume": {
+              "capacity_bytes": 8589934592,
+              "volume_context": {
+                "CreationTime": "2018-11-13 17:21:59 +0000 UTC",
+                "InstallationID": "1c078b073d75512c",
+                "Name": "pf-lab01",
+                "StoragePoolID": "e65f9c2700000000",
+                "StoragePoolName": "viki_pool_HDD_20181031",
+                "StorageSystem": "14dbbf5617523654",
+                "fsType": ""
+              },
+              "volume_id": "14dbbf5617523654-70662d6c61623031"
+            }
+          },
+          "stage": "C"
+        },
+        {
+          "code": "OK",
+          "http": [
+            {
+              "bytes": 13223,
+              "method": "GET",
+              "path": "/api/instances/System::14dbbf5617523654/relationships/Sdc",
+              "status": 200
+            },
+            {
+              "bytes": 957,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            },
+            {
+              "body": {
+                "allowMultipleMappings": "false",
+                "sdcId": "d0f055a700000000"
+              },
+              "bytes": 0,
+              "method": "POST",
+              "path": "/api/instances/Volume::70662d6c61623031/action/addMappedSdc",
+              "status": 200
+            }
+          ],
+          "mapped": [
+            "d0f055a700000000"
+          ],
+          "ns": 1325958,
+          "response": {},
+          "stage": "A"
+        },
+        {
+          "code": "OK",
+          "http": [],
+          "mapped": [
+            "d0f055a700000000"
+          ],
+          "ns": 6584,
+          "response": {},
+          "stage": "S"
+        },
+        {
+          "code": "OK",
+          "http": [],
+          "mapped": [
+            "d0f055a700000000"
+          ],
+          "mounts": [
+            {
+              "Device": "$CASE/block",
+              "Opts": [
+                "bind"
+              ],
+              "Path": "$CASE/target",
+              "Source": "",
+              "Type": ""
+            }
+          ],
+          "ns": 80083,
+          "response": {},
+          "stage": "P"
+        }
+      ],
+      "vector": [
+        4,
+        3,
+        0,
+        0
+      ]
+    }
+  },
+  "late_gate": {
+    "nvme": {
+      "calls": 11,
+      "posts": 2,
+      "responses_bytes": 46754,
+      "sdk": 11,
+      "steps": [
+        {
+          "code": "OK",
+          "http": [
+            {
+              "bytes": 4273,
+              "method": "GET",
+              "path": "/api/types/StoragePool/instances",
+              "status": 200
+            },
+            {
+              "body": {
+                "name": "pf-lab01",
+                "protectionDomainId": "14dbbf5617523654",
+                "storagePoolId": "e65f9c2700000000",
+                "volumeSizeInKb": "8388608",
+                "volumeType": "ThinProvisioned"
+              },
+              "bytes": 26,
+              "method": "POST",
+              "path": "/api/types/Volume/instances",
+              "status": 200
+            },
+            {
+              "bytes": 955,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            },
+            {
+              "bytes": 9921,
+              "method": "GET",
+              "path": "/api/types/System/instances",
+              "status": 200
+            },
+            {
+              "bytes": 955,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            }
+          ],
+          "ns": 2107292,
+          "response": {
+            "volume": {
+              "capacity_bytes": 8589934592,
+              "volume_context": {
+                "CreationTime": "2018-11-13 17:21:59 +0000 UTC",
+                "InstallationID": "1c078b073d75512c",
+                "Name": "pf-lab01",
+                "StoragePoolID": "e65f9c2700000000",
+                "StoragePoolName": "viki_pool_HDD_20181031",
+                "StorageSystem": "14dbbf5617523654",
+                "fsType": ""
+              },
+              "volume_id": "14dbbf5617523654-70662d6c61623031"
+            }
+          },
+          "stage": "C"
+        },
+        {
+          "code": "OK",
+          "http": [
+            {
+              "bytes": 13223,
+              "method": "GET",
+              "path": "/api/instances/System::14dbbf5617523654/relationships/Sdc",
+              "status": 200
+            },
+            {
+              "bytes": 955,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            },
+            {
+              "body": {
+                "allowMultipleMappings": "false",
+                "hostId": "15d2cc7400010000"
+              },
+              "bytes": 0,
+              "method": "POST",
+              "path": "/api/instances/Volume::70662d6c61623031/action/addMappedHost",
+              "status": 200
+            }
+          ],
+          "mapped": [
+            "15d2cc7400010000"
+          ],
+          "ns": 1378833,
+          "response": {},
+          "stage": "A"
+        },
+        {
+          "code": "OK",
+          "connections": [
+            {
+              "Targets": [
+                {
+                  "NetworkID": "",
+                  "Portal": "[127.0.0.2:invalid]:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "127.0.0.3:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "[127.0.0.1:invalid]:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "127.0.0.4:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                }
+              ],
+              "WWN": "70662d6c6162303164b94e5617523654"
+            }
+          ],
+          "http": [
+            {
+              "bytes": 5387,
+              "method": "GET",
+              "path": "/api/types/Sdt/instances",
+              "status": 200
+            },
+            {
+              "bytes": 1138,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            },
+            {
+              "bytes": 9921,
+              "method": "GET",
+              "path": "/api/types/System/instances",
+              "status": 200
+            }
+          ],
+          "mapped": [
+            "15d2cc7400010000"
+          ],
+          "ns": 1757583,
+          "response": {},
+          "stage": "S"
+        },
+        {
+          "code": "OK",
+          "connections": [
+            {
+              "Targets": [
+                {
+                  "NetworkID": "",
+                  "Portal": "[127.0.0.2:invalid]:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "127.0.0.3:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "[127.0.0.1:invalid]:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "127.0.0.4:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                }
+              ],
+              "WWN": "70662d6c6162303164b94e5617523654"
+            }
+          ],
+          "http": [],
+          "mapped": [
+            "15d2cc7400010000"
+          ],
+          "mounts": [
+            {
+              "Device": "$CASE/block",
+              "Opts": [
+                "bind"
+              ],
+              "Path": "$CASE/target",
+              "Source": "",
+              "Type": ""
+            }
+          ],
+          "ns": 45209,
+          "response": {},
+          "stage": "P"
+        }
+      ],
+      "vector": [
+        5,
+        3,
+        3,
+        0
+      ]
+    },
+    "sdc": {
+      "calls": 8,
+      "posts": 2,
+      "responses_bytes": 30314,
+      "sdk": 8,
+      "steps": [
+        {
+          "code": "OK",
+          "http": [
+            {
+              "bytes": 4273,
+              "method": "GET",
+              "path": "/api/types/StoragePool/instances",
+              "status": 200
+            },
+            {
+              "body": {
+                "name": "pf-lab01",
+                "protectionDomainId": "14dbbf5617523654",
+                "storagePoolId": "e65f9c2700000000",
+                "volumeSizeInKb": "8388608",
+                "volumeType": "ThinProvisioned"
+              },
+              "bytes": 26,
+              "method": "POST",
+              "path": "/api/types/Volume/instances",
+              "status": 200
+            },
+            {
+              "bytes": 957,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            },
+            {
+              "bytes": 9921,
+              "method": "GET",
+              "path": "/api/types/System/instances",
+              "status": 200
+            },
+            {
+              "bytes": 957,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            }
+          ],
+          "ns": 3650250,
+          "response": {
+            "volume": {
+              "capacity_bytes": 8589934592,
+              "volume_context": {
+                "CreationTime": "2018-11-13 17:21:59 +0000 UTC",
+                "InstallationID": "1c078b073d75512c",
+                "Name": "pf-lab01",
+                "StoragePoolID": "e65f9c2700000000",
+                "StoragePoolName": "viki_pool_HDD_20181031",
+                "StorageSystem": "14dbbf5617523654",
+                "fsType": ""
+              },
+              "volume_id": "14dbbf5617523654-70662d6c61623031"
+            }
+          },
+          "stage": "C"
+        },
+        {
+          "code": "OK",
+          "http": [
+            {
+              "bytes": 13223,
+              "method": "GET",
+              "path": "/api/instances/System::14dbbf5617523654/relationships/Sdc",
+              "status": 200
+            },
+            {
+              "bytes": 957,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            },
+            {
+              "body": {
+                "allowMultipleMappings": "false",
+                "sdcId": "d0f055a700000000"
+              },
+              "bytes": 0,
+              "method": "POST",
+              "path": "/api/instances/Volume::70662d6c61623031/action/addMappedSdc",
+              "status": 200
+            }
+          ],
+          "mapped": [
+            "d0f055a700000000"
+          ],
+          "ns": 1018833,
+          "response": {},
+          "stage": "A"
+        },
+        {
+          "code": "OK",
+          "http": [],
+          "mapped": [
+            "d0f055a700000000"
+          ],
+          "ns": 12791,
+          "response": {},
+          "stage": "S"
+        },
+        {
+          "code": "OK",
+          "http": [],
+          "mapped": [
+            "d0f055a700000000"
+          ],
+          "mounts": [
+            {
+              "Device": "$CASE/block",
+              "Opts": [
+                "bind"
+              ],
+              "Path": "$CASE/target",
+              "Source": "",
+              "Type": ""
+            }
+          ],
+          "ns": 95542,
+          "response": {},
+          "stage": "P"
+        }
+      ],
+      "vector": [
+        5,
+        3,
+        0,
+        0
+      ]
+    }
+  },
+  "original": {
+    "nvme": {
+      "calls": 16,
+      "posts": 2,
+      "responses_bytes": 87133,
+      "sdk": 16,
+      "steps": [
+        {
+          "code": "OK",
+          "http": [
+            {
+              "bytes": 4273,
+              "method": "GET",
+              "path": "/api/types/StoragePool/instances",
+              "status": 200
+            },
+            {
+              "body": {
+                "name": "pf-lab01",
+                "protectionDomainId": "14dbbf5617523654",
+                "storagePoolId": "e65f9c2700000000",
+                "volumeSizeInKb": "8388608",
+                "volumeType": "ThinProvisioned"
+              },
+              "bytes": 26,
+              "method": "POST",
+              "path": "/api/types/Volume/instances",
+              "status": 200
+            },
+            {
+              "bytes": 955,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            },
+            {
+              "bytes": 4273,
+              "method": "GET",
+              "path": "/api/types/StoragePool/instances",
+              "status": 200
+            },
+            {
+              "bytes": 9921,
+              "method": "GET",
+              "path": "/api/types/System/instances",
+              "status": 200
+            },
+            {
+              "bytes": 4273,
+              "method": "GET",
+              "path": "/api/types/StoragePool/instances",
+              "status": 200
+            },
+            {
+              "bytes": 955,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            }
+          ],
+          "ns": 2896875,
+          "response": {
+            "volume": {
+              "capacity_bytes": 8589934592,
+              "volume_context": {
+                "CreationTime": "2018-11-13 17:21:59 +0000 UTC",
+                "InstallationID": "1c078b073d75512c",
+                "Name": "pf-lab01",
+                "StoragePoolID": "e65f9c2700000000",
+                "StoragePoolName": "viki_pool_HDD_20181031",
+                "StorageSystem": "14dbbf5617523654",
+                "fsType": ""
+              },
+              "volume_id": "14dbbf5617523654-70662d6c61623031"
+            }
+          },
+          "stage": "C"
+        },
+        {
+          "code": "OK",
+          "http": [
+            {
+              "bytes": 13223,
+              "method": "GET",
+              "path": "/api/instances/System::14dbbf5617523654/relationships/Sdc",
+              "status": 200
+            },
+            {
+              "bytes": 13223,
+              "method": "GET",
+              "path": "/api/instances/System::14dbbf5617523654/relationships/Sdc",
+              "status": 200
+            },
+            {
+              "bytes": 955,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            },
+            {
+              "bytes": 13223,
+              "method": "GET",
+              "path": "/api/instances/System::14dbbf5617523654/relationships/Sdc",
+              "status": 200
+            },
+            {
+              "body": {
+                "allowMultipleMappings": "false",
+                "hostId": "15d2cc7400010000"
+              },
+              "bytes": 0,
+              "method": "POST",
+              "path": "/api/instances/Volume::70662d6c61623031/action/addMappedHost",
+              "status": 200
+            }
+          ],
+          "mapped": [
+            "15d2cc7400010000"
+          ],
+          "ns": 2076542,
+          "response": {},
+          "stage": "A"
+        },
+        {
+          "code": "OK",
+          "connections": [
+            {
+              "Targets": [
+                {
+                  "NetworkID": "",
+                  "Portal": "[127.0.0.2:invalid]:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "127.0.0.3:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "[127.0.0.1:invalid]:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "127.0.0.4:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                }
+              ],
+              "WWN": "70662d6c6162303164b94e5617523654"
+            }
+          ],
+          "http": [
+            {
+              "bytes": 5387,
+              "method": "GET",
+              "path": "/api/types/Sdt/instances",
+              "status": 200
+            },
+            {
+              "bytes": 1138,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            },
+            {
+              "bytes": 9921,
+              "method": "GET",
+              "path": "/api/types/System/instances",
+              "status": 200
+            },
+            {
+              "bytes": 5387,
+              "method": "GET",
+              "path": "/api/types/Sdt/instances",
+              "status": 200
+            }
+          ],
+          "mapped": [
+            "15d2cc7400010000"
+          ],
+          "ns": 1288833,
+          "response": {},
+          "stage": "S"
+        },
+        {
+          "code": "OK",
+          "connections": [
+            {
+              "Targets": [
+                {
+                  "NetworkID": "",
+                  "Portal": "[127.0.0.2:invalid]:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "127.0.0.3:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "[127.0.0.1:invalid]:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                },
+                {
+                  "NetworkID": "",
+                  "Portal": "127.0.0.4:4420",
+                  "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                }
+              ],
+              "WWN": "70662d6c6162303164b94e5617523654"
+            }
+          ],
+          "http": [],
+          "mapped": [
+            "15d2cc7400010000"
+          ],
+          "mounts": [
+            {
+              "Device": "$CASE/block",
+              "Opts": [
+                "bind"
+              ],
+              "Path": "$CASE/target",
+              "Source": "",
+              "Type": ""
+            }
+          ],
+          "ns": 111375,
+          "response": {},
+          "stage": "P"
+        }
+      ],
+      "vector": [
+        7,
+        5,
+        4,
+        0
+      ]
+    },
+    "sdc": {
+      "calls": 11,
+      "posts": 2,
+      "responses_bytes": 52083,
+      "sdk": 11,
+      "steps": [
+        {
+          "code": "OK",
+          "http": [
+            {
+              "bytes": 4273,
+              "method": "GET",
+              "path": "/api/types/StoragePool/instances",
+              "status": 200
+            },
+            {
+              "body": {
+                "name": "pf-lab01",
+                "protectionDomainId": "14dbbf5617523654",
+                "storagePoolId": "e65f9c2700000000",
+                "volumeSizeInKb": "8388608",
+                "volumeType": "ThinProvisioned"
+              },
+              "bytes": 26,
+              "method": "POST",
+              "path": "/api/types/Volume/instances",
+              "status": 200
+            },
+            {
+              "bytes": 957,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            },
+            {
+              "bytes": 4273,
+              "method": "GET",
+              "path": "/api/types/StoragePool/instances",
+              "status": 200
+            },
+            {
+              "bytes": 9921,
+              "method": "GET",
+              "path": "/api/types/System/instances",
+              "status": 200
+            },
+            {
+              "bytes": 4273,
+              "method": "GET",
+              "path": "/api/types/StoragePool/instances",
+              "status": 200
+            },
+            {
+              "bytes": 957,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            }
+          ],
+          "ns": 4209958,
+          "response": {
+            "volume": {
+              "capacity_bytes": 8589934592,
+              "volume_context": {
+                "CreationTime": "2018-11-13 17:21:59 +0000 UTC",
+                "InstallationID": "1c078b073d75512c",
+                "Name": "pf-lab01",
+                "StoragePoolID": "e65f9c2700000000",
+                "StoragePoolName": "viki_pool_HDD_20181031",
+                "StorageSystem": "14dbbf5617523654",
+                "fsType": ""
+              },
+              "volume_id": "14dbbf5617523654-70662d6c61623031"
+            }
+          },
+          "stage": "C"
+        },
+        {
+          "code": "OK",
+          "http": [
+            {
+              "bytes": 13223,
+              "method": "GET",
+              "path": "/api/instances/System::14dbbf5617523654/relationships/Sdc",
+              "status": 200
+            },
+            {
+              "bytes": 957,
+              "method": "GET",
+              "path": "/api/instances/Volume::70662d6c61623031",
+              "status": 200
+            },
+            {
+              "bytes": 13223,
+              "method": "GET",
+              "path": "/api/instances/System::14dbbf5617523654/relationships/Sdc",
+              "status": 200
+            },
+            {
+              "body": {
+                "allowMultipleMappings": "false",
+                "sdcId": "d0f055a700000000"
+              },
+              "bytes": 0,
+              "method": "POST",
+              "path": "/api/instances/Volume::70662d6c61623031/action/addMappedSdc",
+              "status": 200
+            }
+          ],
+          "mapped": [
+            "d0f055a700000000"
+          ],
+          "ns": 1669292,
+          "response": {},
+          "stage": "A"
+        },
+        {
+          "code": "OK",
+          "http": [],
+          "mapped": [
+            "d0f055a700000000"
+          ],
+          "ns": 19875,
+          "response": {},
+          "stage": "S"
+        },
+        {
+          "code": "OK",
+          "http": [],
+          "mapped": [
+            "d0f055a700000000"
+          ],
+          "mounts": [
+            {
+              "Device": "$CASE/block",
+              "Opts": [
+                "bind"
+              ],
+              "Path": "$CASE/target",
+              "Source": "",
+              "Type": ""
+            }
+          ],
+          "ns": 83250,
+          "response": {},
+          "stage": "P"
+        }
+      ],
+      "vector": [
+        7,
+        4,
+        0,
+        0
+      ]
+    }
+  }
+}

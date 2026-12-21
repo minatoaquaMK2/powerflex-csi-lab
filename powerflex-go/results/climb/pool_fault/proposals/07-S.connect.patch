@@ -1,0 +1,158 @@
+--- a/service/controller.go
++++ b/service/controller.go
+@@ -1788,7 +1788,12 @@
+ 
+ 	// Check for NVMe type
+ 	isNVME := false
+-	_, hostType, err := s.getHostIDAndType(systemID, nodeID)
++	blockPublish := req.GetVolumeCapability().GetBlock() != nil && volumeContext[KeyFsType] != "nfs"
++	resolve := s.getHostIDAndType
++	if blockPublish {
++		resolve = s.resolveBlockHost
++	}
++	_, hostType, err := resolve(systemID, nodeID)
+ 	if err != nil {
+ 		return nil, status.Errorf(codes.NotFound,
+ 			"error getting host ID and type for nodeID %s: %s", nodeID, err.Error())
+--- a/service/service.go
++++ b/service/service.go
+@@ -3398,6 +3398,38 @@
+ 	return platformInfo.ArrayVersion, nil
+ }
+ 
++// resolveBlockHost applies the SDK's ordered, case-sensitive filters
++// to one host list. GUID matches have priority even if a name appears first.
++// On a failed first read or a miss, keep the original name lookup and error.
++func (s *service) resolveBlockHost(systemID, nodeID string) (string, string, error) {
++	system := s.systems[systemID]
++	hosts, err := system.GetSdc()
++	if err == nil {
++		guid := strings.ToUpper(nodeID)
++		for _, host := range hosts {
++			if host.SdcGUID == guid {
++				if host.ID != "" {
++					return host.ID, SDC, nil
++				}
++				break
++			}
++		}
++		for _, host := range hosts {
++			if host.Name == nodeID {
++				if host.ID != "" {
++					return host.ID, NVMeTCP, nil
++				}
++				break
++			}
++		}
++	}
++	nvme, err := system.FindSdc("Name", nodeID)
++	if err != nil {
++		return "", "", err
++	}
++	return nvme.Sdc.ID, NVMeTCP, nil
++}
++
+ func (s *service) getHostIDAndType(systemID, nodeID string) (string, string, error) {
+ 	hostID := ""
+ 	hostType := ""
+--- a/service/stager.go
++++ b/service/stager.go
+@@ -88,6 +88,7 @@
+ 
+ // NVMeStager implementation for staging volumes to NVMe hosts.
+ type NVMeStager struct {
++	portals       []string
+ 	useNVME       bool
+ 	nvmeConnector NVMEConnector
+ 	systemID      string
+@@ -124,9 +125,12 @@
+ 		return nil, status.Errorf(codes.NotFound, "system %s not found: %s", n.systemID, err.Error())
+ 	}
+ 
+-	targetPortals, err := getNVMETCPTargetsInfoFromStorage(system)
+-	if err != nil {
+-		return nil, status.Errorf(codes.Internal, "unable to get NVMe/TCP targets: %s", err.Error())
++	targetPortals := n.portals
++	if targetPortals == nil {
++		targetPortals, err = getNVMETCPTargetsInfoFromStorage(system)
++		if err != nil {
++			return nil, status.Errorf(codes.Internal, "unable to get NVMe/TCP targets: %s", err.Error())
++		}
+ 	}
+ 
+ 	nvmeTargets := buildNVMeTargetInfo(n.targetNqn, targetPortals)
+--- a/service/node.go
++++ b/service/node.go
+@@ -96,10 +96,15 @@
+ 		return nil, err
+ 	}
+ 
+-	if err := s.discoverAndConnectNVMeTargets(s.systems[systemID]); err != nil {
++	portals, err := s.connectNVMeSnapshot(s.systems[systemID])
++	if err != nil {
+ 		return nil, status.Error(codes.Internal, err.Error())
+ 	}
+ 
++	// Require a stable SDT list through block staging.
++	if req.GetVolumeCapability().GetBlock() == nil {
++		portals = nil
++	}
+ 	targetNqnCopy := s.getNVMeTargetNqnSnapshot()
+ 
+ 	var stager VolumeStager
+@@ -107,6 +112,7 @@
+ 		useNVME:       s.useNVME,
+ 		systemID:      systemID,
+ 		nvmeConnector: s.nvmeConnector,
++		portals:       portals,
+ 		targetNqn:     targetNqnCopy,
+ 		adminClient:   s.adminClients[systemID],
+ 	}
+--- a/service/nvme_utils.go
++++ b/service/nvme_utils.go
+@@ -67,9 +67,15 @@
+ }
+ 
+ func (s *service) discoverNVMeTargets(system *goscaleio.System) ([]gonvme.NVMeTarget, error) {
++	targets, _, err := s.discoverNVMeSnapshot(system)
++	return targets, err
++}
++
++// Keep the ordered portal input alongside the discovered targets for this Stage only.
++func (s *service) discoverNVMeSnapshot(system *goscaleio.System) ([]gonvme.NVMeTarget, []string, error) {
+ 	portals, err := getNVMETCPTargetsInfoFromStorage(system)
+ 	if err != nil {
+-		return nil, fmt.Errorf("failed to get targets from array: %w", err)
++		return nil, nil, fmt.Errorf("failed to get targets from array: %w", err)
+ 	}
+ 
+ 	discoveredTargets := make(map[string]gonvme.NVMeTarget)
+@@ -105,7 +111,7 @@
+ 		targets = append(targets, target)
+ 	}
+ 
+-	return targets, err
++	return targets, portals, err
+ }
+ 
+ func (s *service) setNVMeTargetNqn(portal, targetNqn string) {
+@@ -142,11 +148,16 @@
+ 
+ // discoverAndConnectNVMeTargets handles the discovery and connection to NVMe targets for a given array.
+ func (s *service) discoverAndConnectNVMeTargets(system *goscaleio.System) error {
+-	targets, err := s.discoverNVMeTargets(system)
++	_, err := s.connectNVMeSnapshot(system)
++	return err
++}
++
++func (s *service) connectNVMeSnapshot(system *goscaleio.System) ([]string, error) {
++	targets, portals, err := s.discoverNVMeSnapshot(system)
+ 	if err != nil {
+-		return err
++		return nil, err
+ 	}
+-	return s.connectToNVMeTargets(system, targets)
++	return portals, s.connectToNVMeTargets(system, targets)
+ }
+ 
+ // BuildNGUID creates NGUID as:

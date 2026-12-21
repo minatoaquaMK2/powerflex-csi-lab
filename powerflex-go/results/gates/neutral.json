@@ -1,0 +1,40 @@
+{
+  "accepted": true,
+  "baseline": {
+    "nvme": 16,
+    "sdc": 11
+  },
+  "conditional_floor": {
+    "nvme": 16,
+    "sdc": 11
+  },
+  "decision": "no-improvement",
+  "failures": 0,
+  "grpc": {
+    "ordered": {
+      "differences": [],
+      "required": true,
+      "tested": 29
+    },
+    "rejected": [],
+    "tested": 37,
+    "waived": []
+  },
+  "mode": "exact_slots",
+  "patch_sha256": "affc6bdf63b00fcaddc31205dd6e0ba7d918a906cae7577b01d15e1b288db612",
+  "seconds": 9.095,
+  "seeds": 2000,
+  "tested": 5425,
+  "tlc": {
+    "defect": "",
+    "detected": "pass",
+    "distinct": 897,
+    "expected": "pass",
+    "generated": 1794,
+    "module": "GoSnapshots"
+  },
+  "totals": {
+    "nvme": 16,
+    "sdc": 11
+  }
+}

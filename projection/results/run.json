@@ -1,0 +1,20 @@
+{
+  "python": "3.12.16",
+  "formal": true,
+  "grid": 21504,
+  "loss": 352,
+  "dst": 60000,
+  "wire_runs": 60,
+  "wire_calls": 1293,
+  "generated": {
+    "baseline.py": "44b96bea787bc21249b144e82054e2f650b778c9c6121469d039b5875703bb63",
+    "challenge_NVMe.py": "b1c384d1b7487c3ea219b7c5c541d1c1eeaca01737fb3af8e75a9396526529f2",
+    "challenge_SDC.py": "5b0a14dd728df0845d078bd0b23156a8efc3e26adc8febc720859819b1fc21b3",
+    "churn_NVMe.py": "1a042199a5be2d574bf7d59b8ac9744d6182a0b253aee26fca1a012316489b34",
+    "churn_SDC.py": "b86105dd37a745068f1fc612990121092be9b41df8a918d82785739a30686d94",
+    "guarded_NVMe.py": "9b77d9edffb8589b9d9aaa7fcacd38ca5133a2ef5cd4a641378feed5017c0648",
+    "guarded_SDC.py": "3a6f9b27cf737481d6f45cc8357582e7acf1ff5fa9676b88ae5efc3f8572ceed",
+    "late_gate_NVMe.py": "a6f1dcd8bd200e1d5885a2b09e015e52ac383d4348ed430397edf62d2d0c6c11",
+    "late_gate_SDC.py": "d36e8d9dc406d765845996d4a3b99ee9223ac7e24fbe06fc4c16e0c535846f55"
+  }
+}

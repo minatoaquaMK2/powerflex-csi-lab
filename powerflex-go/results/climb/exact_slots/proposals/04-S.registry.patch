@@ -1,0 +1,32 @@
+--- a/service/stager.go
++++ b/service/stager.go
+@@ -88,6 +88,7 @@
+ 
+ // NVMeStager implementation for staging volumes to NVMe hosts.
+ type NVMeStager struct {
++	probed        *goscaleio.System
+ 	useNVME       bool
+ 	nvmeConnector NVMEConnector
+ 	systemID      string
+@@ -119,7 +120,10 @@
+ 	}
+ 
+ 	// Get system and NVMe targets
+-	system, err := n.adminClient.FindSystem(n.systemID, "", "")
++	system := n.probed
++	if !(true) || system == nil {
++		system, err = n.adminClient.FindSystem(n.systemID, "", "")
++	}
+ 	if err != nil {
+ 		return nil, status.Errorf(codes.NotFound, "system %s not found: %s", n.systemID, err.Error())
+ 	}
+--- a/service/node.go
++++ b/service/node.go
+@@ -107,6 +107,7 @@
+ 		useNVME:       s.useNVME,
+ 		systemID:      systemID,
+ 		nvmeConnector: s.nvmeConnector,
++		probed:        s.systems[systemID],
+ 		targetNqn:     targetNqnCopy,
+ 		adminClient:   s.adminClients[systemID],
+ 	}

@@ -1,0 +1,34 @@
+{
+  "atomic": {
+    "defect": "",
+    "detected": "pass",
+    "distinct": 46,
+    "expected": "pass",
+    "generated": 66,
+    "module": "Contenders"
+  },
+  "conflict": {
+    "defect": "",
+    "detected": "SingleWinner",
+    "distinct": 40,
+    "expected": "SingleWinner",
+    "generated": 46,
+    "module": "Contenders"
+  },
+  "double": {
+    "defect": "",
+    "detected": "OneWrite",
+    "distinct": 40,
+    "expected": "OneWrite",
+    "generated": 46,
+    "module": "Contenders"
+  },
+  "weak": {
+    "defect": "",
+    "detected": "pass",
+    "distinct": 46,
+    "expected": "pass",
+    "generated": 66,
+    "module": "Contenders"
+  }
+}

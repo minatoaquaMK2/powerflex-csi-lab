@@ -1,0 +1,282 @@
+{
+  "churn": {
+    "driver_sha256": "785a3db786afaeac4d86391289aa7e72a3a535791be8d0c7db61d656069fae44",
+    "driver_size": 78044359,
+    "packages": {
+      ".": {
+        "failed": [],
+        "ok": true,
+        "passed": 8,
+        "skipped": []
+      },
+      "./core": {
+        "failed": [],
+        "ok": true,
+        "passed": 1,
+        "skipped": []
+      },
+      "./core/semver": {
+        "failed": [],
+        "ok": true,
+        "passed": 5,
+        "skipped": []
+      },
+      "./k8sutils": {
+        "failed": [],
+        "ok": true,
+        "passed": 7,
+        "skipped": []
+      },
+      "./preflight": {
+        "failed": [],
+        "ok": true,
+        "passed": 231,
+        "skipped": []
+      },
+      "./provider": {
+        "failed": [],
+        "ok": true,
+        "passed": 11,
+        "skipped": []
+      },
+      "./service/collectors": {
+        "failed": [],
+        "ok": true,
+        "passed": 97,
+        "skipped": []
+      },
+      "./service/metrics": {
+        "failed": [],
+        "ok": true,
+        "passed": 48,
+        "scenarios": 5,
+        "skipped": []
+      }
+    },
+    "platform": "linux/arm64"
+  },
+  "guarded": {
+    "driver_sha256": "85a5e621555ecaea7b5ace80aeaca2c911ee7581fc82af05a09a62f30f27ce3e",
+    "driver_size": 78043174,
+    "packages": {
+      ".": {
+        "failed": [],
+        "ok": true,
+        "passed": 8,
+        "skipped": []
+      },
+      "./core": {
+        "failed": [],
+        "ok": true,
+        "passed": 1,
+        "skipped": []
+      },
+      "./core/semver": {
+        "failed": [],
+        "ok": true,
+        "passed": 5,
+        "skipped": []
+      },
+      "./k8sutils": {
+        "failed": [],
+        "ok": true,
+        "passed": 7,
+        "skipped": []
+      },
+      "./preflight": {
+        "failed": [],
+        "ok": true,
+        "passed": 231,
+        "skipped": []
+      },
+      "./provider": {
+        "failed": [],
+        "ok": true,
+        "passed": 11,
+        "skipped": []
+      },
+      "./service/collectors": {
+        "failed": [],
+        "ok": true,
+        "passed": 97,
+        "skipped": []
+      },
+      "./service/metrics": {
+        "failed": [],
+        "ok": true,
+        "passed": 48,
+        "scenarios": 5,
+        "skipped": []
+      }
+    },
+    "platform": "linux/arm64"
+  },
+  "late_gate": {
+    "driver_sha256": "0bae7fc6143caf0ef9330ee270f2ec42c7e17ee24a154ebe4fc0068e6f479822",
+    "driver_size": 78046134,
+    "packages": {
+      ".": {
+        "failed": [],
+        "ok": true,
+        "passed": 8,
+        "skipped": []
+      },
+      "./core": {
+        "failed": [],
+        "ok": true,
+        "passed": 1,
+        "skipped": []
+      },
+      "./core/semver": {
+        "failed": [],
+        "ok": true,
+        "passed": 5,
+        "skipped": []
+      },
+      "./k8sutils": {
+        "failed": [],
+        "ok": true,
+        "passed": 7,
+        "skipped": []
+      },
+      "./preflight": {
+        "failed": [],
+        "ok": true,
+        "passed": 231,
+        "skipped": []
+      },
+      "./provider": {
+        "failed": [],
+        "ok": true,
+        "passed": 11,
+        "skipped": []
+      },
+      "./service/collectors": {
+        "failed": [],
+        "ok": true,
+        "passed": 97,
+        "skipped": []
+      },
+      "./service/metrics": {
+        "failed": [],
+        "ok": true,
+        "passed": 48,
+        "scenarios": 5,
+        "skipped": []
+      }
+    },
+    "platform": "linux/arm64"
+  },
+  "original": {
+    "driver_sha256": "c95c9f4e65c56944a9ac454fe861b4a3ee2790e1ed96c73225113cb10127f8c7",
+    "driver_size": 78042946,
+    "packages": {
+      ".": {
+        "failed": [],
+        "ok": true,
+        "passed": 8,
+        "skipped": []
+      },
+      "./core": {
+        "failed": [],
+        "ok": true,
+        "passed": 1,
+        "skipped": []
+      },
+      "./core/semver": {
+        "failed": [],
+        "ok": true,
+        "passed": 5,
+        "skipped": []
+      },
+      "./k8sutils": {
+        "failed": [],
+        "ok": true,
+        "passed": 7,
+        "skipped": []
+      },
+      "./preflight": {
+        "failed": [],
+        "ok": true,
+        "passed": 231,
+        "skipped": []
+      },
+      "./provider": {
+        "failed": [],
+        "ok": true,
+        "passed": 11,
+        "skipped": []
+      },
+      "./service/collectors": {
+        "failed": [],
+        "ok": true,
+        "passed": 97,
+        "skipped": []
+      },
+      "./service/metrics": {
+        "failed": [],
+        "ok": true,
+        "passed": 48,
+        "scenarios": 5,
+        "skipped": []
+      }
+    },
+    "platform": "linux/arm64"
+  },
+  "pool_fault": {
+    "driver_sha256": "9cafbe66a4bd76e1e5b22f39d970ecc8a299dc45d88c992c4c9f907f02494728",
+    "driver_size": 78044399,
+    "packages": {
+      ".": {
+        "failed": [],
+        "ok": true,
+        "passed": 8,
+        "skipped": []
+      },
+      "./core": {
+        "failed": [],
+        "ok": true,
+        "passed": 1,
+        "skipped": []
+      },
+      "./core/semver": {
+        "failed": [],
+        "ok": true,
+        "passed": 5,
+        "skipped": []
+      },
+      "./k8sutils": {
+        "failed": [],
+        "ok": true,
+        "passed": 7,
+        "skipped": []
+      },
+      "./preflight": {
+        "failed": [],
+        "ok": true,
+        "passed": 231,
+        "skipped": []
+      },
+      "./provider": {
+        "failed": [],
+        "ok": true,
+        "passed": 11,
+        "skipped": []
+      },
+      "./service/collectors": {
+        "failed": [],
+        "ok": true,
+        "passed": 97,
+        "skipped": []
+      },
+      "./service/metrics": {
+        "failed": [],
+        "ok": true,
+        "passed": 48,
+        "scenarios": 5,
+        "skipped": []
+      }
+    },
+    "platform": "linux/arm64"
+  }
+}

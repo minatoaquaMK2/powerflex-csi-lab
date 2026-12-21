@@ -1,0 +1,77 @@
+{
+  "1024": {
+    "direct": {
+      "alloc_per_publish": 58632856.0,
+      "calls": 5,
+      "list_bytes": 1123470,
+      "median_ms": 36.572103999999996,
+      "p95_ms": 41.959667,
+      "samples": 320,
+      "total_bytes": 3371367
+    },
+    "interval": [
+      0.2767285808924047,
+      2.7640138262905123
+    ],
+    "original": {
+      "alloc_per_publish": 58631225.5,
+      "calls": 5,
+      "list_bytes": 1123470,
+      "median_ms": 36.909042,
+      "p95_ms": 42.600333,
+      "samples": 320,
+      "total_bytes": 3371367
+    },
+    "paired_reduction_pct": 1.5327680337300253
+  },
+  "11": {
+    "direct": {
+      "alloc_per_publish": 1420045.5,
+      "calls": 5,
+      "list_bytes": 13223,
+      "median_ms": 1.3572704999999998,
+      "p95_ms": 1.735417,
+      "samples": 320,
+      "total_bytes": 40626
+    },
+    "interval": [
+      -3.1615814452770397,
+      3.2958278447108524
+    ],
+    "original": {
+      "alloc_per_publish": 1420655.0,
+      "calls": 5,
+      "list_bytes": 13223,
+      "median_ms": 1.323625,
+      "p95_ms": 1.665167,
+      "samples": 320,
+      "total_bytes": 40626
+    },
+    "paired_reduction_pct": 1.4799725806532105
+  },
+  "128": {
+    "direct": {
+      "alloc_per_publish": 8157541.0,
+      "calls": 5,
+      "list_bytes": 141454,
+      "median_ms": 5.7159785,
+      "p95_ms": 6.627208,
+      "samples": 320,
+      "total_bytes": 425319
+    },
+    "interval": [
+      -1.7710579535418325,
+      5.882675536354093
+    ],
+    "original": {
+      "alloc_per_publish": 8156275.0,
+      "calls": 5,
+      "list_bytes": 141454,
+      "median_ms": 5.891479,
+      "p95_ms": 6.846334,
+      "samples": 320,
+      "total_bytes": 425319
+    },
+    "paired_reduction_pct": 3.925901249907093
+  }
+}

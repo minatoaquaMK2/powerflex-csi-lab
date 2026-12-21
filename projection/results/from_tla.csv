@@ -1,0 +1,17 @@
+profile,protocol,minimal_GETs,required_writes,total,chosen_reads
+both_leases,NVMe,6,2,8,A.hosts C.detail C.pool C.system S.system S.targets
+both_leases,SDC,4,2,6,A.hosts C.detail C.pool C.system
+exclusive_C_A,NVMe,7,2,9,A.hosts C.detail C.pool C.system S.detail S.system S.targets
+exclusive_C_A,SDC,4,2,6,A.hosts C.detail C.pool C.system
+guarded,NVMe,8,2,10,A.detail A.hosts C.detail C.pool C.system S.detail S.system S.targets
+guarded,SDC,5,2,7,A.detail A.hosts C.detail C.pool C.system
+late_gate,NVMe,9,2,11,A.detail A.hosts C.detail C.pool C.system C.tail S.detail S.system S.targets
+late_gate,SDC,6,2,8,A.detail A.hosts C.detail C.pool C.system C.tail
+pin_A_S,NVMe,7,2,9,A.detail A.hosts C.detail C.pool C.system S.system S.targets
+pin_A_S,SDC,5,2,7,A.detail A.hosts C.detail C.pool C.system
+registry_epoch,NVMe,7,2,9,A.detail A.hosts C.detail C.pool C.system S.detail S.targets
+registry_epoch,SDC,5,2,7,A.detail A.hosts C.detail C.pool C.system
+trusted_plus_leases,NVMe,4,2,6,A.hosts C.detail C.pool S.targets
+trusted_plus_leases,SDC,3,2,5,A.hosts C.detail C.pool
+trusted_system,NVMe,6,2,8,A.detail A.hosts C.detail C.pool S.detail S.targets
+trusted_system,SDC,4,2,6,A.detail A.hosts C.detail C.pool

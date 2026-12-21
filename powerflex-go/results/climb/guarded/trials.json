@@ -1,0 +1,2691 @@
+[
+  {
+    "cost": {
+      "nvme": 15,
+      "sdc": 10
+    },
+    "edit": "A.publisher",
+    "kept": true,
+    "proposal": 8,
+    "retained": 8,
+    "verdict": {
+      "accepted": true,
+      "baseline": {
+        "nvme": 16,
+        "sdc": 11
+      },
+      "conditional_floor": {
+        "nvme": 10,
+        "sdc": 7
+      },
+      "decision": "keep-for-review",
+      "failures": 0,
+      "grpc": {
+        "ordered": {
+          "differences": [
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "sdc",
+              "point": "A.publisher"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "Internal",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "Internal",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "A.publisher"
+            }
+          ],
+          "required": false,
+          "tested": 29
+        },
+        "rejected": [],
+        "tested": 37,
+        "waived": [
+          {
+            "diff": {
+              "base": [
+                "A",
+                "NotFound",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "NotFound",
+                "OK"
+              ]
+            },
+            "p": "sdc",
+            "point": "A.publisher"
+          },
+          {
+            "diff": {
+              "base": [
+                "A",
+                "Internal",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "Internal",
+                "OK"
+              ]
+            },
+            "p": "nvme",
+            "point": "A.publisher"
+          }
+        ]
+      },
+      "mode": "guarded",
+      "patch_sha256": "3465c1c698842c9299bd1c636dff4128f6d60e71b7d45e97e80cee37db92879e",
+      "seconds": 6.095,
+      "seeds": 500,
+      "tested": 1301,
+      "tlc": {
+        "defect": "",
+        "detected": "pass",
+        "distinct": 330,
+        "expected": "pass",
+        "generated": 660,
+        "module": "GoSnapshots"
+      },
+      "totals": {
+        "nvme": 15,
+        "sdc": 10
+      }
+    },
+    "weight_bytes": 26446
+  },
+  {
+    "cost": {
+      "nvme": 15,
+      "sdc": 10
+    },
+    "edit": "C.install",
+    "kept": false,
+    "proposal": 24,
+    "retained": 8,
+    "verdict": {
+      "accepted": false,
+      "decision": "reject",
+      "failures": 433,
+      "mode": "guarded",
+      "patch_sha256": "0b8fcd7fda35392a9081d02986e20568989c3a6253b46fd5dbc458ea65d93d15",
+      "schedule": {
+        "busy": 0,
+        "flags": [
+          "install2"
+        ],
+        "id": "sdc/install2",
+        "lose": "",
+        "p": "sdc",
+        "us": 1000
+      },
+      "seconds": 4.144,
+      "seeds": 500,
+      "tested": 1301,
+      "totals": null,
+      "violation": [
+        "I1",
+        "C[0].reply.volume.volume_context.InstallationID",
+        "1c078b073d75512d",
+        "1c078b073d75512c"
+      ]
+    },
+    "weight_bytes": 19842
+  },
+  {
+    "cost": {
+      "nvme": 14,
+      "sdc": 10
+    },
+    "edit": "A.byName",
+    "kept": true,
+    "proposal": 72,
+    "retained": 72,
+    "verdict": {
+      "accepted": true,
+      "baseline": {
+        "nvme": 16,
+        "sdc": 11
+      },
+      "conditional_floor": {
+        "nvme": 10,
+        "sdc": 7
+      },
+      "decision": "keep-for-review",
+      "failures": 0,
+      "grpc": {
+        "ordered": {
+          "differences": [
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "sdc",
+              "point": "A.publisher"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "A.byName"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "empty2"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "withdraw2"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "Internal",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "Internal",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "A.publisher"
+            }
+          ],
+          "required": false,
+          "tested": 29
+        },
+        "rejected": [],
+        "tested": 37,
+        "waived": [
+          {
+            "diff": {
+              "base": [
+                "A",
+                "NotFound",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "NotFound",
+                "OK"
+              ]
+            },
+            "p": "sdc",
+            "point": "A.publisher"
+          },
+          {
+            "diff": {
+              "base": [
+                "A",
+                "NotFound",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "NotFound",
+                "OK"
+              ]
+            },
+            "p": "nvme",
+            "point": "A.byName"
+          },
+          {
+            "diff": {
+              "base": [
+                "A",
+                "Internal",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "Internal",
+                "OK"
+              ]
+            },
+            "p": "nvme",
+            "point": "A.publisher"
+          }
+        ]
+      },
+      "mode": "guarded",
+      "patch_sha256": "32a39548fb9bed87e5de65f701fcb828489b8479454bdb65aba2587c40bd21fc",
+      "seconds": 7.176,
+      "seeds": 500,
+      "tested": 1301,
+      "tlc": {
+        "defect": "",
+        "detected": "pass",
+        "distinct": 330,
+        "expected": "pass",
+        "generated": 660,
+        "module": "GoSnapshots"
+      },
+      "totals": {
+        "nvme": 14,
+        "sdc": 10
+      }
+    },
+    "weight_bytes": 13223
+  },
+  {
+    "cost": {
+      "nvme": 14,
+      "sdc": 10
+    },
+    "edit": "S.registry",
+    "kept": false,
+    "proposal": 584,
+    "retained": 72,
+    "verdict": {
+      "accepted": false,
+      "decision": "reject",
+      "failures": 33,
+      "mode": "guarded",
+      "patch_sha256": "0be272ad4dc38d15291562e25b9d7b5d4aa19f2a0e91f1ddb1eb8947b06e0800",
+      "schedule": {
+        "busy": 0,
+        "flags": [
+          "unregistered"
+        ],
+        "id": "nvme/unregistered",
+        "lose": "",
+        "p": "nvme",
+        "us": 1000
+      },
+      "seconds": 4.152,
+      "seeds": 500,
+      "tested": 1301,
+      "totals": null,
+      "violation": [
+        "I4",
+        "S[2].code",
+        "NotFound",
+        "OK"
+      ]
+    },
+    "weight_bytes": 9921
+  },
+  {
+    "cost": {
+      "nvme": 13,
+      "sdc": 9
+    },
+    "edit": "C.poolName",
+    "kept": true,
+    "proposal": 73,
+    "retained": 73,
+    "verdict": {
+      "accepted": true,
+      "baseline": {
+        "nvme": 16,
+        "sdc": 11
+      },
+      "conditional_floor": {
+        "nvme": 10,
+        "sdc": 7
+      },
+      "decision": "keep-for-review",
+      "failures": 0,
+      "grpc": {
+        "ordered": {
+          "differences": [
+            {
+              "diff": {
+                "base": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "candidate": [
+                  "C",
+                  "Unavailable",
+                  0,
+                  0
+                ],
+                "first": [
+                  "steps.A",
+                  {
+                    "code": "OK",
+                    "mapped": [
+                      "d0f055a700000000"
+                    ],
+                    "response": {},
+                    "stage": "A",
+                    "writes": [
+                      [
+                        "/api/instances/Volume::70662d6c61623031/action/addMappedSdc",
+                        {
+                          "allowMultipleMappings": "false",
+                          "sdcId": "d0f055a700000000"
+                        }
+                      ]
+                    ]
+                  },
+                  null
+                ],
+                "injected": 1
+              },
+              "p": "sdc",
+              "point": "C.poolName"
+            },
+            {
+              "diff": {
+                "base": [
+                  "C",
+                  "Unavailable",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A",
+                  null,
+                  {
+                    "code": "OK",
+                    "mapped": [
+                      "d0f055a700000000"
+                    ],
+                    "response": {},
+                    "stage": "A",
+                    "writes": [
+                      [
+                        "/api/instances/Volume::70662d6c61623031/action/addMappedSdc",
+                        {
+                          "allowMultipleMappings": "false",
+                          "sdcId": "d0f055a700000000"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "injected": 0
+              },
+              "p": "sdc",
+              "point": "C.check"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "sdc",
+              "point": "A.publisher"
+            },
+            {
+              "diff": {
+                "base": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "candidate": [
+                  "C",
+                  "Unavailable",
+                  0,
+                  0
+                ],
+                "first": [
+                  "steps.A",
+                  {
+                    "code": "OK",
+                    "mapped": [
+                      "15d2cc7400010000"
+                    ],
+                    "response": {},
+                    "stage": "A",
+                    "writes": [
+                      [
+                        "/api/instances/Volume::70662d6c61623031/action/addMappedHost",
+                        {
+                          "allowMultipleMappings": "false",
+                          "hostId": "15d2cc7400010000"
+                        }
+                      ]
+                    ]
+                  },
+                  null
+                ],
+                "injected": 1
+              },
+              "p": "nvme",
+              "point": "C.poolName"
+            },
+            {
+              "diff": {
+                "base": [
+                  "C",
+                  "Unavailable",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A",
+                  null,
+                  {
+                    "code": "OK",
+                    "mapped": [
+                      "15d2cc7400010000"
+                    ],
+                    "response": {},
+                    "stage": "A",
+                    "writes": [
+                      [
+                        "/api/instances/Volume::70662d6c61623031/action/addMappedHost",
+                        {
+                          "allowMultipleMappings": "false",
+                          "hostId": "15d2cc7400010000"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "C.check"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "A.byName"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "empty2"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "withdraw2"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "Internal",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "Internal",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "A.publisher"
+            }
+          ],
+          "required": false,
+          "tested": 29
+        },
+        "rejected": [],
+        "tested": 37,
+        "waived": [
+          {
+            "diff": {
+              "base": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "response.volume.volume_context.StoragePoolName",
+                "",
+                "viki_pool_HDD_20181031"
+              ]
+            },
+            "p": "sdc",
+            "point": "C.poolName"
+          },
+          {
+            "diff": {
+              "base": [
+                "A",
+                "NotFound",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "NotFound",
+                "OK"
+              ]
+            },
+            "p": "sdc",
+            "point": "A.publisher"
+          },
+          {
+            "diff": {
+              "base": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "response.volume.volume_context.StoragePoolName",
+                "",
+                "viki_pool_HDD_20181031"
+              ]
+            },
+            "p": "nvme",
+            "point": "C.poolName"
+          },
+          {
+            "diff": {
+              "base": [
+                "A",
+                "NotFound",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "NotFound",
+                "OK"
+              ]
+            },
+            "p": "nvme",
+            "point": "A.byName"
+          },
+          {
+            "diff": {
+              "base": [
+                "A",
+                "Internal",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "Internal",
+                "OK"
+              ]
+            },
+            "p": "nvme",
+            "point": "A.publisher"
+          }
+        ]
+      },
+      "mode": "guarded",
+      "patch_sha256": "742fb75e8d6b85262773567af7b1929050d03ee812504be193403f0a86e00624",
+      "seconds": 6.843,
+      "seeds": 500,
+      "tested": 1301,
+      "tlc": {
+        "defect": "",
+        "detected": "pass",
+        "distinct": 330,
+        "expected": "pass",
+        "generated": 660,
+        "module": "GoSnapshots"
+      },
+      "totals": {
+        "nvme": 13,
+        "sdc": 9
+      }
+    },
+    "weight_bytes": 8546
+  },
+  {
+    "cost": {
+      "nvme": 12,
+      "sdc": 8
+    },
+    "edit": "C.check",
+    "kept": true,
+    "proposal": 75,
+    "retained": 75,
+    "verdict": {
+      "accepted": true,
+      "baseline": {
+        "nvme": 16,
+        "sdc": 11
+      },
+      "conditional_floor": {
+        "nvme": 10,
+        "sdc": 7
+      },
+      "decision": "keep-for-review",
+      "failures": 0,
+      "grpc": {
+        "ordered": {
+          "differences": [
+            {
+              "diff": {
+                "base": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.C.response.volume.volume_context.StoragePoolName",
+                  "",
+                  "viki_pool_HDD_20181031"
+                ],
+                "injected": 0
+              },
+              "p": "sdc",
+              "point": "C.poolName"
+            },
+            {
+              "diff": {
+                "base": [
+                  "C",
+                  "Unavailable",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A",
+                  null,
+                  {
+                    "code": "OK",
+                    "mapped": [
+                      "d0f055a700000000"
+                    ],
+                    "response": {},
+                    "stage": "A",
+                    "writes": [
+                      [
+                        "/api/instances/Volume::70662d6c61623031/action/addMappedSdc",
+                        {
+                          "allowMultipleMappings": "false",
+                          "sdcId": "d0f055a700000000"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "injected": 0
+              },
+              "p": "sdc",
+              "point": "C.check"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "sdc",
+              "point": "A.publisher"
+            },
+            {
+              "diff": {
+                "base": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.C.response.volume.volume_context.StoragePoolName",
+                  "",
+                  "viki_pool_HDD_20181031"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "C.poolName"
+            },
+            {
+              "diff": {
+                "base": [
+                  "C",
+                  "Unavailable",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A",
+                  null,
+                  {
+                    "code": "OK",
+                    "mapped": [
+                      "15d2cc7400010000"
+                    ],
+                    "response": {},
+                    "stage": "A",
+                    "writes": [
+                      [
+                        "/api/instances/Volume::70662d6c61623031/action/addMappedHost",
+                        {
+                          "allowMultipleMappings": "false",
+                          "hostId": "15d2cc7400010000"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "C.check"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "A.byName"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "empty2"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "withdraw2"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "Internal",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "Internal",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "A.publisher"
+            }
+          ],
+          "required": false,
+          "tested": 29
+        },
+        "rejected": [],
+        "tested": 37,
+        "waived": [
+          {
+            "diff": {
+              "base": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "response.volume.volume_context.StoragePoolName",
+                "",
+                "viki_pool_HDD_20181031"
+              ]
+            },
+            "p": "sdc",
+            "point": "C.poolName"
+          },
+          {
+            "diff": {
+              "base": [
+                "C",
+                "Unavailable",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "Unavailable",
+                "OK"
+              ]
+            },
+            "p": "sdc",
+            "point": "C.check"
+          },
+          {
+            "diff": {
+              "base": [
+                "A",
+                "NotFound",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "NotFound",
+                "OK"
+              ]
+            },
+            "p": "sdc",
+            "point": "A.publisher"
+          },
+          {
+            "diff": {
+              "base": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "response.volume.volume_context.StoragePoolName",
+                "",
+                "viki_pool_HDD_20181031"
+              ]
+            },
+            "p": "nvme",
+            "point": "C.poolName"
+          },
+          {
+            "diff": {
+              "base": [
+                "C",
+                "Unavailable",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "Unavailable",
+                "OK"
+              ]
+            },
+            "p": "nvme",
+            "point": "C.check"
+          },
+          {
+            "diff": {
+              "base": [
+                "A",
+                "NotFound",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "NotFound",
+                "OK"
+              ]
+            },
+            "p": "nvme",
+            "point": "A.byName"
+          },
+          {
+            "diff": {
+              "base": [
+                "A",
+                "Internal",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "Internal",
+                "OK"
+              ]
+            },
+            "p": "nvme",
+            "point": "A.publisher"
+          }
+        ]
+      },
+      "mode": "guarded",
+      "patch_sha256": "c6c280b48edadc1fe83c05f8abf260ceacc377768daf3772bc1272e5f9255578",
+      "seconds": 6.744,
+      "seeds": 500,
+      "tested": 1301,
+      "tlc": {
+        "defect": "",
+        "detected": "pass",
+        "distinct": 330,
+        "expected": "pass",
+        "generated": 660,
+        "module": "GoSnapshots"
+      },
+      "totals": {
+        "nvme": 12,
+        "sdc": 8
+      }
+    },
+    "weight_bytes": 8546
+  },
+  {
+    "cost": {
+      "nvme": 11,
+      "sdc": 8
+    },
+    "edit": "S.connect",
+    "kept": true,
+    "proposal": 203,
+    "retained": 203,
+    "verdict": {
+      "accepted": true,
+      "baseline": {
+        "nvme": 16,
+        "sdc": 11
+      },
+      "conditional_floor": {
+        "nvme": 10,
+        "sdc": 7
+      },
+      "decision": "keep-for-review",
+      "failures": 0,
+      "grpc": {
+        "ordered": {
+          "differences": [
+            {
+              "diff": {
+                "base": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.C.response.volume.volume_context.StoragePoolName",
+                  "",
+                  "viki_pool_HDD_20181031"
+                ],
+                "injected": 0
+              },
+              "p": "sdc",
+              "point": "C.poolName"
+            },
+            {
+              "diff": {
+                "base": [
+                  "C",
+                  "Unavailable",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A",
+                  null,
+                  {
+                    "code": "OK",
+                    "mapped": [
+                      "d0f055a700000000"
+                    ],
+                    "response": {},
+                    "stage": "A",
+                    "writes": [
+                      [
+                        "/api/instances/Volume::70662d6c61623031/action/addMappedSdc",
+                        {
+                          "allowMultipleMappings": "false",
+                          "sdcId": "d0f055a700000000"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "injected": 0
+              },
+              "p": "sdc",
+              "point": "C.check"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "sdc",
+              "point": "A.publisher"
+            },
+            {
+              "diff": {
+                "base": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.C.response.volume.volume_context.StoragePoolName",
+                  "",
+                  "viki_pool_HDD_20181031"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "C.poolName"
+            },
+            {
+              "diff": {
+                "base": [
+                  "C",
+                  "Unavailable",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A",
+                  null,
+                  {
+                    "code": "OK",
+                    "mapped": [
+                      "15d2cc7400010000"
+                    ],
+                    "response": {},
+                    "stage": "A",
+                    "writes": [
+                      [
+                        "/api/instances/Volume::70662d6c61623031/action/addMappedHost",
+                        {
+                          "allowMultipleMappings": "false",
+                          "hostId": "15d2cc7400010000"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "C.check"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "A.byName"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "empty2"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "withdraw2"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "Internal",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "Internal",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "A.publisher"
+            },
+            {
+              "diff": {
+                "base": [
+                  "S",
+                  "Internal",
+                  1,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.P",
+                  null,
+                  {
+                    "code": "OK",
+                    "connections": [
+                      {
+                        "Targets": [
+                          {
+                            "NetworkID": "",
+                            "Portal": "[127.0.0.2:invalid]:4420",
+                            "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                          },
+                          {
+                            "NetworkID": "",
+                            "Portal": "127.0.0.3:4420",
+                            "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                          },
+                          {
+                            "NetworkID": "",
+                            "Portal": "[127.0.0.1:invalid]:4420",
+                            "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                          },
+                          {
+                            "NetworkID": "",
+                            "Portal": "127.0.0.4:4420",
+                            "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                          }
+                        ],
+                        "WWN": "70662d6c6162303164b94e5617523654"
+                      }
+                    ],
+                    "mapped": [
+                      "15d2cc7400010000"
+                    ],
+                    "mounts": [
+                      {
+                        "Device": "$CASE/block",
+                        "Opts": [
+                          "bind"
+                        ],
+                        "Path": "$CASE/target",
+                        "Source": "",
+                        "Type": ""
+                      }
+                    ],
+                    "response": {},
+                    "stage": "P",
+                    "writes": []
+                  }
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "S.connect"
+            }
+          ],
+          "required": false,
+          "tested": 29
+        },
+        "rejected": [],
+        "tested": 37,
+        "waived": [
+          {
+            "diff": {
+              "base": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "response.volume.volume_context.StoragePoolName",
+                "",
+                "viki_pool_HDD_20181031"
+              ]
+            },
+            "p": "sdc",
+            "point": "C.poolName"
+          },
+          {
+            "diff": {
+              "base": [
+                "C",
+                "Unavailable",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "Unavailable",
+                "OK"
+              ]
+            },
+            "p": "sdc",
+            "point": "C.check"
+          },
+          {
+            "diff": {
+              "base": [
+                "A",
+                "NotFound",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "NotFound",
+                "OK"
+              ]
+            },
+            "p": "sdc",
+            "point": "A.publisher"
+          },
+          {
+            "diff": {
+              "base": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "response.volume.volume_context.StoragePoolName",
+                "",
+                "viki_pool_HDD_20181031"
+              ]
+            },
+            "p": "nvme",
+            "point": "C.poolName"
+          },
+          {
+            "diff": {
+              "base": [
+                "C",
+                "Unavailable",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "Unavailable",
+                "OK"
+              ]
+            },
+            "p": "nvme",
+            "point": "C.check"
+          },
+          {
+            "diff": {
+              "base": [
+                "A",
+                "NotFound",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "NotFound",
+                "OK"
+              ]
+            },
+            "p": "nvme",
+            "point": "A.byName"
+          },
+          {
+            "diff": {
+              "base": [
+                "A",
+                "Internal",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "Internal",
+                "OK"
+              ]
+            },
+            "p": "nvme",
+            "point": "A.publisher"
+          },
+          {
+            "diff": {
+              "base": [
+                "S",
+                "Internal",
+                1,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "Internal",
+                "OK"
+              ]
+            },
+            "p": "nvme",
+            "point": "S.connect"
+          }
+        ]
+      },
+      "mode": "guarded",
+      "patch_sha256": "8577aaa4606baaef979029044b72cf68452b1bc65482f7ce4402f7fd657c4e75",
+      "seconds": 6.882,
+      "seeds": 500,
+      "tested": 1301,
+      "tlc": {
+        "defect": "",
+        "detected": "pass",
+        "distinct": 330,
+        "expected": "pass",
+        "generated": 660,
+        "module": "GoSnapshots"
+      },
+      "totals": {
+        "nvme": 11,
+        "sdc": 8
+      }
+    },
+    "weight_bytes": 5387
+  },
+  {
+    "cost": {
+      "nvme": 10,
+      "sdc": 7
+    },
+    "edit": "C.tail",
+    "kept": true,
+    "proposal": 207,
+    "retained": 207,
+    "verdict": {
+      "accepted": true,
+      "baseline": {
+        "nvme": 16,
+        "sdc": 11
+      },
+      "conditional_floor": {
+        "nvme": 10,
+        "sdc": 7
+      },
+      "decision": "keep-for-review",
+      "failures": 0,
+      "grpc": {
+        "ordered": {
+          "differences": [
+            {
+              "diff": {
+                "base": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.C.response.volume.volume_context.StoragePoolName",
+                  "",
+                  "viki_pool_HDD_20181031"
+                ],
+                "injected": 0
+              },
+              "p": "sdc",
+              "point": "C.poolName"
+            },
+            {
+              "diff": {
+                "base": [
+                  "C",
+                  "Unavailable",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A",
+                  null,
+                  {
+                    "code": "OK",
+                    "mapped": [
+                      "d0f055a700000000"
+                    ],
+                    "response": {},
+                    "stage": "A",
+                    "writes": [
+                      [
+                        "/api/instances/Volume::70662d6c61623031/action/addMappedSdc",
+                        {
+                          "allowMultipleMappings": "false",
+                          "sdcId": "d0f055a700000000"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "injected": 0
+              },
+              "p": "sdc",
+              "point": "C.check"
+            },
+            {
+              "diff": {
+                "base": [
+                  "C",
+                  "Unknown",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A",
+                  null,
+                  {
+                    "code": "OK",
+                    "mapped": [
+                      "d0f055a700000000"
+                    ],
+                    "response": {},
+                    "stage": "A",
+                    "writes": [
+                      [
+                        "/api/instances/Volume::70662d6c61623031/action/addMappedSdc",
+                        {
+                          "allowMultipleMappings": "false",
+                          "sdcId": "d0f055a700000000"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "injected": 0
+              },
+              "p": "sdc",
+              "point": "tail101"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "sdc",
+              "point": "A.publisher"
+            },
+            {
+              "diff": {
+                "base": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.C.response.volume.volume_context.StoragePoolName",
+                  "",
+                  "viki_pool_HDD_20181031"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "C.poolName"
+            },
+            {
+              "diff": {
+                "base": [
+                  "C",
+                  "Unavailable",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A",
+                  null,
+                  {
+                    "code": "OK",
+                    "mapped": [
+                      "15d2cc7400010000"
+                    ],
+                    "response": {},
+                    "stage": "A",
+                    "writes": [
+                      [
+                        "/api/instances/Volume::70662d6c61623031/action/addMappedHost",
+                        {
+                          "allowMultipleMappings": "false",
+                          "hostId": "15d2cc7400010000"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "C.check"
+            },
+            {
+              "diff": {
+                "base": [
+                  "C",
+                  "Unknown",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A",
+                  null,
+                  {
+                    "code": "OK",
+                    "mapped": [
+                      "15d2cc7400010000"
+                    ],
+                    "response": {},
+                    "stage": "A",
+                    "writes": [
+                      [
+                        "/api/instances/Volume::70662d6c61623031/action/addMappedHost",
+                        {
+                          "allowMultipleMappings": "false",
+                          "hostId": "15d2cc7400010000"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "tail101"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "A.byName"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "empty2"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "NotFound",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "NotFound",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "withdraw2"
+            },
+            {
+              "diff": {
+                "base": [
+                  "A",
+                  "Internal",
+                  0,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.A.code",
+                  "Internal",
+                  "OK"
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "A.publisher"
+            },
+            {
+              "diff": {
+                "base": [
+                  "S",
+                  "Internal",
+                  1,
+                  0
+                ],
+                "candidate": [
+                  "P",
+                  "OK",
+                  1,
+                  1
+                ],
+                "first": [
+                  "steps.P",
+                  null,
+                  {
+                    "code": "OK",
+                    "connections": [
+                      {
+                        "Targets": [
+                          {
+                            "NetworkID": "",
+                            "Portal": "[127.0.0.2:invalid]:4420",
+                            "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                          },
+                          {
+                            "NetworkID": "",
+                            "Portal": "127.0.0.3:4420",
+                            "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                          },
+                          {
+                            "NetworkID": "",
+                            "Portal": "[127.0.0.1:invalid]:4420",
+                            "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                          },
+                          {
+                            "NetworkID": "",
+                            "Portal": "127.0.0.4:4420",
+                            "Target": "nqn.1988-11.com.dell.mock:e6e2d5b871f1403E169D00000"
+                          }
+                        ],
+                        "WWN": "70662d6c6162303164b94e5617523654"
+                      }
+                    ],
+                    "mapped": [
+                      "15d2cc7400010000"
+                    ],
+                    "mounts": [
+                      {
+                        "Device": "$CASE/block",
+                        "Opts": [
+                          "bind"
+                        ],
+                        "Path": "$CASE/target",
+                        "Source": "",
+                        "Type": ""
+                      }
+                    ],
+                    "response": {},
+                    "stage": "P",
+                    "writes": []
+                  }
+                ],
+                "injected": 0
+              },
+              "p": "nvme",
+              "point": "S.connect"
+            }
+          ],
+          "required": false,
+          "tested": 29
+        },
+        "rejected": [],
+        "tested": 37,
+        "waived": [
+          {
+            "diff": {
+              "base": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "response.volume.volume_context.StoragePoolName",
+                "",
+                "viki_pool_HDD_20181031"
+              ]
+            },
+            "p": "sdc",
+            "point": "C.poolName"
+          },
+          {
+            "diff": {
+              "base": [
+                "C",
+                "Unavailable",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "Unavailable",
+                "OK"
+              ]
+            },
+            "p": "sdc",
+            "point": "C.check"
+          },
+          {
+            "diff": {
+              "base": [
+                "A",
+                "NotFound",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "NotFound",
+                "OK"
+              ]
+            },
+            "p": "sdc",
+            "point": "A.publisher"
+          },
+          {
+            "diff": {
+              "base": [
+                "C",
+                "Unknown",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "Unknown",
+                "OK"
+              ]
+            },
+            "p": "sdc",
+            "point": "tail101"
+          },
+          {
+            "diff": {
+              "base": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "response.volume.volume_context.StoragePoolName",
+                "",
+                "viki_pool_HDD_20181031"
+              ]
+            },
+            "p": "nvme",
+            "point": "C.poolName"
+          },
+          {
+            "diff": {
+              "base": [
+                "C",
+                "Unavailable",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "Unavailable",
+                "OK"
+              ]
+            },
+            "p": "nvme",
+            "point": "C.check"
+          },
+          {
+            "diff": {
+              "base": [
+                "A",
+                "NotFound",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "NotFound",
+                "OK"
+              ]
+            },
+            "p": "nvme",
+            "point": "A.byName"
+          },
+          {
+            "diff": {
+              "base": [
+                "A",
+                "Internal",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "Internal",
+                "OK"
+              ]
+            },
+            "p": "nvme",
+            "point": "A.publisher"
+          },
+          {
+            "diff": {
+              "base": [
+                "S",
+                "Internal",
+                1,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "Internal",
+                "OK"
+              ]
+            },
+            "p": "nvme",
+            "point": "S.connect"
+          },
+          {
+            "diff": {
+              "base": [
+                "C",
+                "Unknown",
+                0,
+                0
+              ],
+              "candidate": [
+                "P",
+                "OK",
+                1,
+                1
+              ],
+              "first": [
+                "code",
+                "Unknown",
+                "OK"
+              ]
+            },
+            "p": "nvme",
+            "point": "tail101"
+          }
+        ]
+      },
+      "mode": "guarded",
+      "patch_sha256": "03ed4d90cb279ead8af5c69f0d7d7d8e43d0c4a37ba73de9d10e1d14fa506e36",
+      "seconds": 6.543,
+      "seeds": 500,
+      "tested": 1301,
+      "tlc": {
+        "defect": "",
+        "detected": "pass",
+        "distinct": 330,
+        "expected": "pass",
+        "generated": 660,
+        "module": "GoSnapshots"
+      },
+      "totals": {
+        "nvme": 10,
+        "sdc": 7
+      }
+    },
+    "weight_bytes": 1912
+  },
+  {
+    "cost": {
+      "nvme": 10,
+      "sdc": 7
+    },
+    "edit": "A.status",
+    "kept": false,
+    "proposal": 239,
+    "retained": 207,
+    "verdict": {
+      "accepted": false,
+      "decision": "reject",
+      "failures": 499,
+      "mode": "guarded",
+      "patch_sha256": "48509f408dd255998082c9791978c73a70b237505f54c5c4e9a2a0fbf7114e74",
+      "schedule": {
+        "busy": 0,
+        "flags": [
+          "other"
+        ],
+        "id": "sdc/other",
+        "lose": "",
+        "p": "sdc",
+        "us": 1000
+      },
+      "seconds": 3.541,
+      "seeds": 500,
+      "tested": 1301,
+      "totals": null,
+      "violation": [
+        "I3",
+        "backend",
+        [],
+        [
+          "blind-map"
+        ]
+      ]
+    },
+    "weight_bytes": 1912
+  },
+  {
+    "cost": {
+      "nvme": 10,
+      "sdc": 7
+    },
+    "edit": "S.exists",
+    "kept": false,
+    "proposal": 463,
+    "retained": 207,
+    "verdict": {
+      "accepted": false,
+      "decision": "reject",
+      "failures": 24,
+      "mode": "guarded",
+      "patch_sha256": "12758eaf68c2fdfa0d85f26cacfc6cf3e78b91ae88aa1f1bffbc5a0c0c45cd33",
+      "schedule": {
+        "busy": 0,
+        "flags": [
+          "deleted"
+        ],
+        "id": "nvme/deleted",
+        "lose": "",
+        "p": "nvme",
+        "us": 1000
+      },
+      "seconds": 3.595,
+      "seeds": 500,
+      "tested": 1301,
+      "totals": null,
+      "violation": [
+        "I4",
+        "S[2].code",
+        "NotFound",
+        "OK"
+      ]
+    },
+    "weight_bytes": 1138
+  }
+]

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>PowerFlex CSI · Go 优化实验 03</title>
+<style>@CSS@</style>
+</head>
+<body>
+<header><div class="wrap header">
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#093f3f"/><g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path stroke="#72e0c1" d="m6 11 10-5 10 5-10 5z"/><path stroke="#fff" d="m6 16 10 5 10-5M6 21l10 5 10-5"/></g></svg><span>PowerFlex CSI</span><span class="slug">实验 03</span></div>
+<div class="links"><a href="https://www.datadoghq.com/blog/ai/harness-first-agents/" target="_blank" rel="noopener">Datadog 原文 ↗</a>
+<a href="https://github.com/dell/csi-powerflex/tree/ce06b85937171dc7e6a99e7ac58d9e5bb1865ef6" target="_blank" rel="noopener">上游 <code>ce06b859</code> ↗</a></div>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<div class="kicker"><span class="dot"></span>真实 Go 驱动 · 本地 Mock · 无真实阵列</div>
+<h1>卷上线时，哪些请求能省？</h1>
+<p>沿用原实验的变化时点，Agent 保留了 10 个提案中的 2 个。连续上线 64 个 NVMe 卷，共省 65 次请求，<strong>其中 64 次来自合并主机列表查询</strong>。如果要求每次读取失败的表现也一致，原来 16 次请求都要保留。</p>
+</div>
+<div class="menu" aria-label="实验章节" id="nav">
+<button data-pane="cost" aria-pressed="true">调用与下界</button>
+<button data-pane="agent" aria-pressed="false">Agent 逐轮提案</button>
+<button data-pane="matrix" aria-pressed="false">组合实验</button>
+<button data-pane="fault" aria-pressed="false">故障回放</button>
+<button data-pane="speed" aria-pressed="false">性能实测</button>
+<button data-pane="code" aria-pressed="false">补丁与复现</button>
+</div>
+<div class="controls" id="controls">
+<div class="seg" id="protocols" aria-label="协议"><button data-p="nvme" aria-pressed="true">NVMe/TCP</button><button data-p="sdc" aria-pressed="false">SDC</button></div>
+<label id="profileCtl"><span>正确性条件</span><select id="mode">
+<option value="guarded">RPC 内稳定，允许省尾读</option>
+<option value="late_gate">稳定，保留尾读</option>
+<option value="churn" selected>指定时点可变 · 原实验</option>
+<option value="pool_fault">另保留池名反查故障</option>
+<option value="exact_slots">逐次读取故障等价</option>
+</select></label>
+<span class="meta mono" id="scope"></span>
+</div>
+<noscript>请启用 JavaScript 查看离线记录，或阅读实验包内 README.md。</noscript>
+<section id="cost">
+<div class="hero card" id="hero" aria-live="polite"></div>
+<div class="pair">
+<div class="card pad"><div class="overline">01 · 假设改变时</div><h2>冷启动与缓存生效后</h2>
+<p class="small" id="costTip">点选上游原版下方的条件，查看对应调用和下界。</p><div id="choice"></div></div>
+<div class="card pad"><div class="overline">02 · 请求按阶段拆分</div><h2>一次卷上线经过四个 CSI 方法</h2>
+<div class="legend"><span><i class="keep"></i>保留 GET</span><span><i class="write"></i>必要 POST</span><span><i class="skip"></i>省去 GET</span></div>
+<div id="track"></div><div id="siteDetail" class="explain" aria-live="polite"></div></div>
+</div>
+<div class="card pad">
+<div class="row"><h2>下界由哪些观察决定？</h2><button class="outline" data-go="fault">看会改变结论的故障 →</button></div>
+<div id="bound"></div>
+<details><summary>查看推导方法与限制</summary><p>对正常历史和一个只改动某项事实的历史，找出两者第一次必须做出不同决定的时刻。及时返回且能区分两者的读取形成一个集合。正确策略必须命中每个集合。枚举 GET 子集求最小命中数，再加建卷和映射这两个独立 POST。</p>
+<p>原模型对同一时段内等价的读取只记一类。限定早期主机解析、池校验、连接等决策时点，不允许先盲写、跨 RPC 共享易变事实或引入批量接口。保留逐次故障时，另按 CSI 方法和路径统计能改变外部结果的最高调用序号。单次 503 可被尾读重试吸收，连续 101 次失败能改变结果。</p>
+<p>有限模型检查和 Go 轨迹复验各自存在抽象边界。结论适用于这里的接口、决策时点和故障规则，不能推出所有 CSI 实现的绝对最优性。</p></details></div>
+</section>
+<section id="agent" hidden>
+<div class="card pad">
+<div class="overline">五次从原版出发 · 50 份静态 Go 提案</div>
+<div id="deepTitle"></div>
+<div class="trialGrid"><div id="deepList"></div><div id="deepDetail" aria-live="polite"></div></div>
+<details><summary>对比五档独立搜索</summary><div class="scroll" id="deepAll"></div><p>共 101,180 次 DST。通过快速检查的 15 份提案各跑了 37 条按用途和 29 条按网关序号的 gRPC 对照。14 份达到各自条件的提案通过了 TLC，5 个最终选择单独重跑上游套件。调整条件时，下一份提案的起点也会改变。</p></details>
+</div>
+<div class="card pad"><details><summary>对照原先只使用快速验收的 10 轮提案 · 指定时点可变</summary>
+<div class="overline">静态 Go 补丁 · 先验收再测量</div>
+<h2>10 轮中，2 轮降低了请求数</h2>
+<p>按原版两个协议中各读取点的响应字节总数排序。每轮在上轮保留的代码上叠加一个改动，独立编译。先过 2,420 个确定性用例，才有资格测成功路径。失败时保留上一版，保存一个可复现的小样本。</p>
+<div class="trialGrid"><div id="trials"></div><div id="trialDetail" aria-live="polite"></div></div>
+</details></div>
+<div class="card pad"><h2>如果只看上游测试，会多留下 5 个错误改动</h2><p>下面把每一项单独应用于原版。逐轮提案会累计已保留的改动，两组输入不同。上游通过指默认服务测试套件通过，3 个上游自带的跳过项保留。</p><div id="ablations" class="scroll"></div></div>
+</section>
+<section id="matrix" hidden>
+<div class="card pad"><div class="overline">读取已保存的 Go 实测记录</div><h2 id="matrixHead"></h2><p id="matrixHelp"></p>
+<div class="row presets" id="presets"><button data-preset="0" class="outline">原版</button><button data-preset="all" class="outline">全部尝试省去</button><button data-preset="best" class="solid">载入当前条件下的最优解</button></div>
+<div class="trialGrid"><div id="bits"></div><div id="outcome" aria-live="polite"></div></div>
+</div>
+<div class="card pad"><h2>另一条路线如何找到同一份补丁？</h2><p>搜索构建一次性测完全部开关组合。提案器从最便宜的可选项开始，每次只看到当前候选的首个反例，用它淘汰其他同样失败的候选。下表可点选任一轮。最终会重新生成不含开关的静态 Go 差异并独立复验。</p><div id="cegis"></div></div>
+</section>
+<section id="fault" hidden>
+<div class="card pad"><div class="overline">本地 CSI gRPC → Go 服务 → SDK → Dell HTTP Mock</div><div class="row"><h2>同一故障，两个版本如何响应？</h2>
+<div class="seg" aria-label="故障定位"><button data-rule="named" aria-pressed="true">按查询用途</button><button data-rule="ordered" aria-pressed="false">按网关序号</button></div></div>
+<div class="row"><label for="faultChoice">故障场景</label><select id="faultChoice"></select></div>
+<p id="faultNote"></p><div id="compare" aria-live="polite"></div><div id="faultTotals"></div></div>
+<div class="pair">
+<div class="card pad"><h2>并发写入依赖后端语义</h2><div id="actors"></div></div>
+<div class="card pad"><h2>最后一次检查之后仍可能变化</h2><p>模拟成功 Stage 后，卷已改映射，旧设备仍在。原版和四个候选都能提交模拟绑定。</p>
+<div class="miniSteps"><span>Stage 成功</span><b>→</b><span>额外 GET 为真</span><b>→</b><span class="warnText">改映射</span><b>→</b><span>绑定</span></div>
+<p>把改映射移到额外 GET 之前，可以及时停止。放在 GET 之后，观察值与健康情况相同。要保证绑定瞬间仍有所有权，还需要执行端拒绝失效令牌、同步撤销设备等机制。此处没有验证真机的撤销行为。</p></div>
+</div>
+<div class="card pad"><h2>如何把 Go 轨迹交给 TLC？</h2><div id="checks"></div><p class="small">数字是带配置的执行次数。前序失败会遮蔽后续故障。相同输入可在不同配置出现，不能当作相互独立的生产样本。</p></div>
+</section>
+<section id="speed" hidden>
+<div class="card pad" id="stream"></div>
+<div class="card pad"><div class="overline">冷缓存 · 真实墙钟 · 合成等待</div>
+<div class="row"><h2>四次方法调用的耗时</h2>
+<div class="seg" id="delayCtl" aria-label="每次 HTTP 附加等待"><button data-delay="0" aria-pressed="false">无附加</button><button data-delay="2000" aria-pressed="false">2 ms</button><button data-delay="5000" aria-pressed="true">5 ms</button></div></div>
+<p>每个网关请求额外等待所选时长。表中为第一轮数据，横条是全部样本的 p50。每个区组按两版的中位数之比算出降幅，再取 20 个降幅的中位数。区间由区组重采样得到。</p><div id="latency" aria-live="polite"></div><p class="small">两轮各 3,600 条样本，每格每轮 120 条，分开统计。区组内打乱程序顺序，每版本每协议预热 1 次，测量 6 次。p95 采用最近秩。区组自助重采样 2,000 次。测量包含 HTTP、观察器和模拟设备逻辑，排除环境初始化与设备暴露。</p></div>
+<div class="card pad"><div class="overline">独立敏感性实验 · 仅 NVMe ControllerPublishVolume</div>
+<h2>一次主机列表查询的成本随列表长度增长</h2>
+<p>保留真实夹具中的 11 行，在列表开头加入不匹配的合成记录。主机路径使用预先生成的相同 JSON，其他路径沿用 Dell Mock。不加网络等待。这里只比较原版与单独合并列表的补丁。</p>
+<div id="scale" class="scroll"></div>
+<p class="small">使用 20 个平衡交叉区组，每格 120 次。分配量涵盖客户端、观测器和服务端整个 Go 进程，不等于常驻内存。两个版本仍需线性读取主机列表。</p></div>
+<div class="card pad" id="direct"></div>
+</section>
+<section id="code" hidden>
+<div class="card pad" id="patch"></div>
+<div class="card pad"><div class="overline">已随实验包提供源码快照和完整证据</div><h2>本地复验</h2><p>以下命令在解压后的 <code>powerflex-go</code> 目录执行。路径参数改为自己的空白工作目录。审计只需 Python 3.12 或更新版本。重新编译需要 Go、Git、依赖下载和隔离的 Linux 测试环境，在 Apple Silicon 上可由随包工具启动离线临时虚拟机。</p>
+<pre id="commands"></pre>
+<p class="warning">构建有两处适配。固定提交的 12 个 Dell 模块的 24 条校验记录与公开下载不一致，使用独立 modfile 和公开校验数据库验证同版本依赖。另在临时副本中修复 common v1.13.0 的两个 protobuf 描述符长度字节，重新生成的 413 字节描述符完全一致。这两处都未写入交付的驱动补丁。</p>
+<h3>沿源码核对</h3><div id="sources" class="sourceLinks"></div>
+</div>
+</section>
+<footer>仅覆盖单系统、预探测、8 GiB 单写裸块卷的指定路径。未连接真实 PowerFlex、Kubernetes 或数据面。报告使用包内测试记录，只有外部资料链接需要联网。</footer>
+</main>
+<script id="measured" type="application/json">@MEASUREMENTS@</script>
+<script>@JS@</script>
+</body>
+</html>

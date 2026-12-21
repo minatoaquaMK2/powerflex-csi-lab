@@ -1,0 +1,118 @@
+diff --git a/service/node.go b/service/node.go
+index f5c9b9e..d6d6a96 100644
+--- a/service/node.go
++++ b/service/node.go
+@@ -204,11 +204,12 @@ func (s *service) NodePublishVolume(
+ 		}
+ 	}
+ 	s.logStatistics()
++	log := csmlog.WithContext(ctx)
+ 	volumeContext := req.GetVolumeContext()
+-	if volumeContext != nil {
+-		csmlog.WithContext(ctx).Info("VolumeContext:")
++	if volumeContext != nil && csmlog.GetLevel() >= csmlog.InfoLevel {
++		log.Info("VolumeContext:")
+ 		for key, value := range volumeContext {
+-			csmlog.WithContext(ctx).WithFields(csmlog.Fields{key: value}).Info("Found VolumeContext entry")
++			log.WithFields(csmlog.Fields{key: value}).Info("Found VolumeContext entry")
+ 		}
+ 	}
+ 
+@@ -216,7 +217,7 @@ func (s *service) NodePublishVolume(
+ 	if ok && strings.ToLower(ephemeral) == "true" {
+ 		resp, err := s.ephemeralNodePublish(ctx, req)
+ 		if err != nil {
+-			csmlog.WithContext(ctx).Errorf("ephemeralNodePublish returned an error: %v", err)
++			log.Errorf("ephemeralNodePublish returned an error: %v", err)
+ 		}
+ 		return resp, err
+ 	}
+@@ -226,7 +227,7 @@ func (s *service) NodePublishVolume(
+ 		return nil, status.Error(codes.InvalidArgument,
+ 			"volume ID is required")
+ 	}
+-	csmlog.WithContext(ctx).Infof("[NodePublishVolume] CSI volume ID: %s", csiVolID)
++	log.Infof("[NodePublishVolume] CSI volume ID: %s", csiVolID)
+ 
+ 	// Check for NFS protocol
+ 	fsType := volumeContext[KeyFsType]
+@@ -236,10 +237,10 @@ func (s *service) NodePublishVolume(
+ 	}
+ 
+ 	volID := getVolumeIDFromCsiVolumeID(csiVolID)
+-	csmlog.WithContext(ctx).Infof("[NodePublishVolume] volumeID: %s", volID)
++	log.Infof("[NodePublishVolume] volumeID: %s", volID)
+ 
+ 	systemID := s.getSystemIDFromCsiVolumeID(csiVolID)
+-	csmlog.WithContext(ctx).Infof("[NodePublishVolume] extracted system ID: %s from CSI volume ID: %s", systemID, csiVolID)
++	log.Infof("[NodePublishVolume] extracted system ID: %s from CSI volume ID: %s", systemID, csiVolID)
+ 	if systemID == "" {
+ 		// use default system
+ 		systemID = s.opts.defaultSystemID
+@@ -249,7 +250,7 @@ func (s *service) NodePublishVolume(
+ 			"systemID is not found in the request and there is no default system")
+ 	}
+ 
+-	csmlog.WithContext(ctx).Infof("[NodePublishVolume] probing system %s", systemID)
++	log.Infof("[NodePublishVolume] probing system %s", systemID)
+ 	// Probe the system to make sure it is managed by driver
+ 	if err := s.requireProbe(ctx, systemID); err != nil {
+ 		return nil, err
+@@ -314,7 +315,7 @@ func (s *service) NodePublishVolume(
+ 		if s.migrationHook != nil && pvName != "" {
+ 			mig, migErr := s.migrationHook.NodePublishMigrationCheck(ctx, pvName)
+ 			if migErr != nil {
+-				csmlog.WithContext(ctx).Warnf("migration check failed for PV %s: %v", pvName, migErr)
++				log.Warnf("migration check failed for PV %s: %v", pvName, migErr)
+ 			}
+ 			if mig {
+ 				isMigration = true
+@@ -334,7 +335,7 @@ func (s *service) NodePublishVolume(
+ 		symlinkPath, _, err := gofsutil.WWNToDevicePathX(context.Background(), nguid)
+ 		if err != nil || symlinkPath == "" {
+ 			errmsg := fmt.Sprintf("device path not found for nguid %s: %s", nguid, err)
+-			csmlog.WithContext(ctx).Error(errmsg)
++			log.Error(errmsg)
+ 			if isMigration && s.migrationHook != nil {
+ 				podRef := preflightPkg.CreatePodReference(podNamespace, podName, podUID)
+ 				s.migrationHook.OnNodePublishFailed(pvName, podRef, errmsg)
+@@ -599,8 +600,39 @@ func (s *service) getSDCMappedVol(volumeID string, systemID string, maxRetry int
+ 	return sdcMappedVol, err
+ }
+ 
++// Only construct a lookup key for canonical PowerFlex IDs.
++func canonicalSDCID(id string) bool {
++	if len(id) != 16 {
++		return false
++	}
++	for i := 0; i < len(id); i++ {
++		c := id[i]
++		if (c < '0' || c > '9') && (c < 'a' || c > 'f') {
++			return false
++		}
++	}
++	return true
++}
++
+ // Get the volumes published to the SDC (given by SdcMappedVolume) and scan for requested vol id
+ func getMappedVol(volID string, systemID string) (*goscaleio.SdcMappedVolume, error) {
++	// On Linux the SDK maps each canonical ID pair to one case-sensitive
++	// by-id entry. Resolve it afresh. Keep the SDK scan for all failures,
++	// including dangling links (the SDK may return an empty device path).
++	if canonicalSDCID(systemID) && canonicalSDCID(volID) {
++		start := time.Now()
++		dir := goscaleio.FSDevDirectoryPrefix + "/dev/disk/by-id"
++		if f, err := os.Open(dir); err == nil {
++			_ = f.Close()
++			if dev, err := filepath.EvalSymlinks(dir + "/emc-vol-" + systemID + "-" + volID); err == nil {
++				goscaleio.TimeSpent("GetLocalVolumeMap", start)
++				v := &goscaleio.SdcMappedVolume{MdmID: systemID, VolumeID: volID, SdcDevice: dev}
++				csmlog.Infof("Found matching SDC mapped volume %v", v)
++				return v, nil
++			}
++		}
++	}
++
+ 	// get source path of volume/device
+ 	localVols, _ := goscaleio.GetLocalVolumeMap()
+ 	var sdcMappedVol *goscaleio.SdcMappedVolume

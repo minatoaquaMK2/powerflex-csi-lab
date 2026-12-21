@@ -1,0 +1,630 @@
+{
+  "check": {
+    "defect": "",
+    "detected": "pass",
+    "distinct": 33792,
+    "expected": "pass",
+    "generated": 67584,
+    "module": "OrdinalBound"
+  },
+  "including_exhaustion": {
+    "nvme": {
+      "experiments": [
+        {
+          "bad_responses": 1,
+          "case": "A.byName",
+          "chain_index": 9,
+          "distinguishes": true,
+          "group": "A /api/instances/System::14dbbf5617523654/relationships/Sdc",
+          "ordinal": 2
+        },
+        {
+          "bad_responses": 1,
+          "case": "A.guid",
+          "chain_index": 8,
+          "distinguishes": false,
+          "group": "A /api/instances/System::14dbbf5617523654/relationships/Sdc",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "A.publisher",
+          "chain_index": 11,
+          "distinguishes": true,
+          "group": "A /api/instances/System::14dbbf5617523654/relationships/Sdc",
+          "ordinal": 3
+        },
+        {
+          "bad_responses": 1,
+          "case": "A.status",
+          "chain_index": 10,
+          "distinguishes": true,
+          "group": "A /api/instances/Volume::70662d6c61623031",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.check",
+          "chain_index": 6,
+          "distinguishes": true,
+          "group": "C /api/types/StoragePool/instances",
+          "ordinal": 3
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.install",
+          "chain_index": 5,
+          "distinguishes": true,
+          "group": "C /api/types/System/instances",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.poolName",
+          "chain_index": 4,
+          "distinguishes": true,
+          "group": "C /api/types/StoragePool/instances",
+          "ordinal": 2
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.receipt",
+          "chain_index": 3,
+          "distinguishes": true,
+          "group": "C /api/instances/Volume::70662d6c61623031",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.resolve",
+          "chain_index": 1,
+          "distinguishes": true,
+          "group": "C /api/types/StoragePool/instances",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.tail",
+          "chain_index": 7,
+          "distinguishes": false,
+          "group": "C /api/instances/Volume::70662d6c61623031",
+          "ordinal": 2
+        },
+        {
+          "bad_responses": 1,
+          "case": "S.connect",
+          "chain_index": 16,
+          "distinguishes": true,
+          "group": "S /api/types/Sdt/instances",
+          "ordinal": 2
+        },
+        {
+          "bad_responses": 1,
+          "case": "S.discovery",
+          "chain_index": 13,
+          "distinguishes": true,
+          "group": "S /api/types/Sdt/instances",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "S.exists",
+          "chain_index": 14,
+          "distinguishes": true,
+          "group": "S /api/instances/Volume::70662d6c61623031",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "S.registry",
+          "chain_index": 15,
+          "distinguishes": true,
+          "group": "S /api/types/System/instances",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 101,
+          "case": "tail101",
+          "chain_index": 7,
+          "distinguishes": true,
+          "group": "C /api/instances/Volume::70662d6c61623031",
+          "ordinal": 2
+        }
+      ],
+      "groups": {
+        "A /api/instances/System::14dbbf5617523654/relationships/Sdc": [
+          8,
+          9,
+          11
+        ],
+        "A /api/instances/Volume::70662d6c61623031": [
+          10
+        ],
+        "C /api/instances/Volume::70662d6c61623031": [
+          3,
+          7
+        ],
+        "C /api/types/StoragePool/instances": [
+          1,
+          4,
+          6
+        ],
+        "C /api/types/System/instances": [
+          5
+        ],
+        "S /api/instances/Volume::70662d6c61623031": [
+          14
+        ],
+        "S /api/types/Sdt/instances": [
+          13,
+          16
+        ],
+        "S /api/types/System/instances": [
+          15
+        ]
+      },
+      "lower": 16,
+      "multiplicity": {
+        "A /api/instances/System::14dbbf5617523654/relationships/Sdc": 3,
+        "A /api/instances/Volume::70662d6c61623031": 1,
+        "C /api/instances/Volume::70662d6c61623031": 2,
+        "C /api/types/StoragePool/instances": 3,
+        "C /api/types/System/instances": 1,
+        "S /api/instances/Volume::70662d6c61623031": 1,
+        "S /api/types/Sdt/instances": 2,
+        "S /api/types/System/instances": 1
+      },
+      "reads": 14,
+      "witness": [
+        1,
+        4,
+        6,
+        3,
+        7,
+        5,
+        8,
+        9,
+        11,
+        10,
+        13,
+        16,
+        14,
+        15
+      ],
+      "writes": [
+        "/api/types/Volume/instances",
+        "/api/instances/Volume::70662d6c61623031/action/addMappedHost"
+      ]
+    },
+    "sdc": {
+      "experiments": [
+        {
+          "bad_responses": 1,
+          "case": "A.guid",
+          "chain_index": 8,
+          "distinguishes": true,
+          "group": "A /api/instances/System::14dbbf5617523654/relationships/Sdc",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "A.publisher",
+          "chain_index": 10,
+          "distinguishes": true,
+          "group": "A /api/instances/System::14dbbf5617523654/relationships/Sdc",
+          "ordinal": 2
+        },
+        {
+          "bad_responses": 1,
+          "case": "A.status",
+          "chain_index": 9,
+          "distinguishes": true,
+          "group": "A /api/instances/Volume::70662d6c61623031",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.check",
+          "chain_index": 6,
+          "distinguishes": true,
+          "group": "C /api/types/StoragePool/instances",
+          "ordinal": 3
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.install",
+          "chain_index": 5,
+          "distinguishes": true,
+          "group": "C /api/types/System/instances",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.poolName",
+          "chain_index": 4,
+          "distinguishes": true,
+          "group": "C /api/types/StoragePool/instances",
+          "ordinal": 2
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.receipt",
+          "chain_index": 3,
+          "distinguishes": true,
+          "group": "C /api/instances/Volume::70662d6c61623031",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.resolve",
+          "chain_index": 1,
+          "distinguishes": true,
+          "group": "C /api/types/StoragePool/instances",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.tail",
+          "chain_index": 7,
+          "distinguishes": false,
+          "group": "C /api/instances/Volume::70662d6c61623031",
+          "ordinal": 2
+        },
+        {
+          "bad_responses": 101,
+          "case": "tail101",
+          "chain_index": 7,
+          "distinguishes": true,
+          "group": "C /api/instances/Volume::70662d6c61623031",
+          "ordinal": 2
+        }
+      ],
+      "groups": {
+        "A /api/instances/System::14dbbf5617523654/relationships/Sdc": [
+          8,
+          10
+        ],
+        "A /api/instances/Volume::70662d6c61623031": [
+          9
+        ],
+        "C /api/instances/Volume::70662d6c61623031": [
+          3,
+          7
+        ],
+        "C /api/types/StoragePool/instances": [
+          1,
+          4,
+          6
+        ],
+        "C /api/types/System/instances": [
+          5
+        ]
+      },
+      "lower": 11,
+      "multiplicity": {
+        "A /api/instances/System::14dbbf5617523654/relationships/Sdc": 2,
+        "A /api/instances/Volume::70662d6c61623031": 1,
+        "C /api/instances/Volume::70662d6c61623031": 2,
+        "C /api/types/StoragePool/instances": 3,
+        "C /api/types/System/instances": 1
+      },
+      "reads": 9,
+      "witness": [
+        1,
+        4,
+        6,
+        3,
+        7,
+        5,
+        8,
+        10,
+        9
+      ],
+      "writes": [
+        "/api/types/Volume/instances",
+        "/api/instances/Volume::70662d6c61623031/action/addMappedSdc"
+      ]
+    }
+  },
+  "one_503": {
+    "nvme": {
+      "experiments": [
+        {
+          "bad_responses": 1,
+          "case": "A.byName",
+          "chain_index": 9,
+          "distinguishes": true,
+          "group": "A /api/instances/System::14dbbf5617523654/relationships/Sdc",
+          "ordinal": 2
+        },
+        {
+          "bad_responses": 1,
+          "case": "A.guid",
+          "chain_index": 8,
+          "distinguishes": false,
+          "group": "A /api/instances/System::14dbbf5617523654/relationships/Sdc",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "A.publisher",
+          "chain_index": 11,
+          "distinguishes": true,
+          "group": "A /api/instances/System::14dbbf5617523654/relationships/Sdc",
+          "ordinal": 3
+        },
+        {
+          "bad_responses": 1,
+          "case": "A.status",
+          "chain_index": 10,
+          "distinguishes": true,
+          "group": "A /api/instances/Volume::70662d6c61623031",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.check",
+          "chain_index": 6,
+          "distinguishes": true,
+          "group": "C /api/types/StoragePool/instances",
+          "ordinal": 3
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.install",
+          "chain_index": 5,
+          "distinguishes": true,
+          "group": "C /api/types/System/instances",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.poolName",
+          "chain_index": 4,
+          "distinguishes": true,
+          "group": "C /api/types/StoragePool/instances",
+          "ordinal": 2
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.receipt",
+          "chain_index": 3,
+          "distinguishes": true,
+          "group": "C /api/instances/Volume::70662d6c61623031",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.resolve",
+          "chain_index": 1,
+          "distinguishes": true,
+          "group": "C /api/types/StoragePool/instances",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.tail",
+          "chain_index": 7,
+          "distinguishes": false,
+          "group": "C /api/instances/Volume::70662d6c61623031",
+          "ordinal": 2
+        },
+        {
+          "bad_responses": 1,
+          "case": "S.connect",
+          "chain_index": 16,
+          "distinguishes": true,
+          "group": "S /api/types/Sdt/instances",
+          "ordinal": 2
+        },
+        {
+          "bad_responses": 1,
+          "case": "S.discovery",
+          "chain_index": 13,
+          "distinguishes": true,
+          "group": "S /api/types/Sdt/instances",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "S.exists",
+          "chain_index": 14,
+          "distinguishes": true,
+          "group": "S /api/instances/Volume::70662d6c61623031",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "S.registry",
+          "chain_index": 15,
+          "distinguishes": true,
+          "group": "S /api/types/System/instances",
+          "ordinal": 1
+        }
+      ],
+      "groups": {
+        "A /api/instances/System::14dbbf5617523654/relationships/Sdc": [
+          8,
+          9,
+          11
+        ],
+        "A /api/instances/Volume::70662d6c61623031": [
+          10
+        ],
+        "C /api/instances/Volume::70662d6c61623031": [
+          3,
+          7
+        ],
+        "C /api/types/StoragePool/instances": [
+          1,
+          4,
+          6
+        ],
+        "C /api/types/System/instances": [
+          5
+        ],
+        "S /api/instances/Volume::70662d6c61623031": [
+          14
+        ],
+        "S /api/types/Sdt/instances": [
+          13,
+          16
+        ],
+        "S /api/types/System/instances": [
+          15
+        ]
+      },
+      "lower": 15,
+      "multiplicity": {
+        "A /api/instances/System::14dbbf5617523654/relationships/Sdc": 3,
+        "A /api/instances/Volume::70662d6c61623031": 1,
+        "C /api/instances/Volume::70662d6c61623031": 1,
+        "C /api/types/StoragePool/instances": 3,
+        "C /api/types/System/instances": 1,
+        "S /api/instances/Volume::70662d6c61623031": 1,
+        "S /api/types/Sdt/instances": 2,
+        "S /api/types/System/instances": 1
+      },
+      "reads": 14,
+      "witness": [
+        1,
+        4,
+        6,
+        3,
+        5,
+        8,
+        9,
+        11,
+        10,
+        13,
+        16,
+        14,
+        15
+      ],
+      "writes": [
+        "/api/types/Volume/instances",
+        "/api/instances/Volume::70662d6c61623031/action/addMappedHost"
+      ]
+    },
+    "sdc": {
+      "experiments": [
+        {
+          "bad_responses": 1,
+          "case": "A.guid",
+          "chain_index": 8,
+          "distinguishes": true,
+          "group": "A /api/instances/System::14dbbf5617523654/relationships/Sdc",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "A.publisher",
+          "chain_index": 10,
+          "distinguishes": true,
+          "group": "A /api/instances/System::14dbbf5617523654/relationships/Sdc",
+          "ordinal": 2
+        },
+        {
+          "bad_responses": 1,
+          "case": "A.status",
+          "chain_index": 9,
+          "distinguishes": true,
+          "group": "A /api/instances/Volume::70662d6c61623031",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.check",
+          "chain_index": 6,
+          "distinguishes": true,
+          "group": "C /api/types/StoragePool/instances",
+          "ordinal": 3
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.install",
+          "chain_index": 5,
+          "distinguishes": true,
+          "group": "C /api/types/System/instances",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.poolName",
+          "chain_index": 4,
+          "distinguishes": true,
+          "group": "C /api/types/StoragePool/instances",
+          "ordinal": 2
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.receipt",
+          "chain_index": 3,
+          "distinguishes": true,
+          "group": "C /api/instances/Volume::70662d6c61623031",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.resolve",
+          "chain_index": 1,
+          "distinguishes": true,
+          "group": "C /api/types/StoragePool/instances",
+          "ordinal": 1
+        },
+        {
+          "bad_responses": 1,
+          "case": "C.tail",
+          "chain_index": 7,
+          "distinguishes": false,
+          "group": "C /api/instances/Volume::70662d6c61623031",
+          "ordinal": 2
+        }
+      ],
+      "groups": {
+        "A /api/instances/System::14dbbf5617523654/relationships/Sdc": [
+          8,
+          10
+        ],
+        "A /api/instances/Volume::70662d6c61623031": [
+          9
+        ],
+        "C /api/instances/Volume::70662d6c61623031": [
+          3,
+          7
+        ],
+        "C /api/types/StoragePool/instances": [
+          1,
+          4,
+          6
+        ],
+        "C /api/types/System/instances": [
+          5
+        ]
+      },
+      "lower": 10,
+      "multiplicity": {
+        "A /api/instances/System::14dbbf5617523654/relationships/Sdc": 2,
+        "A /api/instances/Volume::70662d6c61623031": 1,
+        "C /api/instances/Volume::70662d6c61623031": 1,
+        "C /api/types/StoragePool/instances": 3,
+        "C /api/types/System/instances": 1
+      },
+      "reads": 9,
+      "witness": [
+        1,
+        4,
+        6,
+        3,
+        5,
+        8,
+        10,
+        9
+      ],
+      "writes": [
+        "/api/types/Volume/instances",
+        "/api/instances/Volume::70662d6c61623031/action/addMappedSdc"
+      ]
+    }
+  }
+}

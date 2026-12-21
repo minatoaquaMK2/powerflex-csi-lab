@@ -1,0 +1,44 @@
+diff --git a/service/node.go b/service/node.go
+index f5c9b9e..99f1be5 100644
+--- a/service/node.go
++++ b/service/node.go
+@@ -599,8 +599,39 @@ func (s *service) getSDCMappedVol(volumeID string, systemID string, maxRetry int
+ 	return sdcMappedVol, err
+ }
+ 
++// Only construct a lookup key for canonical PowerFlex IDs.
++func canonicalSDCID(id string) bool {
++	if len(id) != 16 {
++		return false
++	}
++	for i := 0; i < len(id); i++ {
++		c := id[i]
++		if (c < '0' || c > '9') && (c < 'a' || c > 'f') {
++			return false
++		}
++	}
++	return true
++}
++
+ // Get the volumes published to the SDC (given by SdcMappedVolume) and scan for requested vol id
+ func getMappedVol(volID string, systemID string) (*goscaleio.SdcMappedVolume, error) {
++	// On Linux the SDK maps each canonical ID pair to one case-sensitive
++	// by-id entry. Resolve it afresh. Keep the SDK scan for all failures,
++	// including dangling links (the SDK may return an empty device path).
++	if canonicalSDCID(systemID) && canonicalSDCID(volID) {
++		start := time.Now()
++		dir := goscaleio.FSDevDirectoryPrefix + "/dev/disk/by-id"
++		if f, err := os.Open(dir); err == nil {
++			_ = f.Close()
++			if dev, err := filepath.EvalSymlinks(dir + "/emc-vol-" + systemID + "-" + volID); err == nil {
++				goscaleio.TimeSpent("GetLocalVolumeMap", start)
++				v := &goscaleio.SdcMappedVolume{MdmID: systemID, VolumeID: volID, SdcDevice: dev}
++				csmlog.Infof("Found matching SDC mapped volume %v", v)
++				return v, nil
++			}
++		}
++	}
++
+ 	// get source path of volume/device
+ 	localVols, _ := goscaleio.GetLocalVolumeMap()
+ 	var sdcMappedVol *goscaleio.SdcMappedVolume

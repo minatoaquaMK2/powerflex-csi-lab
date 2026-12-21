@@ -1,0 +1,16 @@
+
+/csi-vxflexos
+helm/.ps.out
+service/c.out
+service/test/
+test/integration/c.linux.out
+test/integration/stderr
+semver.mk
+goscaleio/
+gofsutil/
+.idea
+.vscode
+*.log
+csm-common.mk
+go-code-tester
+vendor/

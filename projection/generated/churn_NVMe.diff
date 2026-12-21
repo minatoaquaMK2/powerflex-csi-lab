@@ -1,0 +1,19 @@
+--- baseline.py
++++ churn_NVMe.py
+@@ -13,7 +13,7 @@
+         at(20)
+         v=get('C.receipt','detail')
+         if not v:raise Stop('Unavailable')
+-        name=next((x['name'] for x in get('C.poolName','pool') if x['id']==v['pool']),'')
++        name=pool['name']
+         at(30)
+         inst=get('C.install','system')[0]['install']
+         at(40)
+@@ -34,7 +34,6 @@
+         host=next((x for x in rows if x['guid']=='NODE'),None)
+         nv=host is None
+         if nv:
+-            rows=get('A.byName','hosts')
+             host=next((x for x in rows if x['name']=='node'),None)
+         if not host:raise Stop('HostNotFound')
+         at(20)

@@ -1,0 +1,10 @@
+[
+    {
+        "endpoint": "",
+        "username": "username",
+        "password": "password",
+        "insecure": true,
+        "isDefault": true,
+        "systemID": "123"
+    }
+]

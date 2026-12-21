@@ -1,0 +1,235 @@
+{
+  "manifest": {
+    "m": {
+      "path": "go.mod",
+      "git_blob": "193b98bd4515466567da1d7d830f13af2f5f497b",
+      "url": "https://github.com/dell/csi-powerflex/blob/ce06b85937171dc7e6a99e7ac58d9e5bb1865ef6/go.mod"
+    },
+    "c": {
+      "path": "service/controller.go",
+      "git_blob": "18692755237b8570f3a4d7b5ffa289c832cf5cf9",
+      "url": "https://github.com/dell/csi-powerflex/blob/ce06b85937171dc7e6a99e7ac58d9e5bb1865ef6/service/controller.go"
+    },
+    "s": {
+      "path": "service/service.go",
+      "git_blob": "d03fa842d9d233612e8f353d773c8ffc5e69cae1",
+      "url": "https://github.com/dell/csi-powerflex/blob/ce06b85937171dc7e6a99e7ac58d9e5bb1865ef6/service/service.go"
+    },
+    "n": {
+      "path": "service/node.go",
+      "git_blob": "f5c9b9e3348dc3ebdf5e69e4a4fc29c49e3b0ec7",
+      "url": "https://github.com/dell/csi-powerflex/blob/ce06b85937171dc7e6a99e7ac58d9e5bb1865ef6/service/node.go"
+    },
+    "p": {
+      "path": "service/publisher.go",
+      "git_blob": "d9f772b3e4208b43d9a25428fa0ba8a89e4e37ee",
+      "url": "https://github.com/dell/csi-powerflex/blob/ce06b85937171dc7e6a99e7ac58d9e5bb1865ef6/service/publisher.go"
+    },
+    "g": {
+      "path": "service/stager.go",
+      "git_blob": "b56151f2ca65ba15cd794ef6fef91775ca37cab7",
+      "url": "https://github.com/dell/csi-powerflex/blob/ce06b85937171dc7e6a99e7ac58d9e5bb1865ef6/service/stager.go"
+    },
+    "u": {
+      "path": "service/nvme_utils.go",
+      "git_blob": "53eecd730b357b5e3aa66e98716740de9d6c7d1e",
+      "url": "https://github.com/dell/csi-powerflex/blob/ce06b85937171dc7e6a99e7ac58d9e5bb1865ef6/service/nvme_utils.go"
+    },
+    "b": {
+      "path": "service/mount.go",
+      "git_blob": "8f0e126cb6757c300c83160ba1e8882b20163e9a",
+      "url": "https://github.com/dell/csi-powerflex/blob/ce06b85937171dc7e6a99e7ac58d9e5bb1865ef6/service/mount.go"
+    },
+    "a": {
+      "path": "instance.go",
+      "git_blob": "f8325858d7041f2153393a4a629744012e8af2a3",
+      "url": "https://github.com/dell/goscaleio/blob/v1.25.0/instance.go"
+    },
+    "h": {
+      "path": "sdc.go",
+      "git_blob": "dc99062be3be2cd89f33c8ab981f9569214bdfc2",
+      "url": "https://github.com/dell/goscaleio/blob/v1.25.0/sdc.go"
+    },
+    "d": {
+      "path": "sdt.go",
+      "git_blob": "75f375d4b472089e49ca03462c257c3b5d602c33",
+      "url": "https://github.com/dell/goscaleio/blob/v1.25.0/sdt.go"
+    },
+    "v": {
+      "path": "nvme_host.go",
+      "git_blob": "c98c7da714934922a2d86e4df31c713ef4795f20",
+      "url": "https://github.com/dell/goscaleio/blob/v1.25.0/nvme_host.go"
+    },
+    "t": {
+      "path": "system.go",
+      "git_blob": "f21ec491654615ef64852fef35d430c3892e1414",
+      "url": "https://github.com/dell/goscaleio/blob/v1.25.0/system.go"
+    },
+    "y": {
+      "path": "types/v1/types.go",
+      "git_blob": "21485bba23e3cbac840d175089ac6bc45b92c6d7",
+      "url": "https://github.com/dell/goscaleio/blob/v1.25.0/types/v1/types.go"
+    },
+    "x": {
+      "path": "spec.md",
+      "git_blob": "b4525616f24b669421b51d94c7eaae8f450bc91e",
+      "url": "https://github.com/container-storage-interface/spec/blob/v1.12.0/spec.md"
+    },
+    "f": {
+      "path": "service/features/controller_publish_unpublish.feature",
+      "git_blob": "6c7f16a6e978cb664bebcade260cc7efe536eba9",
+      "url": "https://github.com/dell/csi-powerflex/blob/ce06b85937171dc7e6a99e7ac58d9e5bb1865ef6/service/features/controller_publish_unpublish.feature"
+    },
+    "j": {
+      "path": "service/features/node_stage_unstage.feature",
+      "git_blob": "d74e5cf765b37b4324b83f58767b47fb660e16aa",
+      "url": "https://github.com/dell/csi-powerflex/blob/ce06b85937171dc7e6a99e7ac58d9e5bb1865ef6/service/features/node_stage_unstage.feature"
+    },
+    "k": {
+      "path": "service/features/node_publish_unpublish.feature",
+      "git_blob": "1f5ec2c07ae243d07b2f0fc26477825e849d3ffe",
+      "url": "https://github.com/dell/csi-powerflex/blob/ce06b85937171dc7e6a99e7ac58d9e5bb1865ef6/service/features/node_publish_unpublish.feature"
+    },
+    "l": {
+      "path": "service/features/service.feature",
+      "git_blob": "8859ca0768529f8fafdfa2dabdb1ceb20b120047",
+      "url": "https://github.com/dell/csi-powerflex/blob/ce06b85937171dc7e6a99e7ac58d9e5bb1865ef6/service/features/service.feature"
+    }
+  },
+  "anchors": {
+    "a122": "path := \"/api/types/Volume/instances/action/queryIdByKey\"",
+    "a124": "volumeID, err := c.getStringWithRetry(http.MethodPost, path,",
+    "a144": "path := \"/api/types/Volume/instances\"",
+    "a146": "storagePool, err := c.FindStoragePool(\"\", storagePoolName, \"\", protectionDomain)",
+    "a151": "volume.StoragePoolID = storagePool.ID",
+    "a156": "http.MethodPost, path, volume, vol)",
+    "a178": "http.MethodGet, \"/api/types/StoragePool/instances\",",
+    "a200": "storagePools, err := c.GetStoragePool(href)",
+    "a37": "http.MethodGet, \"api/types/System/instances\", nil, &systems)",
+    "a78": "path = fmt.Sprintf(\"/api/instances/Volume::%s\", volumeid)",
+    "a90": "http.MethodGet, path, nil, volume)",
+    "b1411": "mnts, err := getDevMounts(device)",
+    "b1427": "err = gofsutil.BindMount(context.Background(), device.RealDev, target, mntFlags...)",
+    "b379": "sysDevice, err := GetDevice(device)",
+    "b414": "err = mountBlock(sysDevice, target, mntFlags, singleAccessMode(accMode))",
+    "b629": "published, err := isAlreadyPublished(ctx, targetPath)",
+    "b671": "sysDevice, err := GetDevice(devicePath)",
+    "b677": "err = mountBlock(sysDevice, targetPath, mntFlags, singleAccessMode(accMode))",
+    "c1194": "var getVolByIDFunc = func(s *service, id string, systemID string) (*siotypes.Volume, error) {",
+    "c1195": "return s.getVolByID(id, systemID)",
+    "c1207": "return adminClient.CreateVolume(volumeParam, storagePoolName, protectionDomain)",
+    "c1377": "func (s *service) clearCache() {",
+    "c1380": "s.volCache = make([]*siotypes.Volume, 0)",
+    "c1383": "s.snapCache = make([]*siotypes.Volume, 0)",
+    "c1775": "if err := s.requireProbe(ctx, systemID); err != nil {",
+    "c1791": "_, hostType, err := s.getHostIDAndType(systemID, nodeID)",
+    "c1840": "vol, err := s.getVolByID(volID, systemID)",
+    "c1863": "return publisher.Publish(ctx, req, adminClient, systemID, csiVolID)",
+    "c221": "if err := s.requireProbe(ctx, systemID); err != nil {",
+    "c3231": "if s.adminClients[systemID] == nil || s.systems[systemID] == nil {",
+    "c434": "platformInfo, err := s.GetPlatformInfo(systemID)",
+    "c705": "pdID, err = s.getProtectionDomainIDFromName(systemID, protectionDomain)",
+    "c787": "createResp, err := createVolumeFunc(s.adminClients[systemID], volumeParam, storagePool, pdID)",
+    "c801": "id, err = s.adminClients[systemID].FindVolumeID(name)",
+    "c809": "vol, err := getVolByIDFunc(s, id, systemID)",
+    "c814": "vi := s.getCSIVolume(vol, systemID)",
+    "c819": "spID, err := s.getStoragePoolID(storagePool, systemID, pdID)",
+    "c825": "if vol.StoragePoolID != spID {",
+    "c830": "if (vi.CapacityBytes / bytesInKiB) != size {",
+    "c848": "s.clearCache()",
+    "c851": "vol, err = getVolByIDFunc(s, volumeID, systemID)",
+    "c855": "for err != nil && counter < 100 {",
+    "c857": "vol, err = getVolByIDFunc(s, volumeID, systemID)",
+    "d41": "path := \"/api/types/Sdt/instances\"",
+    "d45": "http.MethodGet, path, nil, &allSdts)",
+    "f346": "Scenario: Publish block volume with multiple writers to single writer volume",
+    "f507": "Scenario: Publish volume with getSDCID error",
+    "f528": "Scenario: Publish volume with a map SDC error",
+    "g110": "_, err = n.adminClient.GetVolume(\"\", strings.TrimSpace(volID), \"\", \"\", false)",
+    "g122": "system, err := n.adminClient.FindSystem(n.systemID, \"\", \"\")",
+    "g127": "targetPortals, err := getNVMETCPTargetsInfoFromStorage(system)",
+    "g132": "nvmeTargets := buildNVMeTargetInfo(n.targetNqn, targetPortals)",
+    "g149": "stageStatus, err := isAlreadyStaged(ctx, stagingPath)",
+    "g171": "devicePath, err := n.connectDevice(ctx, deviceInfo)",
+    "g178": "sysDevice, err := GetDevice(devicePath)",
+    "h123": "sdcs, err := s.GetSdc()",
+    "h130": "switch {",
+    "h235": "path := fmt.Sprintf(\"/api/instances/Volume::%s/action/addMappedSdc\",",
+    "h239": "http.MethodPost, path, mapVolumeSdcParam, nil)",
+    "h49": "path := fmt.Sprintf(\"/api/instances/System::%v/relationships/Sdc\",",
+    "h54": "http.MethodGet, path, nil, &sdcs)",
+    "j24": "Scenario Outline: Node stage block volume various induced error use cases from examples",
+    "k25": "Scenario Outline: Node publish block volumes various induced error use cases from examples",
+    "m16": "github.com/dell/goscaleio v1.25.0",
+    "m18": "github.com/container-storage-interface/spec v1.12.0",
+    "m3": "go 1.27.4",
+    "n113": "response, err := stager.Stage(ctx, req, stagingPath, logFields, volID)",
+    "n254": "if err := s.requireProbe(ctx, systemID); err != nil {",
+    "n325": "nguid, err := buildNGUID(volID, systemID)",
+    "n334": "symlinkPath, _, err := gofsutil.WWNToDevicePathX(context.Background(), nguid)",
+    "n345": "if err := publishNVMEVolume(req, reqID, symlinkPath); err != nil {",
+    "n361": "sdcMappedVol, err := s.getSDCMappedVol(volID, systemID, publishGetMappedVolMaxRetry)",
+    "n366": "if err := publishVolume(req, s.privDir, sdcMappedVol.SdcDevice, reqID); err != nil {",
+    "n59": "if !s.useNVME {",
+    "n605": "localVols, _ := goscaleio.GetLocalVolumeMap()",
+    "n62": "return &csi.NodeStageVolumeResponse{}, nil",
+    "n95": "if err := s.requireProbe(ctx, systemID); err != nil {",
+    "n976": "Type: csi.NodeServiceCapability_RPC_STAGE_UNSTAGE_VOLUME,",
+    "n986": "nodeCapabalities = append(nodeCapabalities, stageCapabilities...)",
+    "n99": "if err := s.discoverAndConnectNVMeTargets(s.systems[systemID]); err != nil {",
+    "p104": "return &csi.ControllerPublishVolumeResponse{}, nil",
+    "p122": "sdcID, err := p.svc.getSDCID(nodeID, systemID)",
+    "p127": "if len(p.vol.MappedSdcInfo) > 0 {",
+    "p167": "err = targetVolume.MapVolumeSdc(mapVolumeSdcParam)",
+    "p176": "return &csi.ControllerPublishVolumeResponse{}, nil",
+    "p212": "func setQoSIfNeeded(ctx context.Context, svc *service, systemID, sdcID, volName, csiVolID, nodeID string, volumeContext map[string]string) error {",
+    "p49": "nvmeHost, err := p.svc.systems[systemID].FindSdc(\"Name\", nodeID)",
+    "p54": "if len(p.vol.MappedSdcInfo) > 0 {",
+    "p95": "err = targetVolume.MapVolumeNVMe(mapVolumeNVMeParam)",
+    "s1720": "vols, err := adminClient.GetVolume(\"\", strings.TrimSpace(id), \"\", \"\", false)",
+    "s1748": "sdcGUID = strings.ToUpper(sdcGUID)",
+    "s1754": "id, err := s.systems[systemID].FindSdc(\"SdcGUID\", sdcGUID)",
+    "s1780": "return adminClient.FindStoragePool(id, name, storagePoolID, protectionDomain)",
+    "s1790": "pool, err := findStoragePoolFunc(adminClient, \"\", name, \"\", pdID)",
+    "s1801": "storagePoolName := s.getStoragePoolNameFromID(systemID, vol.StoragePoolID)",
+    "s1802": "installationID, err := s.getArrayInstallationID(systemID)",
+    "s1813": "\"CreationTime\":    time.Unix(int64(vol.CreationTime), 0).String(),",
+    "s1814": "\"InstallationID\":  installationID,",
+    "s1815": "}",
+    "s1860": "system, err := s.adminClients[systemID].FindSystem(systemID, \"\", \"\")",
+    "s1864": "return system.System.InstallID, nil",
+    "s1903": "storagePoolName := s.storagePoolIDToName[id]",
+    "s1906": "pool, err := adminClient.FindStoragePool(id, \"\", \"\", \"\")",
+    "s2623": "func (s *service) checkVolumesMap(volumeID string) error {",
+    "s2624": "systemID := s.getSystemIDFromCsiVolumeID(volumeID)",
+    "s2627": "if systemID == \"\" {",
+    "s2693": "if protectionDomainName == \"\" {",
+    "s3306": "platformInfo, ok := s.platformInfos[systemID]",
+    "s3405": "sdcID, err := s.getSDCID(nodeID, systemID)",
+    "s3414": "nvmeHost, err := s.systems[systemID].FindSdc(\"Name\", nodeID)",
+    "t54": "systems, err := c.GetInstance(href)",
+    "u131": "if err := s.nvmeLib.NVMeTCPConnect(t, false); err != nil {",
+    "u145": "targets, err := s.discoverNVMeTargets(system)",
+    "u46": "allSdt, err := system.GetAllSdts()",
+    "u70": "portals, err := getNVMETCPTargetsInfoFromStorage(system)",
+    "u88": "targets, err = s.nvmeLib.DiscoverNVMeTCPTargets(ip, false)",
+    "v179": "path := fmt.Sprintf(\"/api/instances/Volume::%s/action/addMappedHost\",",
+    "v183": "http.MethodPost, path, mapVolumeNVMeParam, nil)",
+    "y1164": "type VolumeResp struct {",
+    "y1165": "ID string `json:\"id\"`"
+  },
+  "spec_links": {
+    "x777": "https://github.com/container-storage-interface/spec/blob/v1.12.0/spec.md#L777",
+    "x778": "https://github.com/container-storage-interface/spec/blob/v1.12.0/spec.md#L778",
+    "x1264": "https://github.com/container-storage-interface/spec/blob/v1.12.0/spec.md#L1264",
+    "x1318": "https://github.com/container-storage-interface/spec/blob/v1.12.0/spec.md#L1318",
+    "x1360": "https://github.com/container-storage-interface/spec/blob/v1.12.0/spec.md#L1360",
+    "x1372": "https://github.com/container-storage-interface/spec/blob/v1.12.0/spec.md#L1372",
+    "x1389": "https://github.com/container-storage-interface/spec/blob/v1.12.0/spec.md#L1389",
+    "x2321": "https://github.com/container-storage-interface/spec/blob/v1.12.0/spec.md#L2321",
+    "x2324": "https://github.com/container-storage-interface/spec/blob/v1.12.0/spec.md#L2324",
+    "x2386": "https://github.com/container-storage-interface/spec/blob/v1.12.0/spec.md#L2386",
+    "x2445": "https://github.com/container-storage-interface/spec/blob/v1.12.0/spec.md#L2445",
+    "x2457": "https://github.com/container-storage-interface/spec/blob/v1.12.0/spec.md#L2457"
+  }
+}

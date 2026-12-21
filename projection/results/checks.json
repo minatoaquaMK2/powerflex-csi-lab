@@ -1,0 +1,353 @@
+{
+  "stats": [
+    {
+      "profile": "guarded",
+      "proto": "SDC",
+      "grid": {
+        "cases": 192,
+        "mismatch": 0,
+        "original": 1920,
+        "optimized": 1200,
+        "outcomes": {
+          "OK": 64,
+          "no-device": 32,
+          "FailedPrecondition": 48,
+          "NotFound": 48
+        },
+        "scheduled": {},
+        "saved_hist": {
+          "3": 48,
+          "4": 144
+        }
+      },
+      "holdout": {
+        "cases": 10000,
+        "mismatch": 0,
+        "original": 120643,
+        "optimized": 77022,
+        "outcomes": {
+          "HostNotFound": 478,
+          "OK": 5883,
+          "FailedPrecondition": 1008,
+          "no-device": 821,
+          "NotFound": 958,
+          "AlreadyExists": 852
+        },
+        "scheduled": {
+          "dropped_A": 1343,
+          "dropped_C": 1806,
+          "dropped_P": 1192,
+          "dropped_S": 1350,
+          "existing": 1292
+        },
+        "saved_hist": {
+          "2": 852,
+          "3": 1133,
+          "4": 5138,
+          "5": 1071,
+          "6": 303,
+          "7": 1231,
+          "8": 272
+        }
+      },
+      "loss_grid": 16
+    },
+    {
+      "profile": "late_gate",
+      "proto": "SDC",
+      "grid": {
+        "cases": 384,
+        "mismatch": 0,
+        "original": 22464,
+        "optimized": 21552,
+        "outcomes": {
+          "OK": 64,
+          "no-device": 32,
+          "FailedPrecondition": 48,
+          "NotFound": 48,
+          "ReadFailure": 192
+        },
+        "scheduled": {
+          "busy": 192
+        },
+        "saved_hist": {
+          "2": 240,
+          "3": 144
+        }
+      },
+      "holdout": {
+        "cases": 10000,
+        "mismatch": 0,
+        "original": 192289,
+        "optimized": 160036,
+        "outcomes": {
+          "ReadFailure": 336,
+          "OK": 5674,
+          "FailedPrecondition": 972,
+          "no-device": 802,
+          "NotFound": 908,
+          "HostNotFound": 456,
+          "AlreadyExists": 852
+        },
+        "scheduled": {
+          "busy": 1983,
+          "dropped_A": 1291,
+          "dropped_C": 1757,
+          "dropped_P": 1118,
+          "dropped_S": 1321,
+          "existing": 1292
+        },
+        "saved_hist": {
+          "2": 2283,
+          "3": 4921,
+          "4": 1308,
+          "5": 1236,
+          "6": 252
+        }
+      },
+      "loss_grid": 80
+    },
+    {
+      "profile": "churn",
+      "proto": "SDC",
+      "grid": {
+        "cases": 960,
+        "mismatch": 0,
+        "original": 31008,
+        "optimized": 30048,
+        "outcomes": {
+          "OK": 96,
+          "AlreadyExists": 480,
+          "no-device": 48,
+          "FailedPrecondition": 48,
+          "NotFound": 48,
+          "ReadFailure": 240
+        },
+        "scheduled": {
+          "busy": 480,
+          "host_change": 192,
+          "pool_change": 480
+        },
+        "saved_hist": {
+          "1": 960
+        }
+      },
+      "holdout": {
+        "cases": 10000,
+        "mismatch": 0,
+        "original": 175920,
+        "optimized": 164342,
+        "outcomes": {
+          "ReadFailure": 289,
+          "AlreadyExists": 2041,
+          "OK": 4946,
+          "FailedPrecondition": 835,
+          "NotFound": 788,
+          "no-device": 703,
+          "HostNotFound": 398
+        },
+        "scheduled": {
+          "busy": 1983,
+          "dropped_A": 1137,
+          "dropped_C": 1578,
+          "dropped_P": 1023,
+          "dropped_S": 1133,
+          "existing": 1292,
+          "host_change": 2250,
+          "pool_change": 1292
+        },
+        "saved_hist": {
+          "1": 8422,
+          "2": 1578
+        }
+      },
+      "loss_grid": 80
+    },
+    {
+      "profile": "guarded",
+      "proto": "NVMe",
+      "grid": {
+        "cases": 1536,
+        "mismatch": 0,
+        "original": 19008,
+        "optimized": 11520,
+        "outcomes": {
+          "OK": 128,
+          "no-device": 64,
+          "NotFound": 960,
+          "FailedPrecondition": 384
+        },
+        "scheduled": {},
+        "saved_hist": {
+          "4": 384,
+          "5": 960,
+          "6": 192
+        }
+      },
+      "holdout": {
+        "cases": 10000,
+        "mismatch": 0,
+        "original": 159754,
+        "optimized": 99233,
+        "outcomes": {
+          "AlreadyExists": 835,
+          "OK": 4674,
+          "NotFound": 2388,
+          "FailedPrecondition": 1000,
+          "no-device": 625,
+          "HostNotFound": 478
+        },
+        "scheduled": {
+          "dropped_A": 1322,
+          "dropped_C": 1824,
+          "dropped_P": 949,
+          "dropped_S": 1063,
+          "existing": 1283
+        },
+        "saved_hist": {
+          "2": 835,
+          "4": 1159,
+          "5": 1712,
+          "6": 2748,
+          "7": 1177,
+          "8": 1069,
+          "9": 862,
+          "10": 239,
+          "11": 160,
+          "12": 39
+        }
+      },
+      "loss_grid": 16
+    },
+    {
+      "profile": "late_gate",
+      "proto": "NVMe",
+      "grid": {
+        "cases": 3072,
+        "mismatch": 0,
+        "original": 183360,
+        "optimized": 174336,
+        "outcomes": {
+          "OK": 128,
+          "no-device": 64,
+          "NotFound": 960,
+          "FailedPrecondition": 384,
+          "ReadFailure": 1536
+        },
+        "scheduled": {
+          "busy": 1536
+        },
+        "saved_hist": {
+          "2": 1536,
+          "3": 384,
+          "4": 960,
+          "5": 192
+        }
+      },
+      "holdout": {
+        "cases": 10000,
+        "mismatch": 0,
+        "original": 230488,
+        "optimized": 182055,
+        "outcomes": {
+          "AlreadyExists": 835,
+          "OK": 4501,
+          "NotFound": 2307,
+          "FailedPrecondition": 962,
+          "ReadFailure": 336,
+          "no-device": 601,
+          "HostNotFound": 458
+        },
+        "scheduled": {
+          "busy": 1996,
+          "dropped_A": 1266,
+          "dropped_C": 1739,
+          "dropped_P": 901,
+          "dropped_S": 1064,
+          "existing": 1283
+        },
+        "saved_hist": {
+          "2": 1171,
+          "3": 1125,
+          "4": 1674,
+          "5": 2893,
+          "6": 1279,
+          "7": 1239,
+          "8": 400,
+          "9": 182,
+          "10": 37
+        }
+      },
+      "loss_grid": 80
+    },
+    {
+      "profile": "churn",
+      "proto": "NVMe",
+      "grid": {
+        "cases": 15360,
+        "mismatch": 0,
+        "original": 506304,
+        "optimized": 487104,
+        "outcomes": {
+          "OK": 384,
+          "AlreadyExists": 7680,
+          "no-device": 192,
+          "NotFound": 2496,
+          "FailedPrecondition": 768,
+          "ReadFailure": 3840
+        },
+        "scheduled": {
+          "busy": 7680,
+          "host_change": 3072,
+          "pool_change": 7680,
+          "portal_change": 7680
+        },
+        "saved_hist": {
+          "1": 11520,
+          "2": 3840
+        }
+      },
+      "holdout": {
+        "cases": 10000,
+        "mismatch": 0,
+        "original": 210581,
+        "optimized": 190169,
+        "outcomes": {
+          "AlreadyExists": 1970,
+          "OK": 3934,
+          "NotFound": 2007,
+          "FailedPrecondition": 850,
+          "ReadFailure": 301,
+          "HostNotFound": 412,
+          "no-device": 526
+        },
+        "scheduled": {
+          "busy": 1996,
+          "dropped_A": 1150,
+          "dropped_C": 1533,
+          "dropped_P": 830,
+          "dropped_S": 883,
+          "existing": 1283,
+          "host_change": 2181,
+          "pool_change": 1231,
+          "portal_change": 3328
+        },
+        "saved_hist": {
+          "1": 2271,
+          "2": 5290,
+          "3": 2195,
+          "4": 244
+        }
+      },
+      "loss_grid": 80
+    }
+  ],
+  "seed_start": 10000,
+  "seed_end": 19999,
+  "wire": {
+    "runs": 50,
+    "requests": 1167,
+    "cross_contract_rejections": 7,
+    "stale_device_witnesses": 8
+  }
+}

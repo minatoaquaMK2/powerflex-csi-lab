@@ -1,0 +1,19 @@
+--- a/service/controller.go
++++ b/service/controller.go
+@@ -810,6 +810,16 @@
+ 		if err != nil {
+ 			return nil, status.Errorf(codes.Unavailable,
+ 				"error retrieving volume details: %s", err.Error())
++		}
++		// CreateVolume records the exact pool ID it resolved in volumeParam.
++		// Keep the original path for duplicate creates and unconfirmed IDs.
++		freshBlock := createResp != nil && pdID == "" && !zoneTopology &&
++			accTypeIsBlock(req.GetVolumeCapabilities()) && volumeParam.StoragePoolID != "" &&
++			volumeParam.StoragePoolID == vol.StoragePoolID
++
++		// Assumes a canonical, unique pool name through receipt assembly.
++		if freshBlock && s.storagePoolIDToName[vol.StoragePoolID] == "" {
++			s.storagePoolIDToName[vol.StoragePoolID] = storagePool
+ 		}
+ 		vi := s.getCSIVolume(vol, systemID)
+ 		vi.AccessibleTopology = volumeTopology

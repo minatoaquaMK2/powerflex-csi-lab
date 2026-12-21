@@ -1,0 +1,14 @@
+--- churn_NVMe.py
++++ challenge_NVMe.py
+@@ -63,5 +63,10 @@
+         return {}
+     assert step=='P'
+     if io.lookup()=='lost':raise Stop('no-device')
+-    if not io.bound():io.local_action('bind',ctx['volume']['id'])
++    if not io.bound():
++        at(10)
++        vol=get('P.owner','detail')
++        if not vol or vol['mapped']!='self':raise Stop('MappingLost')
++        at(20)
++        io.local_action('bind',ctx['volume']['id'])
+     return {}

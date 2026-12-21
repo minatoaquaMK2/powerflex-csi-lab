@@ -1,0 +1,88 @@
+--- a/service/service.go
++++ b/service/service.go
+@@ -1751,13 +1751,29 @@
+ 	if s.systems[systemID] == nil {
+ 		return "", fmt.Errorf("getSDCID error systemID not found: %s", systemID)
+ 	}
+-	id, err := s.systems[systemID].FindSdc("SdcGUID", sdcGUID)
++	id, err := s.lookupHostEntry(systemID, sdcGUID, true)
+ 	if err != nil {
+ 		return "", fmt.Errorf("error finding SDC from GUID: %s, err: %s",
+ 			sdcGUID, err.Error())
+ 	}
+ 
+-	return id.Sdc.ID, nil
++	return id.ID, nil
++}
++
++// lookupHostEntry keeps separate gateway reads for GUID and name.
++// Preserve the SDK's first-match, case-sensitive comparison and miss error.
++func (s *service) lookupHostEntry(systemID, value string, byGUID bool) (*siotypes.Sdc, error) {
++	hosts, err := s.systems[systemID].GetSdc()
++	if err != nil {
++		return nil, err
++	}
++	for i := range hosts {
++		entry := &hosts[i]
++		if (byGUID && entry.SdcGUID == value) || (!byGUID && entry.Name == value) {
++			return entry, nil
++		}
++	}
++	return nil, fmt.Errorf("Couldn't find SDC")
+ }
+ 
+ // getSDCIPs returns SDC IPs from the given sdc GUID and system ID.
+@@ -3411,13 +3427,13 @@
+ 		hostID = sdcID
+ 		hostType = SDC
+ 	} else {
+-		nvmeHost, err := s.systems[systemID].FindSdc("Name", nodeID)
++		nvmeHost, err := s.lookupHostEntry(systemID, nodeID, false)
+ 		if err != nil {
+ 			csmlog.Infof("No NVME host found for nodeID %s: %v", nodeID, err)
+ 		}
+ 		if nvmeHost != nil {
+-			csmlog.Infof("NVME Host with ID %s found for nodeID %s", nvmeHost.Sdc.ID, nodeID)
+-			hostID = nvmeHost.Sdc.ID
++			csmlog.Infof("NVME Host with ID %s found for nodeID %s", nvmeHost.ID, nodeID)
++			hostID = nvmeHost.ID
+ 			hostType = NVMeTCP
+ 		} else {
+ 			return hostID, hostType, err
+--- a/service/publisher.go
++++ b/service/publisher.go
+@@ -46,14 +46,14 @@
+ 	vcs := []*csi.VolumeCapability{req.GetVolumeCapability()}
+ 	isBlock := accTypeIsBlock(vcs)
+ 
+-	nvmeHost, err := p.svc.systems[systemID].FindSdc("Name", nodeID)
++	nvmeHost, err := p.svc.lookupHostEntry(systemID, nodeID, false)
+ 	if err != nil {
+ 		return nil, status.Errorf(codes.Internal, "error finding NVMe host %s. Error: %s", nodeID, err.Error())
+ 	}
+ 
+ 	if len(p.vol.MappedSdcInfo) > 0 {
+ 		for _, mappedSdcInfo := range p.vol.MappedSdcInfo {
+-			if mappedSdcInfo.SdcName == nvmeHost.Sdc.Name {
++			if mappedSdcInfo.SdcName == nvmeHost.Name {
+ 				csmlog.WithContext(ctx).Debug("volume already mapped")
+ 				if err := validateAndCompareQoS(volumeContext, p.vol.Name, mappedSdcInfo); err != nil {
+ 					return nil, err
+@@ -87,7 +87,7 @@
+ 	targetVolume.Volume = &siotypes.Volume{ID: p.vol.ID}
+ 
+ 	mapVolumeNVMeParam := &siotypes.MapVolumeNVMeParam{
+-		HostID:                nvmeHost.Sdc.ID,
++		HostID:                nvmeHost.ID,
+ 		AllowMultipleMappings: strconv.FormatBool(allowMultipleMappings),
+ 		AllHosts:              "",
+ 	}
+@@ -97,7 +97,7 @@
+ 		return nil, status.Errorf(codes.Internal, "error mapping volume to nvme host %s. Error: %s", req.NodeId, err.Error())
+ 	}
+ 
+-	if err := setQoSIfNeeded(ctx, p.svc, systemID, nvmeHost.Sdc.ID, p.vol.Name, csiVolID, nodeID, volumeContext); err != nil {
++	if err := setQoSIfNeeded(ctx, p.svc, systemID, nvmeHost.ID, p.vol.Name, csiVolID, nodeID, volumeContext); err != nil {
+ 		return nil, err
+ 	}
+ 

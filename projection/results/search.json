@@ -1,0 +1,2455 @@
+[
+  {
+    "proto": "SDC",
+    "profile": "guarded",
+    "grammar": 64,
+    "trials": [
+      {
+        "round": 1,
+        "drop": [
+          "C.poolName",
+          "C.install",
+          "C.check",
+          "C.tail",
+          "A.status",
+          "A.publisher"
+        ],
+        "calls": 5,
+        "remaining": 64,
+        "result": "reject",
+        "seed": 1,
+        "raw": {
+          "w": {
+            "install": "j"
+          },
+          "lost": "AP",
+          "skew": 7
+        },
+        "minimal": {
+          "w": {},
+          "lost": "A"
+        },
+        "diff": {
+          "map_attempts": [
+            1,
+            2
+          ],
+          "binds": [
+            1,
+            0
+          ],
+          "unsafe": [
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "context": [
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              },
+              "publish": {}
+            },
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              }
+            }
+          ],
+          "local": [
+            [
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ],
+            []
+          ],
+          "status": [
+            "OK",
+            "Internal"
+          ],
+          "replies": [
+            "CASP",
+            "C"
+          ]
+        },
+        "rejected": 32
+      },
+      {
+        "round": 2,
+        "drop": [
+          "C.poolName",
+          "C.install",
+          "C.check",
+          "C.tail",
+          "A.publisher"
+        ],
+        "calls": 6,
+        "remaining": 32,
+        "result": "reject",
+        "seed": 1,
+        "raw": {
+          "w": {
+            "install": "j"
+          },
+          "lost": "AP",
+          "skew": 7
+        },
+        "minimal": {
+          "w": {
+            "install": "j"
+          }
+        },
+        "diff": {
+          "context": [
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "j",
+                "name": "testvol1"
+              },
+              "publish": {}
+            },
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              },
+              "publish": {}
+            }
+          ]
+        },
+        "rejected": 16
+      },
+      {
+        "round": 3,
+        "drop": [
+          "C.poolName",
+          "C.check",
+          "C.tail",
+          "A.publisher"
+        ],
+        "calls": 7,
+        "remaining": 16,
+        "result": "accept",
+        "rejected": 0
+      }
+    ],
+    "drop": [
+      "C.poolName",
+      "C.check",
+      "C.tail",
+      "A.publisher"
+    ],
+    "cheaper": 7,
+    "checks": 452,
+    "base": 11,
+    "calls": 7,
+    "vector": [
+      4,
+      3,
+      0,
+      0
+    ],
+    "sites": [
+      "C.resolve",
+      "C.commit",
+      "C.receipt",
+      "C.install",
+      "A.guid",
+      "A.status",
+      "A.map"
+    ]
+  },
+  {
+    "proto": "SDC",
+    "profile": "late_gate",
+    "grammar": 64,
+    "trials": [
+      {
+        "round": 1,
+        "drop": [
+          "C.poolName",
+          "C.install",
+          "C.check",
+          "C.tail",
+          "A.status",
+          "A.publisher"
+        ],
+        "calls": 5,
+        "remaining": 64,
+        "result": "reject",
+        "seed": 1,
+        "raw": {
+          "w": {
+            "install": "j"
+          },
+          "lost": "CS",
+          "skew": 7
+        },
+        "minimal": {
+          "w": {
+            "install": "j"
+          }
+        },
+        "diff": {
+          "context": [
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "j",
+                "name": "testvol1"
+              },
+              "publish": {}
+            },
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              },
+              "publish": {}
+            }
+          ]
+        },
+        "rejected": 32
+      },
+      {
+        "round": 2,
+        "drop": [
+          "C.poolName",
+          "C.check",
+          "C.tail",
+          "A.status",
+          "A.publisher"
+        ],
+        "calls": 6,
+        "remaining": 32,
+        "result": "reject",
+        "seed": 3,
+        "raw": {
+          "w": {
+            "install": "j",
+            "host": "k",
+            "mapped": "self",
+            "local": "bound"
+          },
+          "skew": 8
+        },
+        "minimal": {
+          "w": {
+            "mapped": "self"
+          }
+        },
+        "diff": {
+          "map_attempts": [
+            0,
+            1
+          ],
+          "binds": [
+            1,
+            0
+          ],
+          "unsafe": [
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "context": [
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              },
+              "publish": {}
+            },
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              }
+            }
+          ],
+          "local": [
+            [
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ],
+            []
+          ],
+          "status": [
+            "OK",
+            "Internal"
+          ],
+          "replies": [
+            "CASP",
+            "C"
+          ]
+        },
+        "rejected": 16
+      },
+      {
+        "round": 3,
+        "drop": [
+          "C.poolName",
+          "C.check",
+          "C.tail",
+          "A.publisher"
+        ],
+        "calls": 7,
+        "remaining": 16,
+        "result": "reject",
+        "seed": 13,
+        "raw": {
+          "w": {
+            "pool": "q",
+            "stamp": 11,
+            "mapped": "self"
+          },
+          "busy": 101,
+          "lost": "S",
+          "skew": 3
+        },
+        "minimal": {
+          "w": {},
+          "busy": 101
+        },
+        "diff": {
+          "map_attempts": [
+            0,
+            1
+          ],
+          "maps": [
+            0,
+            1
+          ],
+          "binds": [
+            0,
+            1
+          ],
+          "context": [
+            {},
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              },
+              "publish": {}
+            }
+          ],
+          "local": [
+            [],
+            [
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ]
+          ],
+          "status": [
+            "ReadFailure",
+            "OK"
+          ],
+          "replies": [
+            "",
+            "CASP"
+          ]
+        },
+        "rejected": 8
+      },
+      {
+        "round": 4,
+        "drop": [
+          "C.poolName",
+          "C.check",
+          "A.publisher"
+        ],
+        "calls": 8,
+        "remaining": 8,
+        "result": "accept",
+        "rejected": 0
+      }
+    ],
+    "drop": [
+      "C.poolName",
+      "C.check",
+      "A.publisher"
+    ],
+    "cheaper": 22,
+    "checks": 660,
+    "base": 11,
+    "calls": 8,
+    "vector": [
+      5,
+      3,
+      0,
+      0
+    ],
+    "sites": [
+      "C.resolve",
+      "C.commit",
+      "C.receipt",
+      "C.install",
+      "C.tail",
+      "A.guid",
+      "A.status",
+      "A.map"
+    ]
+  },
+  {
+    "proto": "SDC",
+    "profile": "churn",
+    "grammar": 64,
+    "trials": [
+      {
+        "round": 1,
+        "drop": [
+          "C.poolName",
+          "C.install",
+          "C.check",
+          "C.tail",
+          "A.status",
+          "A.publisher"
+        ],
+        "calls": 5,
+        "remaining": 64,
+        "result": "reject",
+        "seed": 1,
+        "raw": {
+          "w": {
+            "install": "j"
+          },
+          "lost": "C",
+          "skew": 1
+        },
+        "minimal": {
+          "w": {
+            "install": "j"
+          }
+        },
+        "diff": {
+          "context": [
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "j",
+                "name": "testvol1"
+              },
+              "publish": {}
+            },
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              },
+              "publish": {}
+            }
+          ]
+        },
+        "rejected": 32
+      },
+      {
+        "round": 2,
+        "drop": [
+          "C.poolName",
+          "C.check",
+          "C.tail",
+          "A.status",
+          "A.publisher"
+        ],
+        "calls": 6,
+        "remaining": 32,
+        "result": "reject",
+        "seed": 3,
+        "raw": {
+          "w": {
+            "install": "j",
+            "host": "k",
+            "mapped": "self",
+            "local": "bound"
+          },
+          "skew": 7
+        },
+        "minimal": {
+          "w": {
+            "mapped": "self"
+          }
+        },
+        "diff": {
+          "map_attempts": [
+            0,
+            1
+          ],
+          "binds": [
+            1,
+            0
+          ],
+          "unsafe": [
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "context": [
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              },
+              "publish": {}
+            },
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              }
+            }
+          ],
+          "local": [
+            [
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ],
+            []
+          ],
+          "status": [
+            "OK",
+            "Internal"
+          ],
+          "replies": [
+            "CASP",
+            "C"
+          ]
+        },
+        "rejected": 16
+      },
+      {
+        "round": 3,
+        "drop": [
+          "C.poolName",
+          "C.check",
+          "C.tail",
+          "A.publisher"
+        ],
+        "calls": 7,
+        "remaining": 16,
+        "result": "reject",
+        "seed": 5,
+        "raw": {
+          "w": {
+            "pool": "q",
+            "stamp": 11,
+            "host": "k",
+            "local": "lost"
+          },
+          "host_change": true,
+          "lost": "S",
+          "skew": 4
+        },
+        "minimal": {
+          "w": {},
+          "host_change": true
+        },
+        "diff": {
+          "maps": [
+            1,
+            0
+          ],
+          "binds": [
+            1,
+            0
+          ],
+          "unsafe": [
+            [],
+            [
+              "stale-host"
+            ]
+          ],
+          "context": [
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              },
+              "publish": {}
+            },
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              }
+            }
+          ],
+          "local": [
+            [
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ],
+            []
+          ],
+          "status": [
+            "OK",
+            "Internal"
+          ],
+          "replies": [
+            "CASP",
+            "C"
+          ]
+        },
+        "rejected": 8
+      },
+      {
+        "round": 4,
+        "drop": [
+          "C.poolName",
+          "C.check",
+          "C.tail"
+        ],
+        "calls": 8,
+        "remaining": 8,
+        "result": "reject",
+        "seed": 6,
+        "raw": {
+          "w": {
+            "stamp": 11,
+            "install": "j",
+            "host": "-"
+          },
+          "pool_change": true,
+          "skew": 2
+        },
+        "minimal": {
+          "w": {},
+          "pool_change": true
+        },
+        "diff": {
+          "map_attempts": [
+            0,
+            1
+          ],
+          "maps": [
+            0,
+            1
+          ],
+          "binds": [
+            0,
+            1
+          ],
+          "context": [
+            {},
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              },
+              "publish": {}
+            }
+          ],
+          "local": [
+            [],
+            [
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ]
+          ],
+          "status": [
+            "AlreadyExists",
+            "OK"
+          ],
+          "replies": [
+            "",
+            "CASP"
+          ]
+        },
+        "rejected": 4
+      },
+      {
+        "round": 5,
+        "drop": [
+          "C.poolName",
+          "C.tail"
+        ],
+        "calls": 9,
+        "remaining": 4,
+        "result": "reject",
+        "seed": 13,
+        "raw": {
+          "w": {
+            "pool": "q",
+            "stamp": 11,
+            "mapped": "self"
+          },
+          "busy": 101,
+          "lost": "A",
+          "skew": 1
+        },
+        "minimal": {
+          "w": {},
+          "busy": 101
+        },
+        "diff": {
+          "map_attempts": [
+            0,
+            1
+          ],
+          "maps": [
+            0,
+            1
+          ],
+          "binds": [
+            0,
+            1
+          ],
+          "context": [
+            {},
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              },
+              "publish": {}
+            }
+          ],
+          "local": [
+            [],
+            [
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ]
+          ],
+          "status": [
+            "ReadFailure",
+            "OK"
+          ],
+          "replies": [
+            "",
+            "CASP"
+          ]
+        },
+        "rejected": 2
+      },
+      {
+        "round": 6,
+        "drop": [
+          "C.poolName"
+        ],
+        "calls": 10,
+        "remaining": 2,
+        "result": "accept",
+        "rejected": 0
+      }
+    ],
+    "drop": [
+      "C.poolName"
+    ],
+    "cheaper": 57,
+    "checks": 1249,
+    "base": 11,
+    "calls": 10,
+    "vector": [
+      6,
+      4,
+      0,
+      0
+    ],
+    "sites": [
+      "C.resolve",
+      "C.commit",
+      "C.receipt",
+      "C.install",
+      "C.check",
+      "C.tail",
+      "A.guid",
+      "A.status",
+      "A.publisher",
+      "A.map"
+    ]
+  },
+  {
+    "proto": "NVMe",
+    "profile": "guarded",
+    "grammar": 1024,
+    "trials": [
+      {
+        "round": 1,
+        "drop": [
+          "C.poolName",
+          "C.install",
+          "C.check",
+          "C.tail",
+          "A.byName",
+          "A.status",
+          "A.publisher",
+          "S.exists",
+          "S.registry",
+          "S.connect"
+        ],
+        "calls": 6,
+        "remaining": 1024,
+        "result": "reject",
+        "seed": 3,
+        "raw": {
+          "w": {
+            "install": "j",
+            "host": "k",
+            "mapped": "self",
+            "exists": false,
+            "portal": "b"
+          },
+          "skew": 7
+        },
+        "minimal": {
+          "w": {
+            "exists": false
+          }
+        },
+        "diff": {
+          "binds": [
+            0,
+            1
+          ],
+          "unsafe": [
+            [],
+            [
+              "invalid-stage",
+              "wrong-owner"
+            ]
+          ],
+          "local": [
+            [
+              [
+                "discover",
+                "a"
+              ]
+            ],
+            [
+              [
+                "discover",
+                "a"
+              ],
+              [
+                "connect",
+                "a"
+              ],
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ]
+          ],
+          "status": [
+            "NotFound",
+            "OK"
+          ],
+          "replies": [
+            "CA",
+            "CASP"
+          ]
+        },
+        "rejected": 512
+      },
+      {
+        "round": 2,
+        "drop": [
+          "C.poolName",
+          "C.install",
+          "C.check",
+          "C.tail",
+          "A.byName",
+          "A.status",
+          "A.publisher",
+          "S.registry",
+          "S.connect"
+        ],
+        "calls": 7,
+        "remaining": 512,
+        "result": "reject",
+        "seed": 3,
+        "raw": {
+          "w": {
+            "install": "j",
+            "host": "k",
+            "mapped": "self",
+            "exists": false,
+            "portal": "b"
+          },
+          "skew": 7
+        },
+        "minimal": {
+          "w": {
+            "mapped": "self"
+          }
+        },
+        "diff": {
+          "map_attempts": [
+            0,
+            1
+          ],
+          "binds": [
+            1,
+            0
+          ],
+          "unsafe": [
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "context": [
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              },
+              "publish": {}
+            },
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              }
+            }
+          ],
+          "local": [
+            [
+              [
+                "discover",
+                "a"
+              ],
+              [
+                "connect",
+                "a"
+              ],
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ],
+            []
+          ],
+          "status": [
+            "OK",
+            "Internal"
+          ],
+          "replies": [
+            "CASP",
+            "C"
+          ]
+        },
+        "rejected": 256
+      },
+      {
+        "round": 3,
+        "drop": [
+          "C.poolName",
+          "C.install",
+          "C.check",
+          "C.tail",
+          "A.byName",
+          "A.publisher",
+          "S.registry",
+          "S.connect"
+        ],
+        "calls": 8,
+        "remaining": 256,
+        "result": "reject",
+        "seed": 3,
+        "raw": {
+          "w": {
+            "install": "j",
+            "host": "k",
+            "mapped": "self",
+            "exists": false,
+            "portal": "b"
+          },
+          "skew": 7
+        },
+        "minimal": {
+          "w": {
+            "install": "j"
+          }
+        },
+        "diff": {
+          "context": [
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "j",
+                "name": "testvol1"
+              },
+              "publish": {}
+            },
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              },
+              "publish": {}
+            }
+          ]
+        },
+        "rejected": 128
+      },
+      {
+        "round": 4,
+        "drop": [
+          "C.poolName",
+          "C.check",
+          "C.tail",
+          "A.byName",
+          "A.publisher",
+          "S.registry",
+          "S.connect"
+        ],
+        "calls": 9,
+        "remaining": 128,
+        "result": "reject",
+        "seed": 35,
+        "raw": {
+          "w": {
+            "pool": "q",
+            "install": "j",
+            "registered": false,
+            "portal": "b"
+          },
+          "lost": "AP",
+          "skew": 2
+        },
+        "minimal": {
+          "w": {
+            "registered": false
+          }
+        },
+        "diff": {
+          "binds": [
+            0,
+            1
+          ],
+          "unsafe": [
+            [],
+            [
+              "invalid-stage"
+            ]
+          ],
+          "local": [
+            [
+              [
+                "discover",
+                "a"
+              ]
+            ],
+            [
+              [
+                "discover",
+                "a"
+              ],
+              [
+                "connect",
+                "a"
+              ],
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ]
+          ],
+          "status": [
+            "NotFound",
+            "OK"
+          ],
+          "replies": [
+            "CA",
+            "CASP"
+          ]
+        },
+        "rejected": 64
+      },
+      {
+        "round": 5,
+        "drop": [
+          "C.poolName",
+          "C.check",
+          "C.tail",
+          "A.byName",
+          "A.publisher",
+          "S.connect"
+        ],
+        "calls": 10,
+        "remaining": 64,
+        "result": "accept",
+        "rejected": 0
+      }
+    ],
+    "drop": [
+      "C.poolName",
+      "C.check",
+      "C.tail",
+      "A.byName",
+      "A.publisher",
+      "S.connect"
+    ],
+    "cheaper": 176,
+    "checks": 1840,
+    "base": 16,
+    "calls": 10,
+    "vector": [
+      4,
+      3,
+      3,
+      0
+    ],
+    "sites": [
+      "C.resolve",
+      "C.commit",
+      "C.receipt",
+      "C.install",
+      "A.guid",
+      "A.status",
+      "A.map",
+      "S.discovery",
+      "S.exists",
+      "S.registry"
+    ]
+  },
+  {
+    "proto": "NVMe",
+    "profile": "late_gate",
+    "grammar": 1024,
+    "trials": [
+      {
+        "round": 1,
+        "drop": [
+          "C.poolName",
+          "C.install",
+          "C.check",
+          "C.tail",
+          "A.byName",
+          "A.status",
+          "A.publisher",
+          "S.exists",
+          "S.registry",
+          "S.connect"
+        ],
+        "calls": 6,
+        "remaining": 1024,
+        "result": "reject",
+        "seed": 3,
+        "raw": {
+          "w": {
+            "install": "j",
+            "host": "k",
+            "mapped": "self",
+            "exists": false,
+            "portal": "b"
+          },
+          "skew": 3
+        },
+        "minimal": {
+          "w": {
+            "exists": false
+          }
+        },
+        "diff": {
+          "binds": [
+            0,
+            1
+          ],
+          "unsafe": [
+            [],
+            [
+              "invalid-stage",
+              "wrong-owner"
+            ]
+          ],
+          "local": [
+            [
+              [
+                "discover",
+                "a"
+              ]
+            ],
+            [
+              [
+                "discover",
+                "a"
+              ],
+              [
+                "connect",
+                "a"
+              ],
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ]
+          ],
+          "status": [
+            "NotFound",
+            "OK"
+          ],
+          "replies": [
+            "CA",
+            "CASP"
+          ]
+        },
+        "rejected": 512
+      },
+      {
+        "round": 2,
+        "drop": [
+          "C.poolName",
+          "C.install",
+          "C.check",
+          "C.tail",
+          "A.byName",
+          "A.status",
+          "A.publisher",
+          "S.registry",
+          "S.connect"
+        ],
+        "calls": 7,
+        "remaining": 512,
+        "result": "reject",
+        "seed": 3,
+        "raw": {
+          "w": {
+            "install": "j",
+            "host": "k",
+            "mapped": "self",
+            "exists": false,
+            "portal": "b"
+          },
+          "skew": 3
+        },
+        "minimal": {
+          "w": {
+            "mapped": "self"
+          }
+        },
+        "diff": {
+          "map_attempts": [
+            0,
+            1
+          ],
+          "binds": [
+            1,
+            0
+          ],
+          "unsafe": [
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "context": [
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              },
+              "publish": {}
+            },
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              }
+            }
+          ],
+          "local": [
+            [
+              [
+                "discover",
+                "a"
+              ],
+              [
+                "connect",
+                "a"
+              ],
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ],
+            []
+          ],
+          "status": [
+            "OK",
+            "Internal"
+          ],
+          "replies": [
+            "CASP",
+            "C"
+          ]
+        },
+        "rejected": 256
+      },
+      {
+        "round": 3,
+        "drop": [
+          "C.poolName",
+          "C.install",
+          "C.check",
+          "C.tail",
+          "A.byName",
+          "A.publisher",
+          "S.registry",
+          "S.connect"
+        ],
+        "calls": 8,
+        "remaining": 256,
+        "result": "reject",
+        "seed": 3,
+        "raw": {
+          "w": {
+            "install": "j",
+            "host": "k",
+            "mapped": "self",
+            "exists": false,
+            "portal": "b"
+          },
+          "skew": 3
+        },
+        "minimal": {
+          "w": {
+            "install": "j"
+          }
+        },
+        "diff": {
+          "context": [
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "j",
+                "name": "testvol1"
+              },
+              "publish": {}
+            },
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              },
+              "publish": {}
+            }
+          ]
+        },
+        "rejected": 128
+      },
+      {
+        "round": 4,
+        "drop": [
+          "C.poolName",
+          "C.check",
+          "C.tail",
+          "A.byName",
+          "A.publisher",
+          "S.registry",
+          "S.connect"
+        ],
+        "calls": 9,
+        "remaining": 128,
+        "result": "reject",
+        "seed": 32,
+        "raw": {
+          "w": {
+            "host": "k",
+            "exists": false,
+            "registered": false
+          },
+          "busy": 101,
+          "lost": "P",
+          "skew": 3
+        },
+        "minimal": {
+          "w": {},
+          "busy": 101
+        },
+        "diff": {
+          "map_attempts": [
+            0,
+            1
+          ],
+          "maps": [
+            0,
+            1
+          ],
+          "binds": [
+            0,
+            1
+          ],
+          "context": [
+            {},
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              },
+              "publish": {}
+            }
+          ],
+          "local": [
+            [],
+            [
+              [
+                "discover",
+                "a"
+              ],
+              [
+                "connect",
+                "a"
+              ],
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ]
+          ],
+          "status": [
+            "ReadFailure",
+            "OK"
+          ],
+          "replies": [
+            "",
+            "CASP"
+          ]
+        },
+        "rejected": 64
+      },
+      {
+        "round": 5,
+        "drop": [
+          "C.poolName",
+          "C.check",
+          "A.byName",
+          "A.publisher",
+          "S.registry",
+          "S.connect"
+        ],
+        "calls": 10,
+        "remaining": 64,
+        "result": "reject",
+        "seed": 35,
+        "raw": {
+          "w": {
+            "pool": "q",
+            "install": "j",
+            "registered": false,
+            "portal": "b"
+          },
+          "lost": "CSP",
+          "skew": 8
+        },
+        "minimal": {
+          "w": {
+            "registered": false
+          }
+        },
+        "diff": {
+          "binds": [
+            0,
+            1
+          ],
+          "unsafe": [
+            [],
+            [
+              "invalid-stage"
+            ]
+          ],
+          "local": [
+            [
+              [
+                "discover",
+                "a"
+              ]
+            ],
+            [
+              [
+                "discover",
+                "a"
+              ],
+              [
+                "connect",
+                "a"
+              ],
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ]
+          ],
+          "status": [
+            "NotFound",
+            "OK"
+          ],
+          "replies": [
+            "CA",
+            "CASP"
+          ]
+        },
+        "rejected": 32
+      },
+      {
+        "round": 6,
+        "drop": [
+          "C.poolName",
+          "C.check",
+          "A.byName",
+          "A.publisher",
+          "S.connect"
+        ],
+        "calls": 11,
+        "remaining": 32,
+        "result": "accept",
+        "rejected": 0
+      }
+    ],
+    "drop": [
+      "C.poolName",
+      "C.check",
+      "A.byName",
+      "A.publisher",
+      "S.connect"
+    ],
+    "cheaper": 386,
+    "checks": 3409,
+    "base": 16,
+    "calls": 11,
+    "vector": [
+      5,
+      3,
+      3,
+      0
+    ],
+    "sites": [
+      "C.resolve",
+      "C.commit",
+      "C.receipt",
+      "C.install",
+      "C.tail",
+      "A.guid",
+      "A.status",
+      "A.map",
+      "S.discovery",
+      "S.exists",
+      "S.registry"
+    ]
+  },
+  {
+    "proto": "NVMe",
+    "profile": "churn",
+    "grammar": 1024,
+    "trials": [
+      {
+        "round": 1,
+        "drop": [
+          "C.poolName",
+          "C.install",
+          "C.check",
+          "C.tail",
+          "A.byName",
+          "A.status",
+          "A.publisher",
+          "S.exists",
+          "S.registry",
+          "S.connect"
+        ],
+        "calls": 6,
+        "remaining": 1024,
+        "result": "reject",
+        "seed": 0,
+        "raw": {
+          "w": {
+            "pool": "q",
+            "stamp": 11,
+            "host": "k",
+            "portal": "b"
+          },
+          "portal_change": true,
+          "lost": "C",
+          "skew": 3
+        },
+        "minimal": {
+          "w": {},
+          "portal_change": true
+        },
+        "diff": {
+          "unsafe": [
+            [],
+            [
+              "stale-portal"
+            ]
+          ],
+          "local": [
+            [
+              [
+                "discover",
+                "a"
+              ],
+              [
+                "connect",
+                "new-portal"
+              ],
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ],
+            [
+              [
+                "discover",
+                "a"
+              ],
+              [
+                "connect",
+                "a"
+              ],
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ]
+          ]
+        },
+        "rejected": 512
+      },
+      {
+        "round": 2,
+        "drop": [
+          "C.poolName",
+          "C.install",
+          "C.check",
+          "C.tail",
+          "A.byName",
+          "A.status",
+          "A.publisher",
+          "S.exists",
+          "S.registry"
+        ],
+        "calls": 7,
+        "remaining": 512,
+        "result": "reject",
+        "seed": 3,
+        "raw": {
+          "w": {
+            "install": "j",
+            "host": "k",
+            "mapped": "self",
+            "exists": false,
+            "portal": "b"
+          },
+          "skew": 7
+        },
+        "minimal": {
+          "w": {
+            "exists": false
+          }
+        },
+        "diff": {
+          "binds": [
+            0,
+            1
+          ],
+          "unsafe": [
+            [],
+            [
+              "invalid-stage",
+              "wrong-owner"
+            ]
+          ],
+          "local": [
+            [
+              [
+                "discover",
+                "a"
+              ]
+            ],
+            [
+              [
+                "discover",
+                "a"
+              ],
+              [
+                "connect",
+                "a"
+              ],
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ]
+          ],
+          "status": [
+            "NotFound",
+            "OK"
+          ],
+          "replies": [
+            "CA",
+            "CASP"
+          ]
+        },
+        "rejected": 256
+      },
+      {
+        "round": 3,
+        "drop": [
+          "C.poolName",
+          "C.install",
+          "C.check",
+          "C.tail",
+          "A.byName",
+          "A.status",
+          "A.publisher",
+          "S.registry"
+        ],
+        "calls": 8,
+        "remaining": 256,
+        "result": "reject",
+        "seed": 3,
+        "raw": {
+          "w": {
+            "install": "j",
+            "host": "k",
+            "mapped": "self",
+            "exists": false,
+            "portal": "b"
+          },
+          "skew": 7
+        },
+        "minimal": {
+          "w": {
+            "mapped": "self"
+          }
+        },
+        "diff": {
+          "map_attempts": [
+            0,
+            1
+          ],
+          "binds": [
+            1,
+            0
+          ],
+          "unsafe": [
+            [],
+            [
+              "blind-map"
+            ]
+          ],
+          "context": [
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              },
+              "publish": {}
+            },
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              }
+            }
+          ],
+          "local": [
+            [
+              [
+                "discover",
+                "a"
+              ],
+              [
+                "connect",
+                "a"
+              ],
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ],
+            []
+          ],
+          "status": [
+            "OK",
+            "Internal"
+          ],
+          "replies": [
+            "CASP",
+            "C"
+          ]
+        },
+        "rejected": 128
+      },
+      {
+        "round": 4,
+        "drop": [
+          "C.poolName",
+          "C.install",
+          "C.check",
+          "C.tail",
+          "A.byName",
+          "A.publisher",
+          "S.registry"
+        ],
+        "calls": 9,
+        "remaining": 128,
+        "result": "reject",
+        "seed": 3,
+        "raw": {
+          "w": {
+            "install": "j",
+            "host": "k",
+            "mapped": "self",
+            "exists": false,
+            "portal": "b"
+          },
+          "skew": 7
+        },
+        "minimal": {
+          "w": {
+            "install": "j"
+          }
+        },
+        "diff": {
+          "context": [
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "j",
+                "name": "testvol1"
+              },
+              "publish": {}
+            },
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              },
+              "publish": {}
+            }
+          ]
+        },
+        "rejected": 64
+      },
+      {
+        "round": 5,
+        "drop": [
+          "C.poolName",
+          "C.check",
+          "C.tail",
+          "A.byName",
+          "A.publisher",
+          "S.registry"
+        ],
+        "calls": 10,
+        "remaining": 64,
+        "result": "reject",
+        "seed": 7,
+        "raw": {
+          "w": {
+            "pool": "q",
+            "install": "j"
+          },
+          "existing": "ok",
+          "host_change": true,
+          "portal_change": true,
+          "lost": "CP",
+          "skew": 2
+        },
+        "minimal": {
+          "w": {},
+          "host_change": true
+        },
+        "diff": {
+          "maps": [
+            1,
+            0
+          ],
+          "binds": [
+            1,
+            0
+          ],
+          "unsafe": [
+            [],
+            [
+              "stale-host"
+            ]
+          ],
+          "context": [
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              },
+              "publish": {}
+            },
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              }
+            }
+          ],
+          "local": [
+            [
+              [
+                "discover",
+                "a"
+              ],
+              [
+                "connect",
+                "a"
+              ],
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ],
+            []
+          ],
+          "status": [
+            "OK",
+            "Internal"
+          ],
+          "replies": [
+            "CASP",
+            "C"
+          ]
+        },
+        "rejected": 32
+      },
+      {
+        "round": 6,
+        "drop": [
+          "C.poolName",
+          "C.check",
+          "C.tail",
+          "A.byName",
+          "S.registry"
+        ],
+        "calls": 11,
+        "remaining": 32,
+        "result": "reject",
+        "seed": 8,
+        "raw": {
+          "w": {
+            "stamp": 11,
+            "install": "j",
+            "exists": false
+          },
+          "pool_change": true,
+          "skew": 4
+        },
+        "minimal": {
+          "w": {},
+          "pool_change": true
+        },
+        "diff": {
+          "map_attempts": [
+            0,
+            1
+          ],
+          "maps": [
+            0,
+            1
+          ],
+          "binds": [
+            0,
+            1
+          ],
+          "context": [
+            {},
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              },
+              "publish": {}
+            }
+          ],
+          "local": [
+            [],
+            [
+              [
+                "discover",
+                "a"
+              ],
+              [
+                "connect",
+                "a"
+              ],
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ]
+          ],
+          "status": [
+            "AlreadyExists",
+            "OK"
+          ],
+          "replies": [
+            "",
+            "CASP"
+          ]
+        },
+        "rejected": 16
+      },
+      {
+        "round": 7,
+        "drop": [
+          "C.poolName",
+          "C.tail",
+          "A.byName",
+          "S.registry"
+        ],
+        "calls": 12,
+        "remaining": 16,
+        "result": "reject",
+        "seed": 32,
+        "raw": {
+          "w": {
+            "host": "k",
+            "exists": false,
+            "registered": false
+          },
+          "busy": 101,
+          "lost": "C",
+          "skew": 1
+        },
+        "minimal": {
+          "w": {},
+          "busy": 101
+        },
+        "diff": {
+          "map_attempts": [
+            0,
+            1
+          ],
+          "maps": [
+            0,
+            1
+          ],
+          "binds": [
+            0,
+            1
+          ],
+          "context": [
+            {},
+            {
+              "volume": {
+                "id": "0123456789abcdef-fe0123456789abcd",
+                "pool": "p",
+                "poolName": "Gold",
+                "size": 8,
+                "stamp": 10,
+                "install": "i",
+                "name": "testvol1"
+              },
+              "publish": {}
+            }
+          ],
+          "local": [
+            [],
+            [
+              [
+                "discover",
+                "a"
+              ],
+              [
+                "connect",
+                "a"
+              ],
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ]
+          ],
+          "status": [
+            "ReadFailure",
+            "OK"
+          ],
+          "replies": [
+            "",
+            "CASP"
+          ]
+        },
+        "rejected": 8
+      },
+      {
+        "round": 8,
+        "drop": [
+          "C.poolName",
+          "A.byName",
+          "S.registry"
+        ],
+        "calls": 13,
+        "remaining": 8,
+        "result": "reject",
+        "seed": 45,
+        "raw": {
+          "w": {
+            "pool": "q",
+            "stamp": 11,
+            "install": "j",
+            "host": "k",
+            "registered": false
+          },
+          "existing": "ok",
+          "lost": "CS",
+          "skew": 5
+        },
+        "minimal": {
+          "w": {
+            "registered": false
+          }
+        },
+        "diff": {
+          "binds": [
+            0,
+            1
+          ],
+          "unsafe": [
+            [],
+            [
+              "invalid-stage"
+            ]
+          ],
+          "local": [
+            [
+              [
+                "discover",
+                "a"
+              ]
+            ],
+            [
+              [
+                "discover",
+                "a"
+              ],
+              [
+                "connect",
+                "a"
+              ],
+              [
+                "lookup",
+                "ready"
+              ],
+              [
+                "bind",
+                "0123456789abcdef-fe0123456789abcd"
+              ]
+            ]
+          ],
+          "status": [
+            "NotFound",
+            "OK"
+          ],
+          "replies": [
+            "CA",
+            "CASP"
+          ]
+        },
+        "rejected": 4
+      },
+      {
+        "round": 9,
+        "drop": [
+          "C.poolName",
+          "A.byName"
+        ],
+        "calls": 14,
+        "remaining": 4,
+        "result": "accept",
+        "rejected": 0
+      }
+    ],
+    "drop": [
+      "C.poolName",
+      "A.byName"
+    ],
+    "cheaper": 968,
+    "checks": 15725,
+    "base": 16,
+    "calls": 14,
+    "vector": [
+      6,
+      4,
+      4,
+      0
+    ],
+    "sites": [
+      "C.resolve",
+      "C.commit",
+      "C.receipt",
+      "C.install",
+      "C.check",
+      "C.tail",
+      "A.guid",
+      "A.status",
+      "A.publisher",
+      "A.map",
+      "S.discovery",
+      "S.exists",
+      "S.registry",
+      "S.connect"
+    ]
+  }
+]

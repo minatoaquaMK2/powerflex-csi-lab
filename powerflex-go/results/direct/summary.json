@@ -1,0 +1,28 @@
+{
+  "status": [
+    0,
+    0
+  ],
+  "scenarios": {
+    "total": 842,
+    "passed": 842
+  },
+  "steps": {
+    "total": 5994,
+    "passed": 5994
+  },
+  "unit_pass": 763,
+  "unit_skips": [
+    "TestCreateVolumeGroupSnapshot_Success_TwoVolumes",
+    "TestCreateVolumeGroupSnapshot_Success_SingleVolume",
+    "TestCreateVolumeGroupSnapshot_Idempotent"
+  ],
+  "unit_fail": [],
+  "failed_scenarios": [],
+  "pass": true,
+  "name": "custom",
+  "mask": 0,
+  "edits": [],
+  "patch_sha256": "affc6bdf63b00fcaddc31205dd6e0ba7d918a906cae7577b01d15e1b288db612",
+  "elapsed_s": 50.41
+}

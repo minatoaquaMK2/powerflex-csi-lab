@@ -1,0 +1,50 @@
+{
+  "cost": {
+    "nvme": 14,
+    "sdc": 10
+  },
+  "edits": [
+    "C.poolName",
+    "A.byName"
+  ],
+  "grpc": 74,
+  "mask": 65,
+  "mode": "churn",
+  "ordered": 58,
+  "retained": 2,
+  "tested": 24200,
+  "tlc": 2,
+  "trials": 10,
+  "upstream": {
+    "edits": [
+      "C.poolName",
+      "A.byName"
+    ],
+    "elapsed_s": 50.896,
+    "failed_scenarios": [],
+    "mask": 65,
+    "name": "winner-upstream",
+    "pass": true,
+    "patch_sha256": "92f4fd0b9b1923deddc01b90b83ce8ce82fb234851f7b55a9d4f8ae59c0c9c45",
+    "scenarios": {
+      "passed": 842,
+      "total": 842
+    },
+    "status": [
+      0,
+      0
+    ],
+    "steps": {
+      "passed": 5994,
+      "total": 5994
+    },
+    "unit_fail": [],
+    "unit_pass": 763,
+    "unit_skips": [
+      "TestCreateVolumeGroupSnapshot_Success_TwoVolumes",
+      "TestCreateVolumeGroupSnapshot_Success_SingleVolume",
+      "TestCreateVolumeGroupSnapshot_Idempotent"
+    ]
+  },
+  "winner": "92f4fd0b9b1923deddc01b90b83ce8ce82fb234851f7b55a9d4f8ae59c0c9c45"
+}

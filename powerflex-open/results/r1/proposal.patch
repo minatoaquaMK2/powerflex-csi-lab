@@ -1,0 +1,35 @@
+diff --git a/service/node.go b/service/node.go
+index f5c9b9e..0694a83 100644
+--- a/service/node.go
++++ b/service/node.go
+@@ -599,10 +599,29 @@ func (s *service) getSDCMappedVol(volumeID string, systemID string, maxRetry int
+ 	return sdcMappedVol, err
+ }
+ 
++// Only construct a lookup key for canonical PowerFlex IDs.
++func canonicalSDCID(id string) bool {
++	if len(id) != 16 {
++		return false
++	}
++	for i := 0; i < len(id); i++ {
++		c := id[i]
++		if (c < '0' || c > '9') && (c < 'a' || c > 'f') {
++			return false
++		}
++	}
++	return true
++}
++
+ // Get the volumes published to the SDC (given by SdcMappedVolume) and scan for requested vol id
+ func getMappedVol(volID string, systemID string) (*goscaleio.SdcMappedVolume, error) {
+ 	// get source path of volume/device
+-	localVols, _ := goscaleio.GetLocalVolumeMap()
++	var localVols []*goscaleio.SdcMappedVolume
++	if canonicalSDCID(systemID) && canonicalSDCID(volID) {
++		localVols, _ = goscaleio.GetLocalVolumeMapByRegex(systemID, volID)
++	} else {
++		localVols, _ = goscaleio.GetLocalVolumeMap()
++	}
+ 	var sdcMappedVol *goscaleio.SdcMappedVolume
+ 	if len(localVols) == 0 {
+ 		csmlog.Infof("Length of localVols (goscaleio.GetLocalVolumeMap()) is 0 \n")

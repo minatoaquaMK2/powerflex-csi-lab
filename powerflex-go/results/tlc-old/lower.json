@@ -1,0 +1,629 @@
+{
+  "churn": {
+    "nvme": {
+      "baseline": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.poolName",
+        "C.install",
+        "C.check",
+        "C.tail",
+        "A.guid",
+        "A.byName",
+        "A.status",
+        "A.publisher",
+        "A.map",
+        "S.discovery",
+        "S.exists",
+        "S.registry",
+        "S.connect"
+      ],
+      "lower": 14,
+      "necessary_reads": [
+        "A.guid",
+        "A.publisher",
+        "A.status",
+        "C.check",
+        "C.install",
+        "C.receipt",
+        "C.resolve",
+        "C.tail",
+        "S.connect",
+        "S.discovery",
+        "S.exists",
+        "S.registry"
+      ],
+      "unique_minimum": true,
+      "wire": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.install",
+        "C.check",
+        "C.tail",
+        "A.guid",
+        "A.status",
+        "A.publisher",
+        "A.map",
+        "S.discovery",
+        "S.exists",
+        "S.registry",
+        "S.connect"
+      ],
+      "witnesses": [
+        {
+          "change": "pool",
+          "deadline": 0,
+          "reads": [
+            "C.resolve"
+          ]
+        },
+        {
+          "change": "install",
+          "deadline": 1,
+          "reads": [
+            "C.install"
+          ]
+        },
+        {
+          "change": "stamp",
+          "deadline": 1,
+          "reads": [
+            "C.receipt"
+          ]
+        },
+        {
+          "change": "match",
+          "deadline": 2,
+          "reads": [
+            "C.check"
+          ]
+        },
+        {
+          "change": "readable",
+          "deadline": 3,
+          "reads": [
+            "C.tail"
+          ]
+        },
+        {
+          "change": "host",
+          "deadline": 4,
+          "reads": [
+            "A.guid"
+          ]
+        },
+        {
+          "change": "finalHost",
+          "deadline": 5,
+          "reads": [
+            "A.publisher"
+          ]
+        },
+        {
+          "change": "mapped",
+          "deadline": 5,
+          "reads": [
+            "A.status"
+          ]
+        },
+        {
+          "change": "targets",
+          "deadline": 6,
+          "reads": [
+            "S.discovery"
+          ]
+        },
+        {
+          "change": "exists",
+          "deadline": 7,
+          "reads": [
+            "S.exists"
+          ]
+        },
+        {
+          "change": "finalTargets",
+          "deadline": 7,
+          "reads": [
+            "S.connect"
+          ]
+        },
+        {
+          "change": "registered",
+          "deadline": 7,
+          "reads": [
+            "S.registry"
+          ]
+        }
+      ],
+      "writes": [
+        "A.map",
+        "C.commit"
+      ]
+    },
+    "sdc": {
+      "baseline": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.poolName",
+        "C.install",
+        "C.check",
+        "C.tail",
+        "A.guid",
+        "A.status",
+        "A.publisher",
+        "A.map"
+      ],
+      "lower": 10,
+      "necessary_reads": [
+        "A.guid",
+        "A.publisher",
+        "A.status",
+        "C.check",
+        "C.install",
+        "C.receipt",
+        "C.resolve",
+        "C.tail"
+      ],
+      "unique_minimum": true,
+      "wire": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.install",
+        "C.check",
+        "C.tail",
+        "A.guid",
+        "A.status",
+        "A.publisher",
+        "A.map"
+      ],
+      "witnesses": [
+        {
+          "change": "pool",
+          "deadline": 0,
+          "reads": [
+            "C.resolve"
+          ]
+        },
+        {
+          "change": "install",
+          "deadline": 1,
+          "reads": [
+            "C.install"
+          ]
+        },
+        {
+          "change": "stamp",
+          "deadline": 1,
+          "reads": [
+            "C.receipt"
+          ]
+        },
+        {
+          "change": "match",
+          "deadline": 2,
+          "reads": [
+            "C.check"
+          ]
+        },
+        {
+          "change": "readable",
+          "deadline": 3,
+          "reads": [
+            "C.tail"
+          ]
+        },
+        {
+          "change": "host",
+          "deadline": 4,
+          "reads": [
+            "A.guid"
+          ]
+        },
+        {
+          "change": "finalHost",
+          "deadline": 5,
+          "reads": [
+            "A.publisher"
+          ]
+        },
+        {
+          "change": "mapped",
+          "deadline": 5,
+          "reads": [
+            "A.status"
+          ]
+        }
+      ],
+      "writes": [
+        "A.map",
+        "C.commit"
+      ]
+    }
+  },
+  "guarded": {
+    "nvme": {
+      "baseline": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.poolName",
+        "C.install",
+        "C.check",
+        "C.tail",
+        "A.guid",
+        "A.byName",
+        "A.status",
+        "A.publisher",
+        "A.map",
+        "S.discovery",
+        "S.exists",
+        "S.registry",
+        "S.connect"
+      ],
+      "lower": 10,
+      "necessary_reads": [
+        "A.guid",
+        "A.status",
+        "C.install",
+        "C.receipt",
+        "C.resolve",
+        "S.discovery",
+        "S.exists",
+        "S.registry"
+      ],
+      "unique_minimum": true,
+      "wire": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.install",
+        "A.guid",
+        "A.status",
+        "A.map",
+        "S.discovery",
+        "S.exists",
+        "S.registry"
+      ],
+      "witnesses": [
+        {
+          "change": "pool",
+          "deadline": 0,
+          "reads": [
+            "C.resolve"
+          ]
+        },
+        {
+          "change": "install",
+          "deadline": 1,
+          "reads": [
+            "C.install"
+          ]
+        },
+        {
+          "change": "stamp",
+          "deadline": 1,
+          "reads": [
+            "C.receipt"
+          ]
+        },
+        {
+          "change": "host",
+          "deadline": 4,
+          "reads": [
+            "A.guid"
+          ]
+        },
+        {
+          "change": "mapped",
+          "deadline": 5,
+          "reads": [
+            "A.status"
+          ]
+        },
+        {
+          "change": "targets",
+          "deadline": 6,
+          "reads": [
+            "S.discovery"
+          ]
+        },
+        {
+          "change": "exists",
+          "deadline": 7,
+          "reads": [
+            "S.exists"
+          ]
+        },
+        {
+          "change": "registered",
+          "deadline": 7,
+          "reads": [
+            "S.registry"
+          ]
+        }
+      ],
+      "writes": [
+        "A.map",
+        "C.commit"
+      ]
+    },
+    "sdc": {
+      "baseline": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.poolName",
+        "C.install",
+        "C.check",
+        "C.tail",
+        "A.guid",
+        "A.status",
+        "A.publisher",
+        "A.map"
+      ],
+      "lower": 7,
+      "necessary_reads": [
+        "A.guid",
+        "A.status",
+        "C.install",
+        "C.receipt",
+        "C.resolve"
+      ],
+      "unique_minimum": true,
+      "wire": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.install",
+        "A.guid",
+        "A.status",
+        "A.map"
+      ],
+      "witnesses": [
+        {
+          "change": "pool",
+          "deadline": 0,
+          "reads": [
+            "C.resolve"
+          ]
+        },
+        {
+          "change": "install",
+          "deadline": 1,
+          "reads": [
+            "C.install"
+          ]
+        },
+        {
+          "change": "stamp",
+          "deadline": 1,
+          "reads": [
+            "C.receipt"
+          ]
+        },
+        {
+          "change": "host",
+          "deadline": 4,
+          "reads": [
+            "A.guid"
+          ]
+        },
+        {
+          "change": "mapped",
+          "deadline": 5,
+          "reads": [
+            "A.status"
+          ]
+        }
+      ],
+      "writes": [
+        "A.map",
+        "C.commit"
+      ]
+    }
+  },
+  "late_gate": {
+    "nvme": {
+      "baseline": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.poolName",
+        "C.install",
+        "C.check",
+        "C.tail",
+        "A.guid",
+        "A.byName",
+        "A.status",
+        "A.publisher",
+        "A.map",
+        "S.discovery",
+        "S.exists",
+        "S.registry",
+        "S.connect"
+      ],
+      "lower": 11,
+      "necessary_reads": [
+        "A.guid",
+        "A.status",
+        "C.install",
+        "C.receipt",
+        "C.resolve",
+        "C.tail",
+        "S.discovery",
+        "S.exists",
+        "S.registry"
+      ],
+      "unique_minimum": true,
+      "wire": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.install",
+        "C.tail",
+        "A.guid",
+        "A.status",
+        "A.map",
+        "S.discovery",
+        "S.exists",
+        "S.registry"
+      ],
+      "witnesses": [
+        {
+          "change": "pool",
+          "deadline": 0,
+          "reads": [
+            "C.resolve"
+          ]
+        },
+        {
+          "change": "install",
+          "deadline": 1,
+          "reads": [
+            "C.install"
+          ]
+        },
+        {
+          "change": "stamp",
+          "deadline": 1,
+          "reads": [
+            "C.receipt"
+          ]
+        },
+        {
+          "change": "readable",
+          "deadline": 3,
+          "reads": [
+            "C.tail"
+          ]
+        },
+        {
+          "change": "host",
+          "deadline": 4,
+          "reads": [
+            "A.guid"
+          ]
+        },
+        {
+          "change": "mapped",
+          "deadline": 5,
+          "reads": [
+            "A.status"
+          ]
+        },
+        {
+          "change": "targets",
+          "deadline": 6,
+          "reads": [
+            "S.discovery"
+          ]
+        },
+        {
+          "change": "exists",
+          "deadline": 7,
+          "reads": [
+            "S.exists"
+          ]
+        },
+        {
+          "change": "registered",
+          "deadline": 7,
+          "reads": [
+            "S.registry"
+          ]
+        }
+      ],
+      "writes": [
+        "A.map",
+        "C.commit"
+      ]
+    },
+    "sdc": {
+      "baseline": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.poolName",
+        "C.install",
+        "C.check",
+        "C.tail",
+        "A.guid",
+        "A.status",
+        "A.publisher",
+        "A.map"
+      ],
+      "lower": 8,
+      "necessary_reads": [
+        "A.guid",
+        "A.status",
+        "C.install",
+        "C.receipt",
+        "C.resolve",
+        "C.tail"
+      ],
+      "unique_minimum": true,
+      "wire": [
+        "C.resolve",
+        "C.commit",
+        "C.receipt",
+        "C.install",
+        "C.tail",
+        "A.guid",
+        "A.status",
+        "A.map"
+      ],
+      "witnesses": [
+        {
+          "change": "pool",
+          "deadline": 0,
+          "reads": [
+            "C.resolve"
+          ]
+        },
+        {
+          "change": "install",
+          "deadline": 1,
+          "reads": [
+            "C.install"
+          ]
+        },
+        {
+          "change": "stamp",
+          "deadline": 1,
+          "reads": [
+            "C.receipt"
+          ]
+        },
+        {
+          "change": "readable",
+          "deadline": 3,
+          "reads": [
+            "C.tail"
+          ]
+        },
+        {
+          "change": "host",
+          "deadline": 4,
+          "reads": [
+            "A.guid"
+          ]
+        },
+        {
+          "change": "mapped",
+          "deadline": 5,
+          "reads": [
+            "A.status"
+          ]
+        }
+      ],
+      "writes": [
+        "A.map",
+        "C.commit"
+      ]
+    }
+  }
+}

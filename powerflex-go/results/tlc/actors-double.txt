@@ -1,0 +1,79 @@
+TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
+Running breadth-first search Model-Checking with fp 0 and seed 42 with 1 worker on 3 cores with 1024MB heap and 64MB offheap memory [pid: 27799] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <model>/Contenders.tla
+Parsing file <builtin>/Naturals.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <builtin>/FiniteSets.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <builtin>/Json.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/Json.tla)
+Parsing file <builtin>/_TLCTrace.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file <builtin>/Sequences.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <builtin>/TLC.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file <builtin>/TLCExt.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <builtin>/Integers.tla (jar:file:tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Json
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Contenders
+Linting of module Json
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Contenders
+Starting... (2026-12-21 18:21:51)
+Computing initial states...
+Computed 2 initial states...
+Finished computing initial states: 4 distinct states generated at 2026-12-21 18:21:51.
+Error: Invariant OneWrite is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ tries = 0
+/\ owner = 0
+/\ same = FALSE
+/\ pc = <<"read", "read">>
+/\ response = <<"-", "-">>
+/\ writes = 0
+/\ lose = FALSE
+
+State 2: <Read(1) line 12, col 5 to line 16, col 49 of module Contenders>
+/\ tries = 0
+/\ owner = 0
+/\ same = FALSE
+/\ pc = <<"write", "read">>
+/\ response = <<"-", "-">>
+/\ writes = 0
+/\ lose = FALSE
+
+State 3: <Read(2) line 12, col 5 to line 16, col 49 of module Contenders>
+/\ tries = 0
+/\ owner = 0
+/\ same = FALSE
+/\ pc = <<"write", "write">>
+/\ response = <<"-", "-">>
+/\ writes = 0
+/\ lose = FALSE
+
+State 4: <Write(1) line 18, col 5 to line 26, col 30 of module Contenders>
+/\ tries = 1
+/\ owner = 1
+/\ same = FALSE
+/\ pc = <<"done", "write">>
+/\ response = <<"OK", "-">>
+/\ writes = 1
+/\ lose = FALSE
+
+State 5: <Write(2) line 18, col 5 to line 26, col 30 of module Contenders>
+/\ tries = 2
+/\ owner = 2
+/\ same = FALSE
+/\ pc = <<"done", "done">>
+/\ response = <<"OK", "OK">>
+/\ writes = 2
+/\ lose = FALSE
+
+46 states generated, 40 distinct states found, 13 states left on queue.
+The depth of the complete state graph search is 5.
+Finished in 00s at (2026-12-21 18:21:51)
+Trace exploration spec path: ./Contenders_TTrace_1797848511.tla

@@ -1,0 +1,4 @@
+=== RUN   TestPFEmptyMappingEncoding
+    latency_test.go:110: cold=null, warmed=[]
+--- PASS: TestPFEmptyMappingEncoding (0.00s)
+PASS

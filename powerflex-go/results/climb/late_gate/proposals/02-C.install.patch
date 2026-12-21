@@ -1,0 +1,140 @@
+--- a/service/controller.go
++++ b/service/controller.go
+@@ -1788,7 +1788,8 @@
+ 
+ 	// Check for NVMe type
+ 	isNVME := false
+-	_, hostType, err := s.getHostIDAndType(systemID, nodeID)
++	blockPublish := req.GetVolumeCapability().GetBlock() != nil && volumeContext[KeyFsType] != "nfs"
++	hostID, hostType, err := s.getHostIDAndType(systemID, nodeID)
+ 	if err != nil {
+ 		return nil, status.Errorf(codes.NotFound,
+ 			"error getting host ID and type for nodeID %s: %s", nodeID, err.Error())
+@@ -1847,16 +1848,22 @@
+ 	}
+ 	csmlog.Infof("Found volume: %s with volume ID: %s", vol.Name, vol.ID)
+ 
++	// Reuse only under RPC-stable host identity.
++	if !blockPublish {
++		hostID = ""
++	}
+ 	var publisher VolumePublisher
+ 	if isNVME {
+ 		publisher = &NVMePublisher{
+-			svc: s,
+-			vol: vol,
++			resolvedID: hostID,
++			svc:        s,
++			vol:        vol,
+ 		}
+ 	} else {
+ 		publisher = &SDCPublisher{
+-			svc: s,
+-			vol: vol,
++			resolvedID: hostID,
++			svc:        s,
++			vol:        vol,
+ 		}
+ 	}
+ 
+--- a/service/service.go
++++ b/service/service.go
+@@ -1799,7 +1799,13 @@
+ func (s *service) getCSIVolume(vol *siotypes.Volume, systemID string) *csi.Volume {
+ 	// Get storage pool name; add to cache of ID to Name if not present
+ 	storagePoolName := s.getStoragePoolNameFromID(systemID, vol.StoragePoolID)
+-	installationID, err := s.getArrayInstallationID(systemID)
++	var err error
++	var installationID string
++	if true {
++		installationID = s.systems[systemID].System.InstallID
++	} else {
++		installationID, err = s.getArrayInstallationID(systemID)
++	}
+ 	if err != nil {
+ 		csmlog.Infof("getCSIVolume error system not found: %s with error: %v\n", systemID, err)
+ 	}
+--- a/service/publisher.go
++++ b/service/publisher.go
+@@ -33,8 +33,9 @@
+ 
+ // NVMePublisher implementation of VolumePublisher for NVMe volumes
+ type NVMePublisher struct {
+-	svc *service
+-	vol *siotypes.Volume
++	resolvedID string
++	svc        *service
++	vol        *siotypes.Volume
+ }
+ 
+ // Publish publishes the volume to the NVMe host.
+@@ -46,14 +47,18 @@
+ 	vcs := []*csi.VolumeCapability{req.GetVolumeCapability()}
+ 	isBlock := accTypeIsBlock(vcs)
+ 
+-	nvmeHost, err := p.svc.systems[systemID].FindSdc("Name", nodeID)
+-	if err != nil {
+-		return nil, status.Errorf(codes.Internal, "error finding NVMe host %s. Error: %s", nodeID, err.Error())
++	hostID := p.resolvedID
++	if hostID == "" {
++		nvmeHost, err := p.svc.systems[systemID].FindSdc("Name", nodeID)
++		if err != nil {
++			return nil, status.Errorf(codes.Internal, "error finding NVMe host %s. Error: %s", nodeID, err.Error())
++		}
++		hostID = nvmeHost.Sdc.ID
+ 	}
+ 
+ 	if len(p.vol.MappedSdcInfo) > 0 {
+ 		for _, mappedSdcInfo := range p.vol.MappedSdcInfo {
+-			if mappedSdcInfo.SdcName == nvmeHost.Sdc.Name {
++			if mappedSdcInfo.SdcName == nodeID {
+ 				csmlog.WithContext(ctx).Debug("volume already mapped")
+ 				if err := validateAndCompareQoS(volumeContext, p.vol.Name, mappedSdcInfo); err != nil {
+ 					return nil, err
+@@ -87,7 +92,7 @@
+ 	targetVolume.Volume = &siotypes.Volume{ID: p.vol.ID}
+ 
+ 	mapVolumeNVMeParam := &siotypes.MapVolumeNVMeParam{
+-		HostID:                nvmeHost.Sdc.ID,
++		HostID:                hostID,
+ 		AllowMultipleMappings: strconv.FormatBool(allowMultipleMappings),
+ 		AllHosts:              "",
+ 	}
+@@ -97,7 +102,7 @@
+ 		return nil, status.Errorf(codes.Internal, "error mapping volume to nvme host %s. Error: %s", req.NodeId, err.Error())
+ 	}
+ 
+-	if err := setQoSIfNeeded(ctx, p.svc, systemID, nvmeHost.Sdc.ID, p.vol.Name, csiVolID, nodeID, volumeContext); err != nil {
++	if err := setQoSIfNeeded(ctx, p.svc, systemID, hostID, p.vol.Name, csiVolID, nodeID, volumeContext); err != nil {
+ 		return nil, err
+ 	}
+ 
+@@ -106,8 +111,9 @@
+ 
+ // SDCPublisher implementation of VolumePublisher for SDC volumes
+ type SDCPublisher struct {
+-	svc *service
+-	vol *siotypes.Volume
++	resolvedID string
++	svc        *service
++	vol        *siotypes.Volume
+ }
+ 
+ // Publish publishes the volume to the SDC host.
+@@ -119,9 +125,13 @@
+ 	vcs := []*csi.VolumeCapability{req.GetVolumeCapability()}
+ 	isBlock := accTypeIsBlock(vcs)
+ 
+-	sdcID, err := p.svc.getSDCID(nodeID, systemID)
+-	if err != nil {
+-		return nil, status.Errorf(codes.NotFound, "%s", err.Error())
++	sdcID := p.resolvedID
++	if sdcID == "" {
++		var err error
++		sdcID, err = p.svc.getSDCID(nodeID, systemID)
++		if err != nil {
++			return nil, status.Errorf(codes.NotFound, "%s", err.Error())
++		}
+ 	}
+ 
+ 	if len(p.vol.MappedSdcInfo) > 0 {
